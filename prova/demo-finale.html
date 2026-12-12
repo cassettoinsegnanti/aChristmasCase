@@ -662,6 +662,7 @@
   .cap6 .oggetto.cartellino-verde{transform-origin:50% 0;transform:translateX(-50%) rotate(7deg)}
   /* 12 dic: la scritta si misura sulla larghezza del cartellino (prima in vh, e su schermi larghi usciva dal bordo) */
   .cap6 .oggetto.cartellino-verde{container-type:inline-size}
+  .cap6 .oggetto.cartellino-verde img{border-radius:7%}
   .cap6 .oggetto.cartellino-verde span{position:absolute;left:34%;top:62%;transform:translate(-50%,-50%) rotate(28deg);text-align:center;font-family:'Dancing Script',cursive;font-weight:700;
     font-size:16cqw;line-height:1;white-space:nowrap;color:#1f6a2a;pointer-events:none}
   .cap6 .oggetto.cartellino-verde.dondola{animation:dondolaTor .5s ease-in-out 4}
@@ -5872,7 +5873,7 @@ function pennelloGal(vol){
 const IMG_TORRE = {
   sfondo:"assets/img/torre.webp", foto:"assets/img/tor_foto.webp", retro:"assets/img/tor_foto_retro.webp",
   indovinello:"assets/img/foglio_combinazione.webp", scatola:"assets/img/neg_scatola_cartone.webp",
-  pacco_verde:"assets/img/neg_pacco_verde.webp", cartellino:"assets/img/neg_biglietto.webp",
+  pacco_verde:"assets/img/neg_pacco_verde.webp", cartellino:"assets/img/tor_girami.webp",
   pergamena:"assets/img/pergamena.webp", biglietto:"assets/img/tor_foto_biglietto.webp", stropicciata:"assets/img/cart_stropicciata.webp", piegato:"assets/img/cart_foglio_piegato.webp"
 };
 const NOTA_TORRE = "MI";                       // incisa sul disco del pendolo
@@ -5892,7 +5893,7 @@ const ORE_DA = 10.75, ORE_A = 11.95;
 const FOTO_TORRE = {x:35.6, y:61.8, w:4.6};
 const SCATOLA_TORRE = {x:50.5, y:92, w:6.6};            // dentro c'è l'indovinello di Bruscolo
 const PACCO_TORRE = {x:70.5, y:93.8, w:4.4};             // trappola: il pacco verde
-const CARTELLINO_TORRE = {x:74.6, y:71, w:6.4};        // trappola: «Girami!» appeso al perno della grande ruota
+const CARTELLINO_TORRE = {x:74.6, y:71, w:5.4};        // trappola: «Girami!» appeso al perno della grande ruota
 const REGOLE_TORRE = {x:81.6, y:70.2, w:5.6};            // la pergamena con le regole del custode, sul banco
 const CARTE_TORRE = [
   {img:'stropicciata', x:40.8, y:86.5, w:2.8, r:-10, testo:"Una brutta copia del custode, tutta stropicciata: «Olio per gli ingranaggi: II bottiglie. Candele: XII.» Niente di utile."},
@@ -6006,7 +6007,7 @@ function preparaTorre(){
   sticker('tor-pergamena',IMG_TORRE.pergamena,REGOLE_TORRE,()=>leggiRegole());
   CARTE_TORRE.forEach(c=>sticker('piccolo tor-carta',IMG_TORRE[c.img],c,d=>{ d.classList.remove('trema'); void d.offsetWidth; d.classList.add('trema'); dici([{pensa:true,testo:c.testo}]); }));
   sticker('tor-pacco',IMG_TORRE.pacco_verde,PACCO_TORRE,d=>trappolaPaccoTorre(d));
-  sticker('cartellino-verde piccolo',IMG_TORRE.cartellino,CARTELLINO_TORRE,d=>trappolaRuota(d),'<span>Girami!</span>');
+  sticker('cartellino-verde piccolo',IMG_TORRE.cartellino,CARTELLINO_TORRE,d=>trappolaRuota(d));   // 12 dic, notte: il cartellino del prof ha già la scritta «Girami»
 }
 
 /* 12 dic: la targa grande sul muro di destra in prospettiva vera. I quattro angoli (pixel del disegno)
