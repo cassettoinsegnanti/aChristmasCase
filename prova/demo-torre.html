@@ -1104,6 +1104,20 @@
     background:linear-gradient(90deg,#7e858c 0%,#dfe4e8 38%,#f7f9fa 50%,#b5bcc2 70%,#7a8188 100%);
     box-shadow:0 .5vh .8vh rgba(0,0,0,.3)}
   .tasto:active .dente,.tasto.suona .dente{animation:vibraDente .28s ease-in-out}
+  /* 12 dic, notte: la kalimba del prof (dettaglio delle lamelle); i numeri 1–8 dipinti sono coperti dai nomi delle note */
+  .kalimba{position:relative;height:min(40vh,30vw);aspect-ratio:860/640;border-radius:2vh;overflow:hidden;
+    box-shadow:0 1vh 2vh rgba(40,20,5,.45),inset 0 0 0 .3vh rgba(90,50,20,.5)}
+  .kalimba>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .kalimba .lam{position:absolute;top:0;bottom:0;width:10.6%;transform:translateX(-50%);cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:2}
+  .kalimba .lam .nome{position:absolute;left:50%;transform:translate(-50%,-50%);width:76%;padding:.3em 0;border-radius:.6em;text-align:center;
+    background:linear-gradient(90deg,#c9ced3,#f2f4f6 45%,#d7dbdf);font-family:'Dancing Script',cursive;font-weight:700;
+    font-size:calc(min(40vh,30vw)*.06);line-height:1;color:#2c2a28}
+  .kalimba .lam::after{content:"";position:absolute;left:18%;right:18%;top:12%;bottom:8%;border-radius:1vh;opacity:0;
+    background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,250,220,.75),rgba(255,255,255,0))}
+  .kalimba .lam.suona::after{animation:lucciKal .45s ease-out}
+  .kalimba .lam.suona .nome{animation:vibraNome .28s ease-in-out}
+  @keyframes vibraNome{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(-50%,-50%) rotate(4deg)}50%{transform:translate(-50%,-50%) rotate(-3deg)}75%{transform:translate(-50%,-50%) rotate(2deg)}}
+  @keyframes lucciKal{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
   @keyframes vibraDente{0%,100%{transform:rotate(0)}25%{transform:rotate(1.6deg)}50%{transform:rotate(-1.4deg)}75%{transform:rotate(.8deg)}}
   .carillon-piede{display:flex;justify-content:space-between;gap:1vw}
   .carillon-piede button{font-family:'IM Fell English',serif;font-size:clamp(14px,2.4vh,22px);border-radius:1vh;padding:.8vh 1.6vw;cursor:pointer;
@@ -1797,7 +1811,7 @@
   </div>
   <div class="smista" id="carillon">
     <div class="carillon-foglio">
-      <div class="smista-testa"><img class="carillon-lucchetto" src="assets/img/fin_lucchetto.webp" alt=""><h3>Il lucchetto-carillon</h3><div class="smista-aiuto" id="carillonAiuto">Scrivi sullo spartito le otto note del viaggio, una per ogni tappa. Tocca una casella, poi la lamella del carillon con la nota.</div></div>
+      <div class="smista-testa"><img class="carillon-lucchetto" src="assets/img/fin_lucchetto.webp" alt=""><h3>Il lucchetto-carillon</h3><div class="smista-aiuto" id="carillonAiuto">Scrivi sullo spartito le otto note del viaggio, una per ogni tappa. Tocca una casella, poi la lamella della kalimba con la nota.</div></div>
       <div class="carillon-corpo">
         <div class="spartito" id="spartito"></div>
         <div class="xilofono" id="xilofono"></div>
@@ -7172,23 +7186,26 @@ function disegnaSpartito(){
   const b=document.getElementById('carillonSuona'); b.disabled=!pieno || suonoBloccato;
   if(!pieno){ confermaSuona=null; b.classList.remove('conferma'); b.textContent='🎵 Gira la chiavetta'; }
 }
+/* la kalimba: centro di ogni lamella e posto del numero dipinto, in % del ritaglio (860 × 640) */
+const LAMELLE_KALIMBA = [[15.5,50.8],[25.6,58.6],[36.3,64.8],[46.7,72.7],[57.8,75.8],[68.6,65.3],[78.8,57],[89,50.8]];
 function disegnaXilofono(){
   xilofonoEl.innerHTML='';
-  const P=document.createElement('div'); P.className='pettine';
-  [0,1].forEach(k=>{ const v=document.createElement('span'); v.className='vite'; v.style[k?'right':'left']='min(.6vw,.8vh)'; P.appendChild(v); });
+  const K=document.createElement('div'); K.className='kalimba';
+  K.innerHTML=`<img src="assets/img/fin_kalimba.webp" alt="La kalimba">`;
   TASTI.forEach(([nome,f],k)=>{
-    const t=document.createElement('div'); t.className='tasto';
-    t.innerHTML=`<div class="nome">${nome}</div><div class="dente" style="height:min(${(27-k*1.7).toFixed(1)}vh, ${(20-k*1.25).toFixed(1)}vw)"></div>`;
+    const [x,y]=LAMELLE_KALIMBA[k];
+    const t=document.createElement('div'); t.className='lam tasto'; t.style.left=x+'%';
+    t.innerHTML=`<span class="nome" style="top:${y}%">${nome}</span>`;
     t.addEventListener('click',e=>{ e.stopPropagation(); if(suonoBloccato) return;
-      campanella(f,0,1,.32); t.classList.remove('suona'); void t.offsetWidth; t.classList.add('suona'); setTimeout(()=>t.classList.remove('suona'),300);
+      campanella(f,0,1,.32); t.classList.remove('suona'); void t.offsetWidth; t.classList.add('suona'); setTimeout(()=>t.classList.remove('suona'),480);
       spartitoNote[sceltaCasella]=k;
       const vuota=spartitoNote.findIndex((n,i)=>n===null && i>sceltaCasella);
       sceltaCasella = vuota>=0 ? vuota : Math.min(7,sceltaCasella+1);
       disegnaSpartito();
     });
-    P.appendChild(t);
+    K.appendChild(t);
   });
-  xilofonoEl.appendChild(P);
+  xilofonoEl.appendChild(K);
 }
 function apriCarillon(){
   if(fine9) return;
