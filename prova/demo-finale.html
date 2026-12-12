@@ -663,6 +663,8 @@
   /* 12 dic: la scritta si misura sulla larghezza del cartellino (prima in vh, e su schermi larghi usciva dal bordo) */
   .cap6 .oggetto.cartellino-verde{container-type:inline-size}
   .cap6 .oggetto.cartellino-verde img{border-radius:7%}
+  /* 12 dic, notte: la scatola dell'indovinello sta nell'ombra, vicino al muro: non deve saltare agli occhi */
+  .cap6 .oggetto.tor-scatola img{filter:brightness(.66) saturate(.8) sepia(.5) drop-shadow(0 .3vh .35vh rgba(40,20,5,.5))}
   .cap6 .oggetto.cartellino-verde span{position:absolute;left:34%;top:62%;transform:translate(-50%,-50%) rotate(28deg);text-align:center;font-family:'Dancing Script',cursive;font-weight:700;
     font-size:16cqw;line-height:1;white-space:nowrap;color:#1f6a2a;pointer-events:none}
   .cap6 .oggetto.cartellino-verde.dondola{animation:dondolaTor .5s ease-in-out 4}
@@ -5891,7 +5893,7 @@ const TOLLERANZA_MINUTI = 1;
 const ORE_DA = 10.75, ORE_A = 11.95;
 /* gli oggetti: x = centro, y = base, w = larghezza (in %) */
 const FOTO_TORRE = {x:35.6, y:61.8, w:4.6};
-const SCATOLA_TORRE = {x:31, y:79, w:5.4};            // dentro c'è l'indovinello di Bruscolo
+const SCATOLA_TORRE = {x:29, y:77.5, w:4.4};            // dentro c'è l'indovinello di Bruscolo
 const PACCO_TORRE = {x:61, y:85, w:3.8};             // trappola: il pacco verde
 const CARTELLINO_TORRE = {x:73.2, y:65.3, w:1.8};        // trappola: «Girami!» appeso al perno della grande ruota
 const REGOLE_TORRE = {x:81.6, y:70.2, w:5.6};            // la pergamena con le regole del custode, sul banco
