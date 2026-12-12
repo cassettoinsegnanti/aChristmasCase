@@ -6155,7 +6155,9 @@ const IMG_BOSCO = {
   ceppo:"assets/img/bos_ceppo.webp", abete:"assets/img/bos_abete.webp", masso:"assets/img/bos_masso.webp",
   slitta:"assets/img/bos_slitta.webp", pupazzo:"assets/img/bos_pupazzo.webp", tronco_cavo:"assets/img/bos_tronco_cavo.webp",
   legna:"assets/img/bos_legna.webp", laghetto:"assets/img/bos_laghetto_valle.webp", laghetto_alto:"assets/img/bos_laghetto.webp",
-  covo:"assets/img/bos_covo.webp", abete_porta:"assets/img/bos_abete_aperto.webp", abete_chiuso:"assets/img/bos_abete_chiuso.webp", masso_pezzo:"assets/img/bos_masso_pezzo.webp", solchi:"assets/img/bos_solchi_masso.webp", masso_tondo:"assets/img/bos_masso_tondo.webp", molla:"assets/img/neg_scatola_molla.webp", molla_aperta:"assets/img/neg_scatola_molla_aperta.webp", muschio:"assets/img/bos_muschio.webp", biglietto:"assets/img/bos_biglietto.webp",
+  covo:"assets/img/bos_covo.webp", abete_porta:"assets/img/bos_abete_aperto.webp", abete_chiuso:"assets/img/bos_abete_chiuso.webp", masso_pezzo:"assets/img/bos_masso_pezzo.webp", solchi:"assets/img/bos_solchi_masso.webp", masso_tondo:"assets/img/bos_masso_tondo.webp", molla:"assets/img/neg_scatola_molla.webp", molla_aperta:"assets/img/neg_scatola_molla_aperta.webp", muschio:"assets/img/bos_muschio.webp",
+  agrifoglio:"assets/img/bos_agrifoglio.webp", abete_giovane:"assets/img/bos_abete_giovane.webp", pigne:"assets/img/bos_pigne.webp",
+  lanterna:"assets/img/bos_lanterna.webp", ascia:"assets/img/bos_ascia.webp", cespuglio:"assets/img/bos_cespuglio.webp", biglietto:"assets/img/bos_biglietto.webp",
   rosa_anello:"assets/img/bos_rosa_anello.webp", rosa_stella:"assets/img/bos_rosa_stella.webp"
 };
 const NOTA_BOSCO = "DO";
@@ -6197,6 +6199,13 @@ const OGGETTI_BOSCO = [
   {id:'laghetto',img:'laghetto',   c:1, r:1, w:15},
   {id:'slitta',  img:'slitta',     c:1, r:2, w:10},
   {id:'tronco',  img:'tronco_cavo',c:2, r:2, w:11},
+  /* 12 dic: un oggetto in ogni punto dove l'elfo si ferma lungo il percorso giusto, più qualcuno altrove */
+  {id:'agrifoglio',img:'agrifoglio',c:3, r:2, w:8},
+  {id:'lanterna',  img:'lanterna',  c:3, r:1, w:5.5},
+  {id:'giovane',   img:'abete_giovane',c:4, r:0, w:6.5},
+  {id:'ascia',     img:'ascia',     c:4, r:1, w:7},
+  {id:'pigne',     img:'pigne',     c:2, r:1, w:6},
+  {id:'cespuglio', img:'cespuglio', c:4, r:2, w:8},
   {id:'muschio1',img:'muschio', x:14, y:60, k:.8,  w:5, lato:'sinistro'},
   {id:'muschio2',img:'muschio', x:86, y:54, k:.75, w:5, lato:'destro', specchia:true},
   {id:'muschio3',img:'muschio', x:46, y:88, k:1.05,w:5, lato:'sinistro'}
@@ -6207,7 +6216,13 @@ const TESTI_BOSCO = {
 
   legna:"Un mucchio di legna da ardere, ben impilata. Qualcuno, da queste parti, accende il fuoco.",
   masso:"Un grosso masso coperto di neve, appoggiato alle radici del grande abete. Pesa un accidente.",
-  slitta:"Una vecchia slitta di legno, rotta. Di certo non porterà più nessuno da nessuna parte."
+  slitta:"Una vecchia slitta di legno, rotta. Di certo non porterà più nessuno da nessuna parte.",
+  agrifoglio:"Un cespuglio di agrifoglio con le bacche rosse. Bellissimo… ma le foglie pungono!",
+  lanterna:"Un vecchio paletto con una lanterna spenta. Chissà chi l'ha accesa l'ultima volta.",
+  giovane:"Un abete giovane, sottile sottile. Tra cent'anni sarà grande come gli altri.",
+  ascia:"Un ceppo con un'ascia piantata sopra. Qualcuno spacca la legna, da queste parti.",
+  pigne:"Un mucchietto di pigne. Sembra che qualcuno le abbia raccolte con cura.",
+  cespuglio:"Un cespuglio secco, senza una foglia. Pare uno scheletro di rami."
 };
 const RACCONTO_BOSCO = i => [
   i+" rimise in tasca la mappa e la matita e si guardò intorno. Abeti, abeti e ancora abeti, tutti uguali, carichi di neve e di ghiaccioli che tintinnavano al vento. Una nebbia azzurrina copriva ogni cosa.",
@@ -6264,6 +6279,7 @@ function puntoBosco(c,r){
   return {x:50+(c-2)*v[1], y:v[0], k:Math.max(.4,v[2])};
 }
 const ANGOLI_DIR = {N:0,NE:45,E:90,SE:135,S:180,SO:225,O:270,NO:315};
+const SCARTO_ELFO = 0.38;   // l'elfo si ferma accanto agli oggetti, non sopra
 const passoSchermo = ang => { const a=((Math.round(ang/45)*45)%360+360)%360*Math.PI/180; return {dc:Math.round(Math.sin(a)), dr:Math.round(-Math.cos(a))}; };
 
 const illuBosco=document.getElementById('illuBosco'), boscoSx=document.getElementById('boscoSx'), boscoDx=document.getElementById('boscoDx');
@@ -6352,7 +6368,7 @@ function preparaBosco(){
   });
   /* l'elfo, fermo accanto al ceppo */
   elfoBos=document.createElement('img'); elfoBos.className='bos-elfo'; elfoBos.src=IMMAGINI['elfo_'+tipoInv]; elfoBos.alt='';
-  contZone.appendChild(elfoBos); piazzaElfo(CEPPO_BOSCO.c+.45,CEPPO_BOSCO.r,false);
+  contZone.appendChild(elfoBos); piazzaElfo(CEPPO_BOSCO.c+SCARTO_ELFO,CEPPO_BOSCO.r,false);
   direzioni=[null,null,null,null]; rigaScelta=0; rotRosa=0;
   disegnaRosa(); scriviBiglietto(); chiudiBiglietto();
   rosaBosco.classList.remove('usata');
@@ -6513,16 +6529,16 @@ function camminaBosco(){
   /* i passi uno per uno */
   const passi=[]; PERCORSO_BOSCO.forEach((p,i)=>{ const v=passoSchermo(direzioni[i]); for(let k=0;k<p.passi;k++) passi.push(v); });
   let c=CEPPO_BOSCO.c, r=CEPPO_BOSCO.r, perso=false, n=0;
-  const da=puntoBosco(CEPPO_BOSCO.c+.45,CEPPO_BOSCO.r); piazzaElfo(c,r,true);
-  ormaBosco(da.x,da.y,puntoBosco(c,r).x,puntoBosco(c,r).y);
+  /* l'elfo parte da accanto al ceppo e si ferma sempre accanto agli oggetti (SCARTO_ELFO), non sopra */
+  piazzaElfo(c+SCARTO_ELFO,r,true);
   const avanti=()=>{
     if(n>=passi.length || perso){ setTimeout(()=>arrivo(c,r,perso),900); return; }
-    const v=passi[n++], p0=puntoBosco(c,r);
+    const v=passi[n++], p0=puntoBosco(c+SCARTO_ELFO,r);
     c+=v.dc; r+=v.dr;
     if(c<0||c>4||r<0||r>3) perso=true;
-    const p1=puntoBosco(c,r);
+    const p1=puntoBosco(c+SCARTO_ELFO,r);
     passoNeve(); setTimeout(passoNeve,350);
-    piazzaElfo(c,r,true); ormaBosco(p0.x,p0.y,p1.x,p1.y);
+    piazzaElfo(c+SCARTO_ELFO,r,true); ormaBosco(p0.x,p0.y,p1.x,p1.y);
     if(perso) setTimeout(()=>elfoBos.classList.add('perso'),500);
     setTimeout(avanti,850);
   };
