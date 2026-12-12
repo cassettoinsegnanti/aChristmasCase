@@ -1011,7 +1011,9 @@
   .cap8 .tavola{isolation:isolate}
   .cap8 .zona{z-index:1}
   .cap8 .oggetto img{filter:brightness(.9) saturate(.78) hue-rotate(-6deg) drop-shadow(0 .3vh .35vh rgba(20,30,60,.45))}
-  .cap8 .oggetto::before{content:"";position:absolute;left:-8%;right:-8%;bottom:-3%;height:18%;border-radius:50%;pointer-events:none;z-index:-1;
+  /* 12 dic: top:auto, altrimenti negli oggetti piccoli (che allargano l'area da toccare con ::before) l'ombra finiva sopra l'oggetto */
+  .cap8 .oggetto.piccolo::after{content:"";position:absolute;inset:-1.4vh}
+  .cap8 .oggetto::before{content:"";position:absolute;top:auto;left:-8%;right:-8%;bottom:-3%;height:18%;border-radius:50%;pointer-events:none;z-index:-1;
     background:radial-gradient(ellipse at 50% 50%,rgba(40,60,100,.42) 0%,rgba(40,60,100,.18) 50%,rgba(40,60,100,0) 72%)}
   .cap8 .oggetto.trema img{animation:trema .35s}
   .cap8 .oggetto.bos-covo{opacity:0;pointer-events:none;transition:opacity 1.8s}
