@@ -635,8 +635,10 @@
   .cap6 .oggetto.trema img{animation:trema .35s}
   .cap6 .oggetto.tor-foto img{filter:brightness(.82) saturate(.85) drop-shadow(0 .4vh .5vh rgba(30,15,5,.6))}
   .cap6 .oggetto.cartellino-verde{transform-origin:50% 0;transform:translateX(-50%) rotate(7deg)}
-  .cap6 .oggetto.cartellino-verde span{position:absolute;left:8%;right:8%;top:42%;text-align:center;font-family:'Dancing Script',cursive;font-weight:700;
-    font-size:clamp(10px,2.1vh,21px);color:#1f6a2a;transform:rotate(-8deg);pointer-events:none}
+  /* 12 dic: la scritta si misura sulla larghezza del cartellino (prima in vh, e su schermi larghi usciva dal bordo) */
+  .cap6 .oggetto.cartellino-verde{container-type:inline-size}
+  .cap6 .oggetto.cartellino-verde span{position:absolute;left:34%;top:62%;transform:translate(-50%,-50%) rotate(28deg);text-align:center;font-family:'Dancing Script',cursive;font-weight:700;
+    font-size:16cqw;line-height:1;white-space:nowrap;color:#1f6a2a;pointer-events:none}
   .cap6 .oggetto.cartellino-verde.dondola{animation:dondolaTor .5s ease-in-out 4}
   @keyframes dondolaTor{0%,100%{transform:translateX(-50%) rotate(7deg)}50%{transform:translateX(-50%) rotate(-14deg)}}
   .cap6 .oggetto.polvere::after{content:"";position:absolute;left:-60%;right:-60%;bottom:20%;height:180%;border-radius:50%;pointer-events:none;
@@ -5470,7 +5472,7 @@ const ORE_DA = 10.75, ORE_A = 11.95;
 const FOTO_TORRE = {x:35.6, y:61.8, w:4.6};
 const SCATOLA_TORRE = {x:50.5, y:92, w:6.6};            // dentro c'è l'indovinello di Bruscolo
 const PACCO_TORRE = {x:70.5, y:93.8, w:4.4};             // trappola: il pacco verde
-const CARTELLINO_TORRE = {x:74.6, y:68, w:3.3};        // trappola: «Girami!» appeso al perno della grande ruota
+const CARTELLINO_TORRE = {x:74.6, y:71, w:6.4};        // trappola: «Girami!» appeso al perno della grande ruota
 const REGOLE_TORRE = {x:81.6, y:70.2, w:5.6};            // la pergamena con le regole del custode, sul banco
 const CARTE_TORRE = [
   {img:'stropicciata', x:40.8, y:86.5, w:2.8, r:-10, testo:"Una brutta copia del custode, tutta stropicciata: «Olio per gli ingranaggi: II bottiglie. Candele: XII.» Niente di utile."},
@@ -5577,6 +5579,38 @@ function preparaTorre(){
   sticker('cartellino-verde piccolo',IMG_TORRE.cartellino,CARTELLINO_TORRE,d=>trappolaRuota(d),'<span>Girami!</span>');
 }
 
+/* 12 dic: la targa grande sul muro di destra in prospettiva vera. I quattro angoli (pixel del disegno)
+   ricalcano la targa di Gemini che copre: il lato destro, più vicino, è più alto di quello sinistro.
+   Lastra e cornice seguono l'omografia; ogni riga di testo usa la trasformazione affine che meglio
+   approssima la prospettiva lungo la sua fascia (le righe sono sottili, l'errore non si vede). */
+const TARGA_TORRE = {tl:[1451,228], tr:[1562,159], br:[1570,280], bl:[1454,319]};
+function targaInProspettiva(){
+  const {tl,tr,br,bl}=TARGA_TORRE;
+  /* quadrato unitario → quadrilatero (Heckbert) */
+  const [x0,y0]=tl,[x1,y1]=tr,[x2,y2]=br,[x3,y3]=bl;
+  const sx=x0-x1+x2-x3, sy=y0-y1+y2-y3, dx1=x1-x2, dx2=x3-x2, dy1=y1-y2, dy2=y3-y2;
+  const den=dx1*dy2-dx2*dy1, g=(sx*dy2-dx2*sy)/den, h=(dx1*sy-sx*dy1)/den;
+  const A=x1-x0+g*x1, B=x3-x0+h*x3, D=y1-y0+g*y1, E=y3-y0+h*y3;
+  const P=(u,v)=>{ const w=g*u+h*v+1; return [(A*u+B*v+x0)/w,(D*u+E*v+y0)/w]; };
+  const quad=(m)=>[P(m,m),P(1-m,m),P(1-m,1-m),P(m,1-m)].map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
+  /* riga di testo: ogni lettera ha la sua trasformazione affine, presa dalla prospettiva nel punto in cui cade,
+     così le lettere a destra (più vicine) vengono più alte e più larghe. x 0..100 lungo la targa, fascia [va,vb] */
+  const LARGH={I:.36,M:.92,T:.66,E:.64,P:.62,U:.72,S:.54,F:.6,G:.74};
+  const riga=(testo,va,vb,fs,sp)=>{
+    const vm=(va+vb)/2, lw=[...testo].map(ch=>(LARGH[ch]||.66)*fs), tot=lw.reduce((x,y)=>x+y,0)+sp*(testo.length-1);
+    let x=50-tot/2, out='';
+    [...testo].forEach((ch,k)=>{
+      const u=(x+lw[k]/2)/100, du=.01, c=P(u,vm), L=P(u-du,vm), R=P(u+du,vm), T=P(u,va), Bo=P(u,vb), H=100*(vb-va);
+      const a=(R[0]-L[0])/(2*du*100), b=(R[1]-L[1])/(2*du*100), cc=(Bo[0]-T[0])/H, d=(Bo[1]-T[1])/H;
+      out+=`<text transform="matrix(${[a,b,cc,d,c[0],c[1]].map(n=>n.toFixed(4)).join(',')})" x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="'IM Fell English',serif" font-size="${fs}" fill="#3d2a10">${ch}</text>`;
+      x+=lw[k]+sp;
+    });
+    return out;
+  };
+  return `<g><polygon points="${quad(0)}" fill="url(#torOttone)" stroke="#5e4520" stroke-width="2.4" stroke-linejoin="round"/>
+      <polygon points="${quad(.055)}" fill="none" stroke="#7d5d2a" stroke-width="1.1" stroke-linejoin="round"/>
+      ${riga('TEMPUS',.2,.46,20,1.5)}${riga('FUGIT',.54,.8,20,2.5)}</g>`;
+}
 /* ---------- il quadrante: numeri romani giusti, lancette da girare col dito ---------- */
 function disegnaQuadrante(){
   const Q=QUADRANTE, NS='http://www.w3.org/2000/svg';
@@ -5586,8 +5620,10 @@ function disegnaQuadrante(){
     const a=k*6*Math.PI/180, lunga=k%5===0, r1=lunga?147:153, r2=161;
     tacche+=`<line x1="${(Math.sin(a)*r1).toFixed(1)}" y1="${(-Math.cos(a)*r1).toFixed(1)}" x2="${(Math.sin(a)*r2).toFixed(1)}" y2="${(-Math.cos(a)*r2).toFixed(1)}" stroke="#3a2313" stroke-width="${lunga?3.2:1.4}" stroke-linecap="round"/>`;
   }
+  /* 12 dic: con SPECULARE anche le cifre sono scritte allo specchio, come in un orologio visto riflesso
+     (IV allo specchio si legge come VI: fa parte della prova) */
   const numeri=romani.map((n,k)=>{ const a=specchio(k*30)*Math.PI/180, r=121;
-    return `<text x="${(Math.sin(a)*r).toFixed(1)}" y="${(-Math.cos(a)*r).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="'IM Fell English',serif" font-size="${n.length>3?26:29}" letter-spacing="${n.length>2?-1:0}" fill="#33200f">${n}</text>`; }).join('');
+    return `<text transform="translate(${(Math.sin(a)*r).toFixed(1)} ${(-Math.cos(a)*r).toFixed(1)})${SPECULARE?' scale(-1 1)':''}" x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="'IM Fell English',serif" font-size="${n.length>3?26:29}" letter-spacing="${n.length>2?-1:0}" fill="#33200f">${n}</text>`; }).join('');
   const viti=[[0,0],[1,0],[0,1],[1,1]].map(([i,j])=>`<circle cx="${528+i*104}" cy="${357+j*48}" r="2.6" fill="#6b4d1f"/>`).join('');
   const html=`<svg class="tor-svg" viewBox="0 0 1586 992" preserveAspectRatio="none" xmlns="${NS}">
     <defs>
@@ -5605,11 +5641,8 @@ function disegnaQuadrante(){
       <rect x="527" y="357" width="106" height="48" rx="4" fill="none" stroke="#7d5d2a" stroke-width="1.2"/>${viti}
       <text x="580" y="373" text-anchor="middle" font-family="'IM Fell English',serif" font-size="14" letter-spacing="2" fill="#3d2a10">ANNO</text>
       <text x="580" y="396" text-anchor="middle" font-family="'IM Fell English',serif" font-size="19" letter-spacing="1" fill="#3d2a10">MDCCCXC</text></g>
-    <!-- targa grande, sul muro di destra (in prospettiva) -->
-    <g transform="matrix(.99,-.43,.01,1.03,1458,209)"><rect x="-5" y="-6" width="110" height="112" rx="6" fill="url(#torOttone)" stroke="#5e4520" stroke-width="2.4"/>
-      <rect x="1" y="0" width="98" height="100" rx="4" fill="none" stroke="#7d5d2a" stroke-width="1.1"/>
-      <text x="50" y="40" text-anchor="middle" font-family="'IM Fell English',serif" font-size="22" letter-spacing="1" fill="#3d2a10">TEMPUS</text>
-      <text x="50" y="74" text-anchor="middle" font-family="'IM Fell English',serif" font-size="22" letter-spacing="2" fill="#3d2a10">FUGIT</text></g>
+    <!-- targa grande, sul muro di destra: in prospettiva vera (vedi targaInProspettiva) -->
+    ${targaInProspettiva()}
     <!-- il quadrante -->
     <g transform="translate(${Q.cx} ${Q.cy})">
       <circle class="tor-alone" r="${Q.r+40}" fill="url(#torAlone)"/>
