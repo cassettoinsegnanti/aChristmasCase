@@ -5893,7 +5893,7 @@ const ORE_DA = 10.75, ORE_A = 11.95;
 const FOTO_TORRE = {x:35.6, y:61.8, w:4.6};
 const SCATOLA_TORRE = {x:50.5, y:92, w:6.6};            // dentro c'è l'indovinello di Bruscolo
 const PACCO_TORRE = {x:70.5, y:93.8, w:4.4};             // trappola: il pacco verde
-const CARTELLINO_TORRE = {x:74.6, y:71, w:5.4};        // trappola: «Girami!» appeso al perno della grande ruota
+const CARTELLINO_TORRE = {x:72.6, y:70, w:4.8};        // trappola: «Girami!» appeso al perno della grande ruota
 const REGOLE_TORRE = {x:81.6, y:70.2, w:5.6};            // la pergamena con le regole del custode, sul banco
 const CARTE_TORRE = [
   {img:'stropicciata', x:40.8, y:86.5, w:2.8, r:-10, testo:"Una brutta copia del custode, tutta stropicciata: «Olio per gli ingranaggi: II bottiglie. Candele: XII.» Niente di utile."},
@@ -6188,7 +6188,7 @@ function guardaPendolo(){
   ticTorre(.6);
   const html=`<div class="tor-pendolo"><svg class="ritaglio" viewBox="600 515 172 172" preserveAspectRatio="xMidYMid slice">
     <image href="assets/img/torre.webp" x="0" y="0" width="1586" height="992" preserveAspectRatio="none"/>
-    <g transform="rotate(-8 686 604)"><text x="686" y="606" text-anchor="middle" dominant-baseline="central" font-family="'Dancing Script',cursive" font-weight="700" font-size="34"
+    <g transform="rotate(-8 686 604)"><text x="686" y="606" text-anchor="middle" dominant-baseline="central" font-family="'Dancing Script',cursive" font-weight="700" font-size="20"
       fill="rgba(90,58,18,.82)" stroke="rgba(255,236,170,.55)" stroke-width=".8">♪ ${NOTA_TORRE}</text></g></svg></div>`;
   if(!notaTrovata6){ notaTrovata6=true; osserva(html,[{pensa:true,testo:"Il grande disco del pendolo, d'ottone lucido… Aspetta: c'è qualcosa inciso proprio nel mezzo!"},pensiero('nota6')]); }
   else osserva(html,[pensiero('nota6')]);
