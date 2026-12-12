@@ -687,6 +687,8 @@
   .tor-regole li{margin:0 0 .4em}
   .tor-regole .firma{text-align:right;font-family:'Dancing Script',cursive;font-weight:700;font-size:1.15em;margin-top:.3em}
   .grande .tor-pendolo .ritaglio{height:min(56vh,60vw);width:auto;aspect-ratio:1;border-radius:50%}
+  .croce-verde{position:absolute;width:7%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-6deg);z-index:0;pointer-events:none;opacity:.92}
+  .croce-verde svg{width:100%;height:100%;display:block}
   .mappa-disegno{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
   .fine-cap{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;background:rgba(20,12,6,.45)}
   .mappa-grande{position:absolute;inset:0;background-size:cover;background-position:center}
@@ -2999,7 +3001,7 @@ elfoMappa.addEventListener('click',e=>{
    Quando ci sarà la tavola vera (Mamma Natale e l'elfo con la mappa), scrivere qui il file. */
 const ILLUSTRAZIONE_RITORNO = "";
 /* la mappa aperta: orizzontale 16:10, si divide da sola sulle due pagine */
-const MAPPA_APERTA = "assets/img/mappa_aperta_provvisoria.svg";
+const MAPPA_APERTA = "assets/img/mappa_aperta.webp";   // 12 dic: la mappa definitiva (Gemini), senza croci: le croci verdi le disegna il gioco
 const RACCONTO_RITORNO = i => [
   "Con la mappa stretta al petto, "+i+" corse fuori dalla biblioteca e andò dritto da Mamma Natale, che lo aspettava accanto al camino.",
   "Mamma Natale srotolò la mappa e la guardò a lungo. Sul villaggio, qualcuno aveva tracciato tante piccole croci d'inchiostro verde. «È la mano di Bruscolo» disse piano. «Ha segnato ogni posto in cui è passato.»",
@@ -3875,8 +3877,20 @@ function entraNellUfficioPostale(){
    e l'arrivo al forno → si gira: l'interno del forno e lo zoom dentro la scena.
    ========================================================= */
 /* croci della mappa, in % della mappa intera (16:10). Con la mappa definitiva vanno riprese. */
-const CROCI_MAPPA = {stalla:[29.7,52.8], biblioteca:[36.9,30], posta:[62.5,20.5], forno:[79.4,47],
-                     negozio:[61.4,67], torre:[23.8,43], faraone:[15,56], bosco:[16.9,20]};
+/* 12 dic: riprese sulla mappa definitiva. Le croci verdi (tutte tranne il faraone, che non è segnato) le disegna il gioco. */
+const CROCI_MAPPA = {stalla:[43.8,58], biblioteca:[17.2,40], posta:[28.4,36], forno:[15.3,64],
+                     negozio:[31.6,79], torre:[56.7,60], faraone:[68.1,59], bosco:[86.3,56]};
+const SVG_CROCE = `<svg viewBox="0 0 100 100"><g fill="none" stroke="#2c7a35" stroke-linecap="round" filter="url(#inchiostro)">
+  <path d="M24 22 C40 40 58 58 78 80" stroke-width="11"/><path d="M76 20 C60 38 42 60 22 79" stroke-width="10"/></g></svg>`;
+/* le croci d'inchiostro verde di Bruscolo, su ogni doppia pagina con la mappa */
+function disegnaCroci(sx,dx){
+  Object.entries(CROCI_MAPPA).forEach(([id,[X,Y]])=>{
+    if(id==='faraone') return;
+    const el=document.createElement('div'); el.className='croce-verde'; el.innerHTML=SVG_CROCE;
+    const meta = X<50 ? sx : dx; el.style.left=((X<50?X:X-50)*2)+'%'; el.style.top=Y+'%';
+    meta.appendChild(el);
+  });
+}
 const ILLUSTRAZIONE_CHIUSURA_POSTA = "";   // tavola 4:5 vera, quando ci sarà; per ora: l'ufficio + Timbro felice + l'elfo
 const ILLUSTRAZIONE_ARRIVO_FORNO = "assets/img/arrivo_forno.webp";     // tavola 4:5: l'esterno del forno nella neve (l'elfo lo mette il gioco)
 /* dove sta Bruscolo sul tetto, nella tavola d'arrivo (in % della tavola): da ritoccare quando arriva la tavola vera */
@@ -5439,7 +5453,7 @@ fogli[27].addEventListener('click',()=>{
   setTimeout(()=>{ rivela(veloMappa5Sx); rivela(veloMappa5Dx,()=>{
     const fatte=['stalla','biblioteca','posta','forno','negozio','torre'];
     segnaMappa(mappa5Sx,mappa5Dx,fatte,null);
-    setTimeout(()=>disegnaPassaggio(mappa5Sx,()=>{
+    setTimeout(()=>disegnaPassaggio(PASSAGGIO_MAPPA.meta==='dx'?mappa5Dx:mappa5Sx,()=>{
       segnaMappa(mappa5Sx,mappa5Dx,[],'bosco');
       setTimeout(()=>{ stato='mappaBosco'; next.textContent='Capitolo VIII – Il Bosco dei Ghiaccioli: in costruzione…'; next.classList.add('on'); },1500);
     }),300+fatte.length*500+400);
@@ -5447,22 +5461,25 @@ fogli[27].addEventListener('click',()=>{
 });
 /* la galleria e il cunicolo disegnati a matita sulla mappa (coordinate della mappa intera 1600 × 1000:
    qui tutto cade nella metà sinistra, quindi 0–800). Quando arriva la mappa vera vanno ripresi. */
+/* 12 dic: sulla mappa definitiva tutto cade nella metà destra (x 800–1600): dalla torre a una piramide
+   nella radura, poi nel bosco */
 const PASSAGGIO_MAPPA = {
-  versoGalleria:"M372 452 C330 520 262 600 205 660",
-  piramide:"M128 726 L176 650 L224 726 Z M152 726 L176 688 L200 726",
-  versoBosco:"M150 690 C96 630 72 500 104 400 C134 306 196 252 258 218",
-  scritta:{x:176, y:772, testo:"Galleria del faraone"},
-  lungo:"M178 676 C124 618 104 500 134 408 C162 322 218 272 270 244",
+  meta:'dx',
+  versoGalleria:"M952 640 C990 628 1020 618 1046 610",
+  piramide:"M1040 624 L1090 546 L1140 624 Z M1065 624 L1090 586 L1115 624",
+  versoBosco:"M1142 604 C1200 584 1262 566 1330 556",
+  scritta:{x:1100, y:664, testo:"Galleria del faraone"},
+  lungo:"M1146 580 C1200 560 1258 544 1330 532",
   testoLungo:"passaggio segreto"
 };
 function disegnaPassaggio(pagina,poi){
   const P=PASSAGGIO_MAPPA, ns='http://www.w3.org/2000/svg';
   const svg=document.createElementNS(ns,'svg'); svg.setAttribute('class','mappa-disegno');
-  svg.setAttribute('viewBox','0 0 800 1000'); svg.setAttribute('preserveAspectRatio','none');
+  svg.setAttribute('viewBox',(P.meta==='dx'?'800':'0')+' 0 800 1000'); svg.setAttribute('preserveAspectRatio','none');
   svg.innerHTML=`
     <defs>
-      <mask id="mk1" maskUnits="userSpaceOnUse"><path id="mp1" d="${P.versoGalleria}" stroke="#fff" stroke-width="22" fill="none" stroke-linecap="round"/></mask>
-      <mask id="mk2" maskUnits="userSpaceOnUse"><path id="mp2" d="${P.versoBosco}" stroke="#fff" stroke-width="22" fill="none" stroke-linecap="round"/></mask>
+      <mask id="mk1" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1000"><path id="mp1" d="${P.versoGalleria}" stroke="#fff" stroke-width="22" fill="none" stroke-linecap="round"/></mask>
+      <mask id="mk2" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1000"><path id="mp2" d="${P.versoBosco}" stroke="#fff" stroke-width="22" fill="none" stroke-linecap="round"/></mask>
       <path id="lungoPass" d="${P.lungo}" fill="none"/>
     </defs>
     <g fill="none" stroke="#5a3315" stroke-linecap="round" stroke-linejoin="round" opacity=".88">
@@ -5470,8 +5487,8 @@ function disegnaPassaggio(pagina,poi){
       <path id="mpPir" d="${P.piramide}" stroke-width="5"/>
       <path d="${P.versoBosco}" stroke-width="6" stroke-dasharray="14 12" mask="url(#mk2)"/>
     </g>
-    <text id="mtGal" x="${P.scritta.x}" y="${P.scritta.y}" text-anchor="middle" font-family="'Dancing Script',cursive" font-weight="700" font-size="34" fill="#5a3315" opacity="0">${P.scritta.testo}</text>
-    <text id="mtPass" font-family="'Dancing Script',cursive" font-weight="700" font-size="26" fill="#5a3315" opacity="0"><textPath href="#lungoPass" startOffset="12%">${P.testoLungo}</textPath></text>`;
+    <text id="mtGal" x="${P.scritta.x}" y="${P.scritta.y}" text-anchor="middle" font-family="'Dancing Script',cursive" font-weight="700" font-size="30" fill="#5a3315" opacity="0">${P.scritta.testo}</text>
+    <text id="mtPass" font-family="'Dancing Script',cursive" font-weight="700" font-size="26" fill="#5a3315" opacity="0"><textPath href="#lungoPass" startOffset="0">${P.testoLungo}</textPath></text>`;
   pagina.appendChild(svg);
   const tratto=(el,dur,ritardo)=>{ const L=el.getTotalLength(); el.style.strokeDasharray=L+' '+L; el.style.strokeDashoffset=L;
     setTimeout(()=>{ el.style.transition=`stroke-dashoffset ${dur}s ease-in-out`; el.style.strokeDashoffset=0; pennelloGal(.6); },ritardo); };
@@ -5964,6 +5981,8 @@ rientroDallaTavola(14,'elfoForno','rientroForno','dentroForno',entraNelForno);
 rientroDallaTavola(18,'elfoNegozio','rientroNegozio','dentroNegozio',entraNelNegozio);
 rientroDallaTavola(22,'elfoTorre','rientroTorre','dentroTorre',entraNellaTorre);
 rientroDallaTavola(25,'elfoGalleria','rientroGalleria','dentroGalleria',entraNellaGalleria);
+/* 12 dic: le croci verdi su tutte le doppie pagine con la mappa (sotto il velo d'acquerello, compaiono con la mappa) */
+[[mappaSx,mappaDx],[mappa2Sx,mappa2Dx],[mappa3Sx,mappa3Dx],[mappa4Sx,mappa4Dx],[mappa5Sx,mappa5Dx]].forEach(([a,b])=>disegnaCroci(a,b));
 </script>
 </body>
 </html>
