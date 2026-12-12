@@ -6210,6 +6210,19 @@ const OGGETTI_BOSCO = [
   {id:'muschio2',img:'muschio', x:86, y:54, k:.75, w:6.5, lato:'destro', specchia:true},
   {id:'muschio3',img:'muschio', x:46, y:88, k:1.05,w:6.5, lato:'sinistro'}
 ];
+/* sassi sparsi qua e là, da soli o a gruppetti, perché il masso alla base del grande abete non salti agli occhi.
+   x, y = base in % della scena; w = larghezza in prima fila (si rimpicciolisce con la distanza); img: masso o masso_tondo */
+const SASSI_BOSCO = [
+  {x:53.5,y:46,  w:3.6, img:'masso'},       {x:55.8,y:46.6, w:2.2, img:'masso_tondo'},
+  {x:15,  y:50,  w:5,   img:'masso', specchia:true}, {x:18.6,y:51, w:2.8, img:'masso_tondo'}, {x:20.4,y:50.4, w:1.8, img:'masso'},
+  {x:45,  y:50,  w:2.4, img:'masso_tondo', specchia:true},
+  {x:29,  y:70,  w:3.6, img:'masso_tondo'},
+  {x:56,  y:86,  w:4.4, img:'masso'},       {x:59.2,y:87, w:2.6, img:'masso_tondo', specchia:true},
+  {x:80.5,y:52,  w:4.2, img:'masso_tondo'},
+  {x:39,  y:84,  w:5.2, img:'masso'},       {x:42.6,y:85.2, w:2.8, img:'masso_tondo', specchia:true},
+  {x:76,  y:76,  w:3,   img:'masso', specchia:true},
+  {x:72.5,y:47,  w:2.6, img:'masso_tondo'}
+];
 const TESTI_BOSCO = {
   ceppo:"Il ceppo spezzato. È da qui che comincia la strada di Spiffero.",
   abete:"Un abete enorme, vecchissimo, molto più alto di tutti gli altri. Chissà quanti inverni ha visto passare.",
@@ -6217,6 +6230,7 @@ const TESTI_BOSCO = {
   legna:"Un mucchio di legna da ardere, ben impilata. Qualcuno, da queste parti, accende il fuoco.",
   masso:"Un grosso masso coperto di neve, appoggiato alle radici del grande abete. Pesa un accidente.",
   slitta:"Una vecchia slitta di legno, rotta. Di certo non porterà più nessuno da nessuna parte.",
+  sasso:"Un sasso coperto di neve. Nel bosco ce ne sono un po' dappertutto.",
   agrifoglio:"Un cespuglio di agrifoglio con le bacche rosse. Bellissimo… ma le foglie pungono!",
   lanterna:"Un vecchio paletto con una lanterna spenta. Chissà chi l'ha accesa l'ultima volta.",
   giovane:"Un abete giovane, sottile sottile. Tra cent'anni sarà grande come gli altri.",
@@ -6278,6 +6292,9 @@ function puntoBosco(c,r){
   else { const f=Math.floor(r); v=lin(F[f],F[f+1],r-f); }
   return {x:50+(c-2)*v[1], y:v[0], k:Math.max(.4,v[2])};
 }
+/* la scala in prospettiva a una certa altezza della scena (come le file della griglia) */
+function scalaBosco(y){ const F=FILE_BOSCO; let i=0; while(i<F.length-2 && y>F[i+1][0]) i++;
+  const t=(y-F[i][0])/(F[i+1][0]-F[i][0]); return Math.max(.4, F[i][2]+(F[i+1][2]-F[i][2])*t); }
 const ANGOLI_DIR = {N:0,NE:45,E:90,SE:135,S:180,SO:225,O:270,NO:315};
 const SCARTO_ELFO = 0.38;
 /* proporzioni: l'elfo è alto il 10% della scena in prima fila; gli oggetti sono misurati su di lui
@@ -6368,6 +6385,11 @@ function preparaBosco(){
     const d=metti(o,IMG_BOSCO[o.img]);
     d.addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine8) return; toccaBosco(o,d); });
     if(o.id==='abete') oggCovo=d;   // il masso è già nel disegno dell'albero chiuso (bos_abete_chiuso.webp)
+  });
+  SASSI_BOSCO.forEach((o,i)=>{
+    const sasso={...o, id:'sasso', k:scalaBosco(o.y)};
+    const d=metti(sasso,IMG_BOSCO[o.img],'sasso'+(o.w<=3?' piccolo':''));
+    d.addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine8) return; toccaBosco({id:'sasso',img:o.img,specchia:o.specchia},d); });
   });
   /* l'elfo, fermo accanto al ceppo */
   elfoBos=document.createElement('img'); elfoBos.className='bos-elfo'; elfoBos.src=IMMAGINI['elfo_'+tipoInv]; elfoBos.alt='';
