@@ -6215,9 +6215,9 @@ const RACCONTO_BOSCO = i => [
   "L'elfo bugiardo della stalla, esiliato proprio in quel bosco, si era pentito, e aveva lasciato la strada per il covo di Bruscolo. "+i+" staccò il biglietto e si incamminò verso la radura."
 ];
 const RACCONTO_CHIUSURA_BOSCO = i => [
-  "La porticina verde cigolò piano. Dietro, una scala di radici scendeva nel cuore della terra, e in fondo tremolava una luce calda, come quella di un camino.",
-  i+" trattenne il fiato. Da laggiù arrivava un tintinnio di sonagli… e lo sbuffo inconfondibile di una renna.",
-  "Le renne erano lì, vicinissime. Ma da qualche parte, nel covo, c'era anche Bruscolo. "+i+" fece un respiro profondo e scese il primo gradino."
+  i+" spinse la porticina, che si aprì cigolando. Oltre la soglia, una scala di radici scendeva nel cuore della terra, e laggiù in fondo tremolava un chiarore arancione, come quello di un camino acceso.",
+  "Dal buio arrivava un tintinnio di sonagli… e poi lo sbuffo inconfondibile di una renna. "+i+" trattenne il fiato: le renne erano lì, vicinissime!",
+  "Ma da qualche parte, nel covo, c'era anche Bruscolo. "+i+" fece un respiro profondo, strinse i pugni e scese il primo gradino."
 ];
 const INDIZIO_BOSCO = "Un piccolo aiuto: di notte, senza bussola, i viaggiatori si orientavano con le stelle. E il muschio? Non è una bussola: cresce dove c'è umido e ombra, non per forza a nord.";
 Object.assign(COMMENTI,{
@@ -6543,7 +6543,7 @@ function arrivo(c,r,perso){
 }
 function boscoRisolto(){
   /* l'elfo è arrivato al grande abete: l'orologio continua finché la porta non è scoperta */
-  dici([{testo:investigatore+" contò l'ultimo passo: era ai piedi del grande abete. Nella neve, davanti a un grosso masso appoggiato alle radici, c'erano due solchi profondi, come se qualcuno l'avesse spostato avanti e indietro tante e tante volte."}],()=>apriBaseAbete());
+  dici([{testo:investigatore+" contò l'ultimo passo: era ai piedi del grande abete, il più vecchio del bosco. Tra le radici c'era un grosso masso coperto di neve, e davanti, nella neve, due solchi profondi."}],()=>apriBaseAbete());
 }
 /* la base dell'abete in grande: nessun suggerimento. Si scopre la porta trascinando il masso col dito;
    accanto alle radici c'è la scatola a molla di Bruscolo (trappola); «Torna indietro» = si rinuncia (errore) */
@@ -6599,9 +6599,9 @@ function spostaMasso(M,verso){
   B.classList.add('aperta'); passoNeve(); setTimeout(passoNeve,250);
   const piccolo=oggCovo&&oggCovo.querySelector('.bos-masso-porta'); if(piccolo) piccolo.style.display='none';
   setTimeout(()=>{ giustoGal();
-    dici([{testo:"Il masso rotolò di lato in uno sbuffo di neve. Dietro, tra le radici dell'abete, c'era una porticina verde, socchiusa: dalla fessura filtrava una luce calda."},
+    dici([{testo:"Il masso rotolò di lato in uno sbuffo di neve. Dove prima c'era la pietra, tra le radici, comparve una porticina verde, socchiusa, con un filo di luce che usciva dalla fessura."},
       pensiero('fine8'),
-      {testo:"Non c'erano dubbi: era il covo di Bruscolo!"}],()=>{
+      {testo:"Spiffero aveva detto la verità."}],()=>{
       /* lo zoom dentro la porta, poi il libro */
       const I=B.querySelector('.interno'); I.style.transformOrigin=`${PORTA_ABETE.x}% ${PORTA_ABETE.y}%`; I.style.transition='transform 1.8s ease-in'; I.style.transform='scale(4)';
       B.classList.add('chiude');
