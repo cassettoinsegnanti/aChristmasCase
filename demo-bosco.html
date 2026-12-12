@@ -6192,23 +6192,23 @@ const PERCORSO_BOSCO = [                             // il biglietto di Spiffero
 const ROSA_SOLO_NORD = true;
 /* gli oggetti della radura: c, r = casella della griglia; oppure x, y liberi con la scala k; w = larghezza in % */
 const OGGETTI_BOSCO = [
-  {id:'ceppo',   img:'ceppo',      c:3, r:3, w:9},
+  {id:'ceppo',   img:'ceppo',      c:3, r:3, w:6.5},
   {id:'abete',   img:'abete_chiuso',c:3, r:0, w:15},
-  {id:'legna',   img:'legna',      c:1, r:0, w:8.5},
-  {id:'pupazzo', img:'pupazzo',    c:0, r:1, w:6.5, trappola:true},
+  {id:'legna',   img:'legna',      c:1, r:0, w:7},
+  {id:'pupazzo', img:'pupazzo',    c:0, r:1, w:8.5, trappola:true},
   {id:'laghetto',img:'laghetto',   c:1, r:1, w:15},
-  {id:'slitta',  img:'slitta',     c:1, r:2, w:10},
+  {id:'slitta',  img:'slitta',     c:1, r:2, w:9},
   {id:'tronco',  img:'tronco_cavo',c:2, r:2, w:11},
   /* 12 dic: un oggetto in ogni punto dove l'elfo si ferma lungo il percorso giusto, più qualcuno altrove */
-  {id:'agrifoglio',img:'agrifoglio',c:3, r:2, w:8},
-  {id:'lanterna',  img:'lanterna',  c:3, r:1, w:5.5},
-  {id:'giovane',   img:'abete_giovane',c:4, r:0, w:6.5},
-  {id:'ascia',     img:'ascia',     c:4, r:1, w:7},
-  {id:'pigne',     img:'pigne',     c:2, r:1, w:6},
-  {id:'cespuglio', img:'cespuglio', c:4, r:2, w:8},
-  {id:'muschio1',img:'muschio', x:14, y:60, k:.8,  w:5, lato:'sinistro'},
-  {id:'muschio2',img:'muschio', x:86, y:54, k:.75, w:5, lato:'destro', specchia:true},
-  {id:'muschio3',img:'muschio', x:46, y:88, k:1.05,w:5, lato:'sinistro'}
+  {id:'agrifoglio',img:'agrifoglio',c:3, r:2, w:6.2},
+  {id:'lanterna',  img:'lanterna',  c:3, r:1, w:6},
+  {id:'giovane',   img:'abete_giovane',c:4, r:0, w:9.4},
+  {id:'ascia',     img:'ascia',     c:4, r:1, w:4.4},
+  {id:'pigne',     img:'pigne',     c:2, r:1, w:2.8},
+  {id:'cespuglio', img:'cespuglio', c:4, r:2, w:7.5},
+  {id:'muschio1',img:'muschio', x:14, y:60, k:.8,  w:6.5, lato:'sinistro'},
+  {id:'muschio2',img:'muschio', x:86, y:54, k:.75, w:6.5, lato:'destro', specchia:true},
+  {id:'muschio3',img:'muschio', x:46, y:88, k:1.05,w:6.5, lato:'sinistro'}
 ];
 const TESTI_BOSCO = {
   ceppo:"Il ceppo spezzato. È da qui che comincia la strada di Spiffero.",
@@ -6279,7 +6279,10 @@ function puntoBosco(c,r){
   return {x:50+(c-2)*v[1], y:v[0], k:Math.max(.4,v[2])};
 }
 const ANGOLI_DIR = {N:0,NE:45,E:90,SE:135,S:180,SO:225,O:270,NO:315};
-const SCARTO_ELFO = 0.38;   // l'elfo si ferma accanto agli oggetti, non sopra
+const SCARTO_ELFO = 0.38;
+/* proporzioni: l'elfo è alto il 10% della scena in prima fila; gli oggetti sono misurati su di lui
+   (lanterna 1,4 volte l'elfo, abete giovane 2 volte, agrifoglio quasi come lui, ceppo con l'ascia al ginocchio, pigne piccole) */
+const ALTEZZA_ELFO = 10;   // l'elfo si ferma accanto agli oggetti, non sopra
 const passoSchermo = ang => { const a=((Math.round(ang/45)*45)%360+360)%360*Math.PI/180; return {dc:Math.round(Math.sin(a)), dr:Math.round(-Math.cos(a))}; };
 
 const illuBosco=document.getElementById('illuBosco'), boscoSx=document.getElementById('boscoSx'), boscoDx=document.getElementById('boscoDx');
@@ -6356,7 +6359,7 @@ function preparaBosco(){
   contZone.appendChild(ormeBos);
   const metti=(o,src,cls)=>{
     const p=o.c!==undefined ? puntoBosco(o.c,o.r) : {x:o.x,y:o.y,k:o.k};
-    const d=document.createElement('div'); d.className='oggetto '+(cls||o.id);
+    const d=document.createElement('div'); d.className='oggetto '+(cls||o.id)+(o.w<=4.5?' piccolo':'');   // i piccoli hanno un'area da toccare più larga
     d.style.left=p.x+'%'; d.style.width=(o.w*p.k)+'%'; d.style.bottom=(100-p.y-1.2*p.k)+'%'; d.style.zIndex=10+Math.round(p.y);
     d.innerHTML=`<img src="${src}" alt=""${o.specchia?' style="transform:scaleX(-1)"':''}>`;
     contZone.appendChild(d); return d;
@@ -6376,7 +6379,7 @@ function preparaBosco(){
 function piazzaElfo(c,r,anima){
   const p=puntoBosco(c,r);
   if(!anima){ elfoBos.style.transition='none'; requestAnimationFrame(()=>requestAnimationFrame(()=>elfoBos.style.transition='')); }
-  elfoBos.style.left=p.x+'%'; elfoBos.style.top=p.y+'%'; elfoBos.style.height=(15*p.k)+'%'; elfoBos.style.zIndex=11+Math.round(p.y);
+  elfoBos.style.left=p.x+'%'; elfoBos.style.top=p.y+'%'; elfoBos.style.height=(ALTEZZA_ELFO*p.k)+'%'; elfoBos.style.zIndex=11+Math.round(p.y);
 }
 
 /* ---------- gli oggetti toccati ---------- */
