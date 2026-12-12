@@ -2970,6 +2970,7 @@ function rientroDallaTavola(foglio,idElfo,statoAtteso,statoDentro,entra){
 function tornaAInizioMissione(){
   /* 12 dic: come all'ufficio postale, dopo un errore il libro volta indietro fino alla pagina d'inizio del capitolo
      e l'elfo brilla sulla tavola d'arrivo; toccandolo si rivolta sull'interno e si rientra */
+  if(capitolo===8 && window.ritornoAllaTorre){ window.ritornoAllaTorre=false; chiudiBiglietto(); chiudiBaseAbete(); stallaScena.classList.remove('on','bos-cammina'); riemergi(tornaAllaTorre); return; }
   if(capitolo===8){ chiudiBiglietto(); chiudiBaseAbete(); stallaScena.classList.remove('on','bos-cammina'); riemergi(()=>tornaAllaTavola(29,'elfoBosco','rientroBosco')); return; }
   if(capitolo===6){ stallaScena.classList.remove('on'); riemergi(()=>tornaAllaTavola(22,'elfoTorre','rientroTorre')); return; }
   if(capitolo===7){ esciDallaGalleria(()=>tornaAllaTavola(25,'elfoGalleria','rientroGalleria')); return; }
@@ -6162,6 +6163,9 @@ const NOTA_BOSCO = "DO";
 const MASSO_PORTA = {left:30.1, width:42.8, bottom:9.2, rotazione:14};   // rotazione in gradi, verso destra; il masso è specchiato
 /* trappola accanto alle radici, solo nella vista ravvicinata: la scatola a molla del negozio (in % dell'immagine dell'abete; altezza) */
 const MOLLA_ABETE = {left:9, bottom:7, altezza:11};
+/* la scatola a molla alla base dell'abete è la trappola più cattiva: riporta al Capitolo VI (la torre dell'orologio),
+   da rifare con la galleria e il bosco. Nella demo del solo Capitolo VIII si mette false e si torna all'inizio del capitolo. */
+if(window.TRAPPOLA_ABETE_TORRE===undefined) window.TRAPPOLA_ABETE_TORRE = true;
 /* la porta, in % dell'immagine dell'abete: lì va lo zoom finale */
 const PORTA_ABETE = {x:51.5, y:79.2};
 /* i solchi nella neve (disegno del prof), in % dell'immagine dell'abete: si vedono solo nella vista ravvicinata */
@@ -6561,12 +6565,25 @@ function apriBaseAbete(){
   S.addEventListener('click',e=>{ e.stopPropagation(); if(fatto||!pronto()) return; fatto=true;
     S.src=IMG_BOSCO.molla_aperta; S.style.height=(MOLLA_ABETE.altezza*1.35)+'%'; S.classList.add('scatta');
     setTimeout(()=>dici([{testo:"Appena la sfiorasti, il coperchio della scatola si spalancò e ne saltò fuori, su una molla, un pupazzo con la faccia di Bruscolo. BOING!"},pensiero('trappola8b')],
-      ()=>errore("Catturato da Bruscolo!","Era una scatola trappola di Bruscolo. Si torna all'inizio del Capitolo VIII.")),700);
+      ()=>{ window.ritornoAllaTorre = window.TRAPPOLA_ABETE_TORRE!==false;
+        errore("Catturato da Bruscolo!", window.ritornoAllaTorre
+          ? "Era la scatola trappola di Bruscolo, e ti ha spedito lontanissimo: si torna al Capitolo VI, la torre dell'orologio!"
+          : "Era una scatola trappola di Bruscolo. Si torna all'inizio del Capitolo VIII."); }),700);
   });
   B.querySelector('#tornaBase').addEventListener('click',e=>{ e.stopPropagation(); if(fatto||!pronto()) return; fatto=true;
     dici([{testo:investigatore+" si allontanò dal grande abete senza scoprirne il segreto. Da qualche parte, tra i rami, qualcuno ridacchiava."}],
       ()=>errore("Strada abbandonata!","Il covo era lì, ma non l'hai trovato. Si torna all'inizio del Capitolo VIII."));
   });
+}
+/* il libro torna indietro fino alla tavola d'arrivo della torre (foglio 22): torre, galleria e bosco si rifanno da capo,
+   ognuno con il suo orologio e il suo contatore degli errori */
+function tornaAllaTorre(){
+  giaEntrati6=false; giaEntrati7=false; giaEntrati8=false;
+  try{ doppiaGalleria(SFONDO_GALLERIA); }catch(_){}
+  const da=girati.lastIndexOf(true);
+  let k=0;
+  for(let i=da;i>=22;i--){ setTimeout(()=>giraIndietro(i),k*260); k++; }
+  setTimeout(()=>{ stato='rientroTorre'; const el=document.getElementById('elfoTorre'); el.src=IMMAGINI['elfo_'+tipoInv]; el.classList.add('rientro'); },k*260+1200);
 }
 function chiudiBaseAbete(){ const B=document.getElementById('baseAbete'); B.classList.remove('on','aperta','chiude'); B.innerHTML=''; }
 function spostaMasso(M,verso){
@@ -6632,6 +6649,8 @@ function entraNelBosco(){
 <style>#demoAvvio button{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(20px,4vh,36px);padding:1vh 2.6vw;border-radius:1.2vh;cursor:pointer;
   background:#efe0b8;color:#3a2313;border:.4vh double #8a6a35;box-shadow:0 .8vh 2vh rgba(0,0,0,.5)}</style>
 <script>
+/* nella demo la scatola trappola riporta all'inizio del Capitolo VIII, non alla torre */
+window.TRAPPOLA_ABETE_TORRE=false;
 document.querySelectorAll('#demoAvvio button').forEach(b=>b.addEventListener('click',e=>{
   e.stopPropagation();
   const tipo=b.dataset.tipo;
