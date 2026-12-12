@@ -1083,7 +1083,8 @@
   /* si vede la parte bassa dell'abete: x 5-95%, y 55-100% dell'immagine */
   .bos-base .interno{position:absolute;left:-5.56%;top:-122.2%;width:111.1%;height:222.2%}
   .bos-base .interno .albero{position:absolute;inset:0;width:100%;height:100%}
-  .bos-base .interno .solchi{position:absolute;pointer-events:none;mix-blend-mode:multiply}
+  .bos-base .neve-masso{position:absolute}
+  .bos-base .neve-masso .solchi{display:block;width:100%;pointer-events:none;filter:brightness(.97)}
   .bos-base .masso{position:absolute;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .35s ease-out;
     filter:drop-shadow(0 .6vh .8vh rgba(20,30,60,.45))}
   .bos-base .masso.preso{transition:none;cursor:grabbing}
@@ -6155,12 +6156,13 @@ const IMG_BOSCO = {
   ceppo:"assets/img/bos_ceppo.webp", abete:"assets/img/bos_abete.webp", masso:"assets/img/bos_masso.webp",
   slitta:"assets/img/bos_slitta.webp", pupazzo:"assets/img/bos_pupazzo.webp", tronco_cavo:"assets/img/bos_tronco_cavo.webp",
   legna:"assets/img/bos_legna.webp", laghetto:"assets/img/bos_laghetto_valle.webp", laghetto_alto:"assets/img/bos_laghetto.webp",
-  covo:"assets/img/bos_covo.webp", abete_porta:"assets/img/bos_abete_porta.webp", solchi:"assets/img/bos_solchi.webp", molla:"assets/img/neg_scatola_molla.webp", molla_aperta:"assets/img/neg_scatola_molla_aperta.webp", muschio:"assets/img/bos_muschio.webp", biglietto:"assets/img/bos_biglietto.webp",
+  covo:"assets/img/bos_covo.webp", abete_porta:"assets/img/bos_abete_porta.webp", solchi:"assets/img/bos_solchi_masso.webp", masso_tondo:"assets/img/bos_masso_tondo.webp", molla:"assets/img/neg_scatola_molla.webp", molla_aperta:"assets/img/neg_scatola_molla_aperta.webp", muschio:"assets/img/bos_muschio.webp", biglietto:"assets/img/bos_biglietto.webp",
   rosa_anello:"assets/img/bos_rosa_anello.webp", rosa_stella:"assets/img/bos_rosa_stella.webp"
 };
 const NOTA_BOSCO = "DO";
 /* il masso che copre la porta, in % dell'immagine dell'abete (bos_abete_porta.webp, 627 × 900) */
-const MASSO_PORTA = {left:30.1, width:42.8, bottom:9.2, rotazione:14};   // rotazione in gradi, verso destra; il masso è specchiato
+/* 12 dic: masso tondo del prof, con i solchi nella neve che portano verso chi guarda (sticker diviso in due: masso e neve) */
+const MASSO_PORTA = {left:32, width:38, bottom:10};
 /* trappola accanto alle radici, solo nella vista ravvicinata: la scatola a molla del negozio (in % dell'immagine dell'abete; altezza) */
 const MOLLA_ABETE = {left:9, bottom:7, altezza:11};
 /* la scatola a molla alla base dell'abete è la trappola più cattiva: riporta al Capitolo VI (la torre dell'orologio),
@@ -6169,7 +6171,8 @@ if(window.TRAPPOLA_ABETE_TORRE===undefined) window.TRAPPOLA_ABETE_TORRE = true;
 /* la porta, in % dell'immagine dell'abete: lì va lo zoom finale */
 const PORTA_ABETE = {x:51.5, y:79.2};
 /* i solchi nella neve (disegno del prof), in % dell'immagine dell'abete: si vedono solo nella vista ravvicinata */
-const SOLCHI_ABETE = {left:43, width:56, bottom:1, rotazione:10};   // ritagliati, specchiati e sfumati: partono dal masso e vengono verso chi guarda                       // incisa dentro il tronco cavo
+/* la neve coi solchi (bos_solchi_masso.webp) in % dell'immagine dell'abete; dentro, il masso sta a left 13.78%, width 45.91%, bottom 69.85% */
+const SOLCHI_ABETE = {left:20.4, width:82.8, bottom:-8.9};
 /* il nord vero, in gradi sullo schermo (0 = in alto, 90 = a destra) */
 const NORD_SCHERMO = 90;
 /* la radura è una griglia di 5 colonne × 4 file, in prospettiva: per ogni fila y della base, distanza fra le colonne, scala */
@@ -6346,8 +6349,8 @@ function preparaBosco(){
     d.addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine8) return; toccaBosco(o,d); });
     if(o.id==='abete'){
       /* il masso davanti alla porta: toccandolo prima del tempo l'elfo dice solo che è un masso */
-      const m=document.createElement('img'); m.className='bos-masso-porta'; m.src=IMG_BOSCO.masso; m.alt='';
-      Object.assign(m.style,{left:MASSO_PORTA.left+'%',width:MASSO_PORTA.width+'%',bottom:MASSO_PORTA.bottom+'%',rotate:MASSO_PORTA.rotazione+'deg',scale:'-1 1'});
+      const m=document.createElement('img'); m.className='bos-masso-porta'; m.src=IMG_BOSCO.masso_tondo; m.alt='';
+      Object.assign(m.style,{left:MASSO_PORTA.left+'%',width:MASSO_PORTA.width+'%',bottom:MASSO_PORTA.bottom+'%'});
       m.addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine8) return; toccaBosco({id:'masso',img:'masso'},d); });
       d.appendChild(m); oggCovo=d;
     }
@@ -6547,9 +6550,12 @@ function apriBaseAbete(){
   const B=document.getElementById('baseAbete');
   B.innerHTML=`<div class="riquadro"><div class="interno">
       <img class="albero" src="${IMG_BOSCO.abete_porta}" alt="La base del grande abete">
-      <img class="solchi" src="${IMG_BOSCO.solchi}" alt="" draggable="false" style="left:${SOLCHI_ABETE.left}%;width:${SOLCHI_ABETE.width}%;bottom:${SOLCHI_ABETE.bottom}%;rotate:${SOLCHI_ABETE.rotazione}deg">
+
       <img class="molla" id="mollaBase" src="${IMG_BOSCO.molla}" alt="Una scatola regalo" draggable="false" style="left:${MOLLA_ABETE.left}%;bottom:${MOLLA_ABETE.bottom}%;height:${MOLLA_ABETE.altezza}%">
-      <img class="masso" id="massoBase" src="${IMG_BOSCO.masso}" alt="Il masso" draggable="false" style="left:${MASSO_PORTA.left}%;width:${MASSO_PORTA.width}%;bottom:${MASSO_PORTA.bottom}%;rotate:${MASSO_PORTA.rotazione}deg;scale:-1 1">
+      <div class="neve-masso" style="left:${SOLCHI_ABETE.left}%;width:${SOLCHI_ABETE.width}%;bottom:${SOLCHI_ABETE.bottom}%">
+        <img class="solchi" src="${IMG_BOSCO.solchi}" alt="" draggable="false">
+        <img class="masso" id="massoBase" src="${IMG_BOSCO.masso_tondo}" alt="Il masso" draggable="false" style="left:13.78%;width:45.91%;bottom:69.85%">
+      </div>
     </div></div><button class="torna" id="tornaBase">↩ Torna indietro</button>`;
   B.classList.add('on'); libero=false;
   const pronto=()=>fumS.classList.contains('nascosto') && B.classList.contains('on') && !B.classList.contains('aperta');
