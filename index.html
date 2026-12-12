@@ -840,6 +840,7 @@
   .cap2 .tavola .buio{display:block}
   .candela{position:absolute;z-index:5;pointer-events:none;display:none;width:4.2%;aspect-ratio:971/987;transform:translate(-35.7%,-13.1%)}
   .cap2 .candela{display:block}
+  .cap2 #tavola{touch-action:none}   /* 12 dic: su iPad il trascinamento della candela non deve diventare uno scorrimento della pagina */
   .candela img,.lumino img{position:absolute;left:0;top:0;width:100%}
   .candela .fiamma,.lumino .fiamma{transform-origin:35.7% 100%;animation:fiammella .2s ease-in-out infinite alternate;filter:drop-shadow(0 0 .6vh rgba(255,200,90,.9))}
   @keyframes fiammella{from{transform:scale(1,1) skewX(-2deg)}to{transform:scale(.94,1.08) skewX(3deg)}}
@@ -1916,46 +1917,33 @@ const DIALOGO = [
   {chi:'mamma', espr:'aspetta', testo:"Non ancora, caro."},
   {chi:'mamma', espr:'idea',    testo:"Oh, ho un'idea! Chiamiamo i migliori elfi investigatori del Polo Nord!"},
   {chi:'babbo', espr:'pensieroso', testo:"Gli elfi investigatori… E quale chiamiamo?"},
-  /* Quattro elfi, quattro risposte per domanda: 2 punti all'elfo principale, 1 a un secondo elfo
-     (che cambia da una domanda all'altra). Vince l'elfo con più punti tra quelli scelti almeno una volta
-     come principali; a parità, quello dell'ultima risposta. Ogni elfo esce 16 volte su 64. */
+  /* 12 dic: Sonaglio tolto, restano tre elfi e due domande con tre risposte ciascuna.
+     Ogni risposta dà 2 punti al suo elfo e 1 al "successivo" nel giro Tizzone → Briciola → Abaco → Tizzone.
+     Così: due risposte allo stesso elfo → vince lui; due elfi diversi → vince sempre quello che segue l'altro nel giro
+     (Tizzone+Briciola → Briciola, Briciola+Abaco → Abaco, Abaco+Tizzone → Tizzone). Non ci sono mai pareggi
+     e ogni elfo esce 3 volte su 9. */
   {azione:'scelta', opzioni:[
-    {testo:"Uno allegro, che metta di buon umore anche te!", punti:{sorridente:2,goloso:1},
-      risposta:{espr:'festoso', testo:"Ah, sì! Con questo muso lungo, un po' di allegria mi farebbe proprio bene."}},
-    {testo:"Uno serio, che non si distragga nemmeno per un secondo.", punti:{musone:2,secchione:1},
+    {testo:"Uno serio, che non si distragga nemmeno per un secondo.", punti:{musone:2,goloso:1},
       risposta:{espr:'pensieroso', testo:"Serio, eh? Ne conosco uno che non sorride dal 1874…"}},
     {testo:"Uno sveglio, che sappia un sacco di cose.", punti:{secchione:2,musone:1},
       risposta:{espr:'pensieroso', testo:"Giusto, per trovare le renne ci vuole testa."}},
-    {testo:"Uno che conosca ogni cucina e ogni dispensa del Polo Nord.", punti:{goloso:2,sorridente:1},
+    {testo:"Uno che conosca ogni cucina e ogni dispensa del Polo Nord.", punti:{goloso:2,secchione:1},
       risposta:{espr:'festoso', testo:"Ah, ne conosco uno che sa dove sono nascosti tutti i biscotti!"}}
-  ]},
-  {chi:'babbo', espr:'pensieroso', testo:"E per seguire le tracce nella neve, di chi abbiamo bisogno?"},
-  {azione:'scelta', opzioni:[
-    {testo:"Di qualcuno che fa amicizia con tutti: le renne lo seguirebbero ovunque.", punti:{sorridente:2,secchione:1},
-      risposta:{espr:'festoso', testo:"Ah, quello lì! Anche le renne ridono alle sue battute."}},
-    {testo:"Di qualcuno che non si arrende mai, anche se brontola.", punti:{musone:2,sorridente:1},
-      risposta:{espr:'pensieroso', testo:"Brontola parecchio, sì… ma non molla mai."}},
-    {testo:"Di qualcuno con un gran fiuto!", punti:{goloso:2,musone:1},
-      risposta:{espr:'festoso', testo:"Ah, il fiuto… Ne conosco uno che sente un biscotto a tre chilometri."}},
-    {testo:"Di qualcuno che sa leggere tutto, anche le impronte.", punti:{secchione:2,goloso:1},
-      risposta:{espr:'pensieroso', testo:"Leggere le impronte… Mmh, sembra una cosa da biblioteca."}}
   ]},
   {chi:'babbo', espr:'pensieroso', testo:"Ultima cosa: che cosa gli diamo per il viaggio?"},
   {azione:'scelta', opzioni:[
-    {testo:"Un campanello e una canzone di Natale.", punti:{sorridente:2,musone:1},
-      risposta:{espr:'festoso', testo:"Una canzone! Così non avrà paura del buio."}},
     {testo:"Una sciarpa pesante e un thermos di cioccolata: là fuori si gela.", punti:{musone:2,goloso:1},
       risposta:{espr:'pensieroso', testo:"Pratico. Niente fronzoli. Mi piace."}},
     {testo:"Un sacchetto di biscotti allo zenzero.", punti:{goloso:2,secchione:1},
       risposta:{espr:'festoso', testo:"Biscotti! Saggia scelta: nessun elfo lavora a pancia vuota."}},
-    {testo:"Una mappa e una lente d'ingrandimento.", punti:{secchione:2,sorridente:1},
+    {testo:"Una mappa e una lente d'ingrandimento.", punti:{secchione:2,musone:1},
       risposta:{espr:'pensieroso', testo:"Mappa e lente… Molto professionale."}}
   ]},
   {chi:'babbo', espr:'festoso', testo:"Ho deciso! So esattamente chi chiamare…"},
   {azione:'rivelaElfo'}
 ];
 
-/* I QUATTRO ELFI: nome, la frase ironica di Mamma Natale e la risposta dell'elfo */
+/* GLI ELFI: nome, la frase ironica di Mamma Natale e la risposta dell'elfo */
 const ELFI = {
   sorridente:{nome:"Sonaglio", lode:"Sonaglio, ti abbiamo scelto per la tua serietà e il tuo contegno: non ridi mai, vero?",
               risposta:"Ah ah ah! Io? Mai! Ah ah ah! Scusate… si parte?"},
@@ -1966,7 +1954,7 @@ const ELFI = {
   secchione: {nome:"Abaco",    lode:"Abaco, ti abbiamo scelto perché non ti vanti mai di sapere tutto.",
               risposta:"In effetti so quasi tutto. Le renne, per esempio, sono otto. Più Rudolph, ovviamente."}
 };
-const punteggio={sorridente:0,musone:0,goloso:0,secchione:0}, principali={sorridente:0,musone:0,goloso:0,secchione:0};
+const punteggio={musone:0,goloso:0,secchione:0}, principali={musone:0,goloso:0,secchione:0};   // Sonaglio tolto il 12 dicembre
 let elfoScelto=null, ultimaScelta=null;   // a parità di punti vince l'elfo dell'ultima risposta
 const IMMAGINI_ELFI = {"elfo_sorridente": "assets/img/elfo_sorridente.webp", "elfo_musone": "assets/img/elfo_musone.webp", "elfo_goloso": "assets/img/elfo_goloso.webp", "elfo_secchione": "assets/img/elfo_secchione.webp"};
 const IMMAGINI = {"babbo_sconvolto": "assets/img/babbo_sconvolto.webp", "babbo_pensieroso": "assets/img/babbo_pensieroso.webp", "babbo_festoso": "assets/img/babbo_festoso.webp", "babbo_occhiali": "assets/img/babbo_occhiali.webp", "mamma_pensierosa": "assets/img/mamma_pensierosa.webp", "mamma_racconta": "assets/img/mamma_racconta.webp", "mamma_sorpresa": "assets/img/mamma_sorpresa.webp", "mamma_arrabbiata": "assets/img/mamma_arrabbiata.webp", "mamma_idea": "assets/img/mamma_idea.webp", "mamma_aspetta": "assets/img/mamma_aspetta.webp", "casa": "assets/img/casa.webp"};
@@ -2284,7 +2272,7 @@ fogli[4].addEventListener('click',()=>{
   if(stato!=='casaRitorno') return;
   stato='testoC';
   document.getElementById('angoloC').classList.remove('on');
-  const tipo=(window.elfoScelto&&window.elfoScelto.tipo)||'sorridente';
+  const tipo=(window.elfoScelto&&window.elfoScelto.tipo)||'musone';
   const story=document.getElementById('testoC'); story.innerHTML='';
   testoPartenza=preparaTesto(story,[PARTENZA[tipo],ARRIVO],true);
   adatta(story);
@@ -2497,7 +2485,7 @@ const COMMENTI = {
 
 /* ---------- stato della tappa ---------- */
 let capitolo=1, fine2=false;
-let investigatore='Sonaglio', tipoInv='sorridente', libero=false, finita=false;
+let investigatore='Tizzone', tipoInv='musone', libero=false, finita=false;
 const esaminati=new Set();
 let errori=0, inizioTappa=0, orologioTimer=null, indizioDato=false;
 window.TEMPI = window.TEMPI || {};
@@ -2586,7 +2574,7 @@ const elTest={};
 
 /* ---------- costruzione della scena ---------- */
 function preparaStalla(){
-  tipoInv=(window.elfoScelto&&window.elfoScelto.tipo)||'sorridente';
+  tipoInv=(window.elfoScelto&&window.elfoScelto.tipo)||'musone';
   investigatore=ELFI[tipoInv].nome;
   tondoS.style.backgroundImage=`url("${IMMAGINI['elfo_'+tipoInv]}")`;
   /* inquadratura della faccia nel tondo, elfo per elfo (x%, y%) */
@@ -3222,15 +3210,30 @@ function illuminato(e){
   if(capitolo===2) buio2.style.setProperty('--r',(RAGGIO()*(0.95+Math.random()*0.1)).toFixed(1)+'px');
   setTimeout(tremolaCandela,90+Math.random()*80);
 })();
+/* 12 dic: col dito (iPad) la luce non sta più sotto il polpastrello ma un po' più in alto,
+   come se si tenesse la candela per il piattino: così il dito non copre ciò che si sta scoprendo.
+   Verso il fondo dello schermo lo scarto si riduce, così si arriva a illuminare anche i libri più in basso.
+   Col mouse la luce resta sulla punta del puntatore. */
+const SCARTO_DITO = 1.05;   // quanto più in alto sta la luce rispetto al dito, in raggi della candela
+function puntoCandela(e){
+  const p=puntoInTavola(e);
+  if(e.pointerType!=='touch') return p;
+  const S=RAGGIO()*SCARTO_DITO, fondo=Math.min(p.r.bottom, window.innerHeight);
+  const resto=Math.max(0, fondo-e.clientY);              // quanto spazio c'è sotto il dito
+  const scarto=S*Math.min(1, resto/(S*2));               // vicino al fondo lo scarto cala piano piano
+  return {x:p.x, y:Math.max(0,p.y-scarto/p.r.height*100), r:p.r};
+}
 tavola.addEventListener('pointerdown',e=>{
   if(capitolo!==2) return;
   toccoIlluminato=illuminato(e);
-  if(!toccoIlluminato){ const p=puntoInTavola(e); metticandela(p.x,p.y); }
+  if(!toccoIlluminato){ const p=puntoCandela(e); metticandela(p.x,p.y); }
 });
 tavola.addEventListener('pointermove',e=>{
   if(capitolo!==2) return;
-  if(e.pointerType==='mouse' || e.buttons){ const p=puntoInTavola(e); metticandela(p.x,p.y); toccoIlluminato=true; }
+  if(e.pointerType==='mouse' || e.buttons){ const p=puntoCandela(e); metticandela(p.x,p.y); toccoIlluminato=true; }
 });
+/* si apre solo ciò che si tocca dentro la luce (anche alla fine di un trascinamento col dito, che ora sta sotto la luce) */
+const toccoValido = e => toccoIlluminato && illuminato(e);
 
 function preparaBiblioteca(){
   stallaScena.classList.add('cap2');
@@ -3242,7 +3245,7 @@ function preparaBiblioteca(){
     const d=document.createElement('div'); d.className='oggetto libro2'+(cls?' '+cls:'');
     d.style.left=o.x+'%'; d.style.width=o.w+'%'; d.style.bottom=(100-o.y)+'%';
     d.innerHTML=html;
-    d.addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine2) return; if(!toccoIlluminato) return; toccaLibro(o,d); });
+    d.addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine2) return; if(!toccoValido(e)) return; toccaLibro(o,d); });
     return d;
   };
   const libro=o=>crea(o,`<img src="${IMG_BIBLIO[o.id]}" alt="" style="transform:rotate(${-(o.r||0)}deg);transform-origin:50% 100%;${o.l?`filter:brightness(${o.l})`:''}">`);
@@ -3253,7 +3256,7 @@ function preparaBiblioteca(){
     `<img src="${IMG_BIBLIO.lucchetto}" alt="Lucchetto">${CIFRE_X.map((x,i)=>`<span class="cifra" style="left:${x}%">0</span>`).join('')}<div class="brina"></div>`,'lucchetto');
   L.id='lucchettoPorta'; contZone.appendChild(L);
   const z=document.createElement('div'); z.className='zona'; Object.assign(z.style,{left:'11%',top:'51%',width:'20%',height:'15%'});
-  z.addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine2) return; if(!toccoIlluminato) return; toccaLibro({id:'leggio'},z); });
+  z.addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine2) return; if(!toccoValido(e)) return; toccaLibro({id:'leggio'},z); });
   contZone.insertBefore(z,contZone.firstChild);
   metticandela(50,66);
 }
