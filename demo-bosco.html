@@ -1083,10 +1083,9 @@
   /* si vede la parte bassa dell'abete: x 5-95%, y 55-100% dell'immagine */
   .bos-base .interno{position:absolute;left:-5.56%;top:-122.2%;width:111.1%;height:222.2%}
   .bos-base .interno .albero{position:absolute;inset:0;width:100%;height:100%}
-  .bos-base .neve-masso{position:absolute}
-  .bos-base .neve-masso .solchi{display:block;width:100%;pointer-events:none;filter:brightness(.97)}
+  .bos-base .interno .albero.chiuso{transition:opacity .35s}
   .bos-base .masso{position:absolute;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .35s ease-out;
-    filter:drop-shadow(0 .6vh .8vh rgba(20,30,60,.45))}
+    }
   .bos-base .masso.preso{transition:none;cursor:grabbing}
   .bos-base .molla{position:absolute;cursor:pointer;width:auto;filter:brightness(.92) saturate(.85) drop-shadow(0 .5vh .6vh rgba(20,30,60,.45));transform-origin:50% 100%}
   .bos-base .molla.scatta{animation:boing .7s cubic-bezier(.3,1.8,.5,1)}
@@ -6156,13 +6155,15 @@ const IMG_BOSCO = {
   ceppo:"assets/img/bos_ceppo.webp", abete:"assets/img/bos_abete.webp", masso:"assets/img/bos_masso.webp",
   slitta:"assets/img/bos_slitta.webp", pupazzo:"assets/img/bos_pupazzo.webp", tronco_cavo:"assets/img/bos_tronco_cavo.webp",
   legna:"assets/img/bos_legna.webp", laghetto:"assets/img/bos_laghetto_valle.webp", laghetto_alto:"assets/img/bos_laghetto.webp",
-  covo:"assets/img/bos_covo.webp", abete_porta:"assets/img/bos_abete_porta.webp", solchi:"assets/img/bos_solchi_masso.webp", masso_tondo:"assets/img/bos_masso_tondo.webp", molla:"assets/img/neg_scatola_molla.webp", molla_aperta:"assets/img/neg_scatola_molla_aperta.webp", muschio:"assets/img/bos_muschio.webp", biglietto:"assets/img/bos_biglietto.webp",
+  covo:"assets/img/bos_covo.webp", abete_porta:"assets/img/bos_abete_aperto.webp", abete_chiuso:"assets/img/bos_abete_chiuso.webp", masso_pezzo:"assets/img/bos_masso_pezzo.webp", solchi:"assets/img/bos_solchi_masso.webp", masso_tondo:"assets/img/bos_masso_tondo.webp", molla:"assets/img/neg_scatola_molla.webp", molla_aperta:"assets/img/neg_scatola_molla_aperta.webp", muschio:"assets/img/bos_muschio.webp", biglietto:"assets/img/bos_biglietto.webp",
   rosa_anello:"assets/img/bos_rosa_anello.webp", rosa_stella:"assets/img/bos_rosa_stella.webp"
 };
 const NOTA_BOSCO = "DO";
 /* il masso che copre la porta, in % dell'immagine dell'abete (bos_abete_porta.webp, 627 × 900) */
 /* 12 dic: masso tondo del prof, con i solchi nella neve che portano verso chi guarda (sticker diviso in due: masso e neve) */
-const MASSO_PORTA = {left:32, width:38, bottom:10};
+/* 12 dic, sera: due disegni del prof, l'abete col masso (chiuso) e l'abete con la porta (aperto), perfettamente sovrapponibili.
+   Il masso da trascinare è un ritaglio ellittico sfumato dell'albero chiuso, in % dell'immagine: */
+const MASSO_PORTA = {left:40.9, top:72.5, width:21.8};
 /* trappola accanto alle radici, solo nella vista ravvicinata: la scatola a molla del negozio (in % dell'immagine dell'abete; altezza) */
 const MOLLA_ABETE = {left:9, bottom:7, altezza:11};
 /* la scatola a molla alla base dell'abete è la trappola più cattiva: riporta al Capitolo VI (la torre dell'orologio),
@@ -6190,7 +6191,7 @@ const ROSA_SOLO_NORD = true;
 /* gli oggetti della radura: c, r = casella della griglia; oppure x, y liberi con la scala k; w = larghezza in % */
 const OGGETTI_BOSCO = [
   {id:'ceppo',   img:'ceppo',      c:3, r:3, w:9},
-  {id:'abete',   img:'abete_porta',c:3, r:0, w:15},
+  {id:'abete',   img:'abete_chiuso',c:3, r:0, w:15},
   {id:'legna',   img:'legna',      c:1, r:0, w:8.5},
   {id:'pupazzo', img:'pupazzo',    c:0, r:1, w:6.5, trappola:true},
   {id:'laghetto',img:'laghetto',   c:1, r:1, w:15},
@@ -6347,13 +6348,7 @@ function preparaBosco(){
   OGGETTI_BOSCO.forEach(o=>{
     const d=metti(o,IMG_BOSCO[o.img]);
     d.addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine8) return; toccaBosco(o,d); });
-    if(o.id==='abete'){
-      /* il masso davanti alla porta: toccandolo prima del tempo l'elfo dice solo che è un masso */
-      const m=document.createElement('img'); m.className='bos-masso-porta'; m.src=IMG_BOSCO.masso_tondo; m.alt='';
-      Object.assign(m.style,{left:MASSO_PORTA.left+'%',width:MASSO_PORTA.width+'%',bottom:MASSO_PORTA.bottom+'%'});
-      m.addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine8) return; toccaBosco({id:'masso',img:'masso'},d); });
-      d.appendChild(m); oggCovo=d;
-    }
+    if(o.id==='abete') oggCovo=d;   // il masso è già nel disegno dell'albero chiuso (bos_abete_chiuso.webp)
   });
   /* l'elfo, fermo accanto al ceppo */
   elfoBos=document.createElement('img'); elfoBos.className='bos-elfo'; elfoBos.src=IMMAGINI['elfo_'+tipoInv]; elfoBos.alt='';
@@ -6549,13 +6544,10 @@ function boscoRisolto(){
 function apriBaseAbete(){
   const B=document.getElementById('baseAbete');
   B.innerHTML=`<div class="riquadro"><div class="interno">
-      <img class="albero" src="${IMG_BOSCO.abete_porta}" alt="La base del grande abete">
-
+      <img class="albero" src="${IMG_BOSCO.abete_porta}" alt="">
+      <img class="albero chiuso" id="alberoChiuso" src="${IMG_BOSCO.abete_chiuso}" alt="La base del grande abete">
       <img class="molla" id="mollaBase" src="${IMG_BOSCO.molla}" alt="Una scatola regalo" draggable="false" style="left:${MOLLA_ABETE.left}%;bottom:${MOLLA_ABETE.bottom}%;height:${MOLLA_ABETE.altezza}%">
-      <div class="neve-masso" style="left:${SOLCHI_ABETE.left}%;width:${SOLCHI_ABETE.width}%;bottom:${SOLCHI_ABETE.bottom}%">
-        <img class="solchi" src="${IMG_BOSCO.solchi}" alt="" draggable="false">
-        <img class="masso" id="massoBase" src="${IMG_BOSCO.masso_tondo}" alt="Il masso" draggable="false" style="left:13.78%;width:45.91%;bottom:69.85%">
-      </div>
+      <img class="masso" id="massoBase" src="${IMG_BOSCO.masso_pezzo}" alt="Il masso" draggable="false" style="left:${MASSO_PORTA.left}%;top:${MASSO_PORTA.top}%;width:${MASSO_PORTA.width}%">
     </div></div><button class="torna" id="tornaBase">↩ Torna indietro</button>`;
   B.classList.add('on'); libero=false;
   const pronto=()=>fumS.classList.contains('nascosto') && B.classList.contains('on') && !B.classList.contains('aperta');
@@ -6563,8 +6555,9 @@ function apriBaseAbete(){
   M.addEventListener('pointerdown',e=>{ if(fatto||!pronto()) return; e.preventDefault(); e.stopPropagation(); giu={x:e.clientX,w:M.getBoundingClientRect().width}; try{M.setPointerCapture(e.pointerId);}catch(_){} M.classList.add('preso'); });
   M.addEventListener('pointermove',e=>{ if(!giu||fatto) return; e.preventDefault();
     const dx=Math.max(-giu.w*1.2,Math.min(giu.w*1.2,e.clientX-giu.x)); M.style.transform=`translateX(${dx}px) rotate(${dx/giu.w*25}deg)`;
+    if(Math.abs(dx)>6) B.querySelector('#alberoChiuso').style.opacity='0';   // sotto il masso c'è già l'albero con la porta
     if(Math.abs(dx)>giu.w*.55){ fatto=true; spostaMasso(M,Math.sign(dx)); } });
-  const lascia=()=>{ if(!giu||fatto){ giu=null; return; } giu=null; M.classList.remove('preso'); M.style.transform=''; };
+  const lascia=()=>{ if(!giu||fatto){ giu=null; return; } giu=null; M.classList.remove('preso'); M.style.transform=''; B.querySelector('#alberoChiuso').style.opacity=''; };
   M.addEventListener('pointerup',lascia); M.addEventListener('pointercancel',lascia);
   M.addEventListener('click',e=>e.stopPropagation());
   const S=B.querySelector('#mollaBase');
