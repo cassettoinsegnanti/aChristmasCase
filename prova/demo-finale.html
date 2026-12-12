@@ -5874,7 +5874,7 @@ const IMG_TORRE = {
   sfondo:"assets/img/torre.webp", foto:"assets/img/tor_foto.webp", retro:"assets/img/tor_foto_retro.webp",
   indovinello:"assets/img/foglio_combinazione.webp", scatola:"assets/img/neg_scatola_cartone.webp",
   pacco_verde:"assets/img/neg_pacco_verde.webp", cartellino:"assets/img/tor_girami.webp",
-  pergamena:"assets/img/pergamena.webp", biglietto:"assets/img/tor_foto_biglietto.webp", stropicciata:"assets/img/cart_stropicciata.webp", piegato:"assets/img/cart_foglio_piegato.webp"
+  pergamena:"assets/img/tor_pergamena.webp", biglietto:"assets/img/tor_foto_biglietto.webp", stropicciata:"assets/img/cart_stropicciata.webp", piegato:"assets/img/cart_foglio_piegato.webp"
 };
 const NOTA_TORRE = "MI";                       // incisa sul disco del pendolo
 const QUADRANTE = {cx:976, cy:436, r:174};     // centro e raggio del quadrante, in pixel del disegno (1586 × 992)
@@ -5891,13 +5891,13 @@ const TOLLERANZA_MINUTI = 1;
 const ORE_DA = 10.75, ORE_A = 11.95;
 /* gli oggetti: x = centro, y = base, w = larghezza (in %) */
 const FOTO_TORRE = {x:35.6, y:61.8, w:4.6};
-const SCATOLA_TORRE = {x:50.5, y:92, w:6.6};            // dentro c'è l'indovinello di Bruscolo
-const PACCO_TORRE = {x:70.5, y:93.8, w:4.4};             // trappola: il pacco verde
+const SCATOLA_TORRE = {x:31, y:79, w:5.4};            // dentro c'è l'indovinello di Bruscolo
+const PACCO_TORRE = {x:61, y:85, w:3.8};             // trappola: il pacco verde
 const CARTELLINO_TORRE = {x:73.2, y:65.3, w:1.8};        // trappola: «Girami!» appeso al perno della grande ruota
 const REGOLE_TORRE = {x:81.6, y:70.2, w:5.6};            // la pergamena con le regole del custode, sul banco
 const CARTE_TORRE = [
-  {img:'stropicciata', x:40.8, y:86.5, w:2.8, r:-10, testo:"Una brutta copia del custode, tutta stropicciata: «Olio per gli ingranaggi: II bottiglie. Candele: XII.» Niente di utile."},
-  {img:'piegato',      x:62.5, y:90.5, w:3.4, r:6,   testo:"Un foglio piegato in quattro: «Lucidare il pendolo ogni III settimane.» Il custode era proprio un tipo preciso."}
+  {img:'stropicciata', x:46, y:74.5, w:2.3, r:-10, testo:"Una brutta copia del custode, tutta stropicciata: «Olio per gli ingranaggi: II bottiglie. Candele: XII.» Niente di utile."},
+  {img:'piegato',      x:24, y:92.5, w:3.4, r:6,   testo:"Un foglio piegato in quattro: «Lucidare il pendolo ogni III settimane.» Il custode era proprio un tipo preciso."}
 ];
 /* zone da toccare sul disegno [left, top, width, height] */
 const ZONE_TORRE = [
