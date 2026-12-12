@@ -6247,7 +6247,7 @@ Object.assign(COMMENTI,{
     goloso:"Speravo ci fossero dei dolci… e invece c'era la faccia di Bruscolo. Che spavento!",
     secchione:"La stessa scatola a molla del negozio di giocattoli. Avrei dovuto riconoscerla subito."},
   fine8:{
-    sorridente:"Ce l'ho fatta! La porta del covo! Le renne sono qui sotto, me lo sento!",
+    sorridente:"Ce l'ho fatta! La porta del covo di Bruscolo!",
     musone:"Una porta verde tra le radici. Elegante, per essere la tana di un dispettoso.",
     goloso:"Una porticina tra le radici… e da dentro arriva un profumo di biscotti allo zenzero. Ti ho trovato, Bruscolo!",
     secchione:"Nord trovato, passi contati, porta trovata. La geografia non sbaglia mai."}
@@ -6601,7 +6601,7 @@ function spostaMasso(M,verso){
   setTimeout(()=>{ giustoGal();
     dici([{testo:"Il masso rotolò di lato in uno sbuffo di neve. Dietro, tra le radici dell'abete, c'era una porticina verde, socchiusa: dalla fessura filtrava una luce calda."},
       pensiero('fine8'),
-      {testo:"Non c'erano dubbi: era il covo di Bruscolo! E da dentro arrivava un rumore di zoccoli…"}],()=>{
+      {testo:"Non c'erano dubbi: era il covo di Bruscolo!"}],()=>{
       /* lo zoom dentro la porta, poi il libro */
       const I=B.querySelector('.interno'); I.style.transformOrigin=`${PORTA_ABETE.x}% ${PORTA_ABETE.y}%`; I.style.transition='transform 1.8s ease-in'; I.style.transform='scale(4)';
       B.classList.add('chiude');
