@@ -6158,7 +6158,7 @@ const IMG_BOSCO = {
 };
 const NOTA_BOSCO = "DO";
 /* il masso che copre la porta, in % dell'immagine dell'abete (bos_abete_porta.webp, 627 × 900) */
-const MASSO_PORTA = {left:30.1, width:42.8, bottom:9.2};
+const MASSO_PORTA = {left:30.1, width:42.8, bottom:9.2, rotazione:14};   // rotazione in gradi, verso destra
 /* la porta, in % dell'immagine dell'abete: lì va lo zoom finale */
 const PORTA_ABETE = {x:51.5, y:79.2};                       // incisa dentro il tronco cavo
 /* il nord vero, in gradi sullo schermo (0 = in alto, 90 = a destra) */
@@ -6333,7 +6333,7 @@ function preparaBosco(){
     if(o.id==='abete'){
       /* il masso davanti alla porta: toccandolo prima del tempo l'elfo dice solo che è un masso */
       const m=document.createElement('img'); m.className='bos-masso-porta'; m.src=IMG_BOSCO.masso; m.alt='';
-      Object.assign(m.style,{left:MASSO_PORTA.left+'%',width:MASSO_PORTA.width+'%',bottom:MASSO_PORTA.bottom+'%'});
+      Object.assign(m.style,{left:MASSO_PORTA.left+'%',width:MASSO_PORTA.width+'%',bottom:MASSO_PORTA.bottom+'%',rotate:MASSO_PORTA.rotazione+'deg'});
       m.addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine8) return; toccaBosco({id:'masso',img:'masso'},d); });
       d.appendChild(m); oggCovo=d;
     }
@@ -6534,8 +6534,8 @@ function apriBaseAbete(){
   const B=document.getElementById('baseAbete');
   B.innerHTML=`<div class="riquadro"><div class="interno">
       <img class="albero" src="${IMG_BOSCO.abete_porta}" alt="La base del grande abete">
-      <svg class="solchi" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M72 89.6 C78 89.2 84 89.8 90 89.4" stroke="rgba(70,90,130,.5)" stroke-width="3" vector-effect="non-scaling-stroke" fill="none" stroke-linecap="round"/><path d="M72 91.2 C78 91 84 91.5 90 91.1" stroke="rgba(70,90,130,.45)" stroke-width="3" vector-effect="non-scaling-stroke" fill="none" stroke-linecap="round"/></svg>
-      <img class="masso" id="massoBase" src="${IMG_BOSCO.masso}" alt="Il masso" draggable="false" style="left:${MASSO_PORTA.left}%;width:${MASSO_PORTA.width}%;bottom:${MASSO_PORTA.bottom}%">
+      
+      <img class="masso" id="massoBase" src="${IMG_BOSCO.masso}" alt="Il masso" draggable="false" style="left:${MASSO_PORTA.left}%;width:${MASSO_PORTA.width}%;bottom:${MASSO_PORTA.bottom}%;rotate:${MASSO_PORTA.rotazione}deg">
     </div><div class="avviso">Spingi il masso col dito</div></div>`;
   B.classList.add('on'); libero=false;
   dici([{testo:"Trascina il masso col dito per spostarlo."}],()=>{ libero=false; });
