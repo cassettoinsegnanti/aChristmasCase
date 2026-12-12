@@ -95,6 +95,10 @@
     overflow:hidden;
   }
   .face.back{transform:rotateY(180deg)}
+  /* 12 dic: a foglio fermo si nasconde la faccia rivolta all'indietro. Con il solo backface-visibility
+     gli elfi delle tavole (isolation) e i segni animati della mappa trasparivano sulla pagina seguente */
+  .leaf.girato:not(.inVolo)>.face.front{visibility:hidden}
+  .leaf:not(.girato):not(.inVolo)>.face.back{visibility:hidden}
 
   /* ---------- COPERTINA ---------- */
   .cover-front{
@@ -285,6 +289,8 @@
   .bruscolo-tetto{position:absolute;z-index:2;pointer-events:none;filter:brightness(.6) saturate(.8) drop-shadow(0 0 1.2cqw rgba(200,230,255,.45));transition:opacity 1.6s,transform 1.6s}
   .bruscolo-tetto.via{opacity:0;transform:translateY(25%) rotate(-12deg)}
   .elfo-intro{position:absolute;left:58%;bottom:5%;height:40%;z-index:2;pointer-events:none;filter:drop-shadow(0 .5cqw .7cqw rgba(0,0,0,.4))}
+  /* 12 dic: senza isolation, in Chrome l'elfo delle tavole d'arrivo finiva dietro la pagina e non si vedeva */
+  #illuPosta,#illuForno,#illuNegozio,#illuTorre,#illuGalleria{isolation:isolate}
   /* l'elfo torna da Mamma Natale con la mappa (tavola composta: stanza + sticker) */
   .ritorno{background-size:auto 100%;background-position:6% center}
   .ritorno .velo{z-index:4}   /* gli sticker della tavola compaiono insieme all'acquerello, non prima */
@@ -339,6 +345,7 @@
   .elfo-porta{position:absolute;left:63%;top:47%;height:40%;z-index:3;cursor:pointer;opacity:0;pointer-events:none;
     transform:scale(.6);transform-origin:50% 100%;transition:opacity .9s,transform .9s cubic-bezier(.3,1.5,.5,1)}
   .elfo-porta.on{opacity:1;pointer-events:auto;transform:scale(1);animation:bagliore 1.3s ease-in-out infinite}
+  .elfo-intro.rientro{pointer-events:auto;cursor:pointer;z-index:3;animation:bagliore 1.3s ease-in-out infinite}   /* 12 dic: dopo un errore all'ufficio postale l'elfo brilla sulla pagina d'inizio del capitolo */
 
   /* pulsante finale */
   .inizia{
@@ -374,7 +381,7 @@
   .banco-btn span{font-family:'Dancing Script',cursive;font-weight:700;color:var(--red);margin-left:.4vw}
   .banco-btn.lampeggia{animation:respiroBtn 1.3s ease-in-out infinite}
   @keyframes respiroBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-  .cap3 .banco-btn{display:block}
+  .cap3 #bancoBtn{display:block}   /* 12 dic: solo il banco; prima si vedeva anche «Dai la carica all'orologio» sopra il contatore */
   /* quando i dodici pezzi sono trovati: il banco pulsa e un cartellino indica dove toccare */
   .banco-btn.pronto{animation:prontoBtn 1.2s ease-in-out infinite}
   .banco-btn.pronto::after{content:"↑ Tocca qui per smistare le lettere";position:absolute;top:calc(100% + 1.2vh);right:0;white-space:nowrap;
@@ -984,7 +991,6 @@
 <div class="luce fuoco" id="luceFuoco"></div>
 <div class="luce alone" id="luceAlone"></div><div class="luce candela" id="luceCandela"></div><div class="luce fiammella" id="luceFiammella"></div>
 <div id="scintille"></div>
-<button class="audio" id="audio" title="Suono del camino">🔈</button>
 
 <div class="scene" id="scene">
  <div class="inclinazione">
@@ -1627,54 +1633,14 @@ function scintilla(){
 }
 scintilla();
 
-/* crepitio del camino, generato al momento (nessun file audio) */
-let audioCtx=null, volume=null, suonoAcceso=false;
-function avviaFuoco(){
-  if(audioCtx) return;
-  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-  volume=audioCtx.createGain(); volume.gain.value=0; volume.connect(audioCtx.destination);
-  // fruscio di fondo: rumore "marrone" filtrato basso
-  const len=audioCtx.sampleRate*4, buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate), d=buf.getChannelData(0);
-  let ult=0; for(let i=0;i<len;i++){ ult=(ult+.02*(Math.random()*2-1))/1.02; d[i]=ult*3.2; }
-  const fondo=audioCtx.createBufferSource(); fondo.buffer=buf; fondo.loop=true;
-  const lp=audioCtx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=420;
-  const gF=audioCtx.createGain(); gF.gain.value=.55;
-  fondo.connect(lp).connect(gF).connect(volume); fondo.start();
-  // schiocchi del legno
-  const sch=audioCtx.createBuffer(1,audioCtx.sampleRate*.05,audioCtx.sampleRate), sd=sch.getChannelData(0);
-  for(let i=0;i<sd.length;i++) sd[i]=(Math.random()*2-1)*Math.pow(1-i/sd.length,6);
-  function schiocco(){
-    const n=Math.random()<.25?2+Math.floor(Math.random()*3):1;
-    for(let k=0;k<n;k++){
-      const src=audioCtx.createBufferSource(); src.buffer=sch; src.playbackRate.value=.6+Math.random()*1.4;
-      const bp=audioCtx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=900+Math.random()*3500; bp.Q.value=.8;
-      const g=audioCtx.createGain(); g.gain.value=.15+Math.random()*.55;
-      src.connect(bp).connect(g).connect(volume); src.start(audioCtx.currentTime+k*(.02+Math.random()*.06));
-    }
-    setTimeout(schiocco,80+Math.random()*(Math.random()<.2?900:300));
-  }
-  schiocco();
-}
-const btnAudio=document.getElementById('audio');
-/* il crepitio si sente solo quando si vede il libro sul leggio:
-   dentro una scena a tutto schermo sfuma via, e torna quando si esce */
-let dentroScena=false;
-function aggiornaVolume(){
-  if(!volume) return;
-  volume.gain.setTargetAtTime(suonoAcceso&&!dentroScena?.55:0,audioCtx.currentTime,.5);
-}
-function suonoScena(dentro){ dentroScena=dentro; aggiornaVolume(); }
-function impostaSuono(acceso){
-  avviaFuoco(); audioCtx.resume();
-  suonoAcceso=acceso;
-  aggiornaVolume();
-  btnAudio.textContent=acceso?'🔊':'🔈';
-}
-btnAudio.addEventListener('click',e=>{e.stopPropagation();impostaSuono(!suonoAcceso);});
-/* il suono parte da solo al primo tocco (i browser non permettono prima) */
-addEventListener('pointerdown',function primo(e){
+/* 12 dic: tolto il crepitio del camino (girava di continuo e pesava sul processore dell'iPad).
+   Resta solo l'avvio dell'audio al primo tocco (i browser non lo permettono prima), che serve agli
+   altri effetti (risata di Bruscolo, xilofono, torre, galleria). Il pulsante dell'altoparlante è tolto. */
+let audioCtx=null;
+function suonoScena(dentro){}
+addEventListener('pointerdown',function primo(){
   removeEventListener('pointerdown',primo);
-  if(e.target!==btnAudio) impostaSuono(true);
+  try{ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); audioCtx.resume(); }catch(e){}
 });
 
 /* ---------- testo lettera per lettera, come col pennino ----------
@@ -1765,12 +1731,20 @@ function aggiornaFogli(){
     f.style.transform = girati[i]
       ? `translateZ(${(n+i+1)*s}cqw) rotateY(-180deg)`
       : `translateZ(${(n-i)*s}cqw)`;
+    f.classList.toggle('girato',girati[i]);
     const vicino = (i>=L-1 && i<=L) || (i>=U && i<=U+1);
     f.style.visibility = vicino ? '' : 'hidden';
   });
 }
 aggiornaFogli();
+/* durante la voltata (1,5 s) si vedono tutte e due le facce */
+const timerVolo=[];
+function inVolo(i){
+  fogli[i].classList.add('inVolo'); clearTimeout(timerVolo[i]);
+  timerVolo[i]=setTimeout(()=>fogli[i].classList.remove('inVolo'),1600);
+}
 function gira(i){
+  inVolo(i);
   girati[i]=true;
   fogli[i].classList.add('turning');
   setTimeout(()=>fogli[i].classList.remove('turning'),800);
@@ -2794,13 +2768,32 @@ function errore(titolo,sotto){
     tornaAInizioMissione();
   };
 }
+function tornaAllaTavola(foglio,idElfo,nuovoStato){
+  const el=document.getElementById(idElfo);
+  giraIndietro(foglio);
+  setTimeout(()=>{ stato=nuovoStato; el.src=IMMAGINI['elfo_'+tipoInv]; el.classList.add('rientro'); },900);
+}
+/* toccando l'elfo che brilla sulla tavola d'arrivo il libro rivolta sull'interno e si rientra da capo */
+function rientroDallaTavola(foglio,idElfo,statoAtteso,statoDentro,entra){
+  const el=document.getElementById(idElfo);
+  el.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(stato!==statoAtteso) return;
+    stato=statoDentro; el.classList.remove('rientro');
+    gira(foglio);
+    setTimeout(()=>tuffati(null,entra),1300);
+  });
+}
 /* si esce dalla stalla e si torna alla pagina "Capitolo I": per rientrare si tocca di nuovo l'elfo davanti al portone */
 function tornaAInizioMissione(){
-  if(capitolo===6){ stallaScena.classList.remove('on'); riemergi(()=>{ stato='rientroTorre'; elfoRientroTorre.src=IMMAGINI['elfo_'+tipoInv]; elfoRientroTorre.classList.add('on'); }); return; }
-  if(capitolo===7){ esciDallaGalleria(()=>{ stato='rientroGalleria'; elfoRientroGalleria.src=IMMAGINI['elfo_'+tipoInv]; elfoRientroGalleria.classList.add('on'); }); return; }
-  if(capitolo===5){ pacchi.classList.remove('on'); stallaScena.classList.remove('on'); riemergi(()=>{ stato='rientroNegozio'; elfoRientroNegozio.src=IMMAGINI['elfo_'+tipoInv]; elfoRientroNegozio.classList.add('on'); }); return; }
-  if(capitolo===4){ impasto.classList.remove('on'); stallaScena.classList.remove('on'); riemergi(()=>{ stato='rientroForno'; elfoRientroForno.src=IMMAGINI['elfo_'+tipoInv]; elfoRientroForno.classList.add('on'); }); return; }
-  if(capitolo===3){ smista.classList.remove('on'); stallaScena.classList.remove('on'); riemergi(()=>{ stato='rientroPosta'; elfoRientroPosta.src=IMMAGINI['elfo_'+tipoInv]; elfoRientroPosta.classList.add('on'); }); return; }
+  /* 12 dic: come all'ufficio postale, dopo un errore il libro volta indietro fino alla pagina d'inizio del capitolo
+     e l'elfo brilla sulla tavola d'arrivo; toccandolo si rivolta sull'interno e si rientra */
+  if(capitolo===6){ stallaScena.classList.remove('on'); riemergi(()=>tornaAllaTavola(22,'elfoTorre','rientroTorre')); return; }
+  if(capitolo===7){ esciDallaGalleria(()=>tornaAllaTavola(25,'elfoGalleria','rientroGalleria')); return; }
+  if(capitolo===5){ pacchi.classList.remove('on'); stallaScena.classList.remove('on'); riemergi(()=>tornaAllaTavola(18,'elfoNegozio','rientroNegozio')); return; }
+  if(capitolo===4){ impasto.classList.remove('on'); stallaScena.classList.remove('on'); riemergi(()=>tornaAllaTavola(14,'elfoForno','rientroForno')); return; }
+  /* 12 dic: dall'ufficio postale si torna alla pagina «Capitolo III» (il libro volta indietro la pagina dell'interno) e l'elfo brilla sulla tavola d'arrivo */
+  if(capitolo===3){ smista.classList.remove('on'); stallaScena.classList.remove('on'); riemergi(()=>{ giraIndietro(10); setTimeout(()=>{ stato='rientroPosta'; elfoPosta.src=IMMAGINI['elfo_'+tipoInv]; elfoPosta.classList.add('rientro'); },900); }); return; }
   if(capitolo===2){ stallaScena.classList.remove('on'); riemergi(()=>{ stato='portaMappa'; elfoMappa.classList.add('on'); }); return; }
   stallaScena.classList.remove('on');
   riemergi(()=>{ stato='portaStalla'; elfoPorta.classList.add('on'); });
@@ -3016,6 +3009,14 @@ function scriviRitorno(ritardo){
   }),ritardo+600);
 }
 /* volta un foglio di colpo, senza animazione (serve quando il libro è nascosto dalla scena) */
+/* volta indietro una pagina (con l'animazione), per tornare all'inizio di un capitolo dopo un errore */
+function giraIndietro(i){
+  inVolo(i);
+  girati[i]=false;
+  fogli[i].classList.add('turning');
+  setTimeout(()=>fogli[i].classList.remove('turning'),800);
+  aggiornaFogli();
+}
 function giraSubito(i){
   const f=fogli[i]; f.style.transition='none';
   girati[i]=true; aggiornaFogli(); void f.offsetWidth;
@@ -3082,6 +3083,15 @@ fogli[10].addEventListener('click',()=>{
   document.getElementById('angoloJ').classList.remove('on');
   gira(10);
   setTimeout(()=>{ rivela(veloPostaSx); rivela(veloPostaDx,()=>setTimeout(()=>tuffati(null,entraNellUfficioPostale),900)); },900);
+});
+/* dopo un errore: si tocca l'elfo che brilla sulla tavola d'arrivo, il libro volta di nuovo sull'interno e si rientra da capo */
+const elfoPosta=document.getElementById('elfoPosta');
+elfoPosta.addEventListener('click',e=>{
+  e.stopPropagation();
+  if(stato!=='rientroPosta') return;
+  stato='dentroPosta'; elfoPosta.classList.remove('rientro');
+  gira(10);
+  setTimeout(()=>tuffati(null,entraNellUfficioPostale),1300);
 });
 /* (la scena dell'ufficio postale è più sotto: entraNellUfficioPostale) */
 
@@ -5831,6 +5841,11 @@ function stridioTorre(){
     const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.32,t+.08); g.gain.linearRampToValueAtTime(0,t+1.4);
     o.connect(g); s.connect(f).connect(g); g.connect(ac.destination); o.start(t); o.stop(t+1.45); s.start(t); }catch(e){}
 }
+/* 12 dic: rientro dopo un errore dalla tavola d'arrivo (forno, negozio, torre, galleria) */
+rientroDallaTavola(14,'elfoForno','rientroForno','dentroForno',entraNelForno);
+rientroDallaTavola(18,'elfoNegozio','rientroNegozio','dentroNegozio',entraNelNegozio);
+rientroDallaTavola(22,'elfoTorre','rientroTorre','dentroTorre',entraNellaTorre);
+rientroDallaTavola(25,'elfoGalleria','rientroGalleria','dentroGalleria',entraNellaGalleria);
 </script>
 </body>
 </html>
