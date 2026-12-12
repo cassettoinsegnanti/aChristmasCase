@@ -1072,6 +1072,7 @@
     font-size:clamp(13px,2.3vh,22px);color:#3a2313;background:rgba(239,224,184,.94);border:.25vh double #8a6a35;border-radius:.8vh;padding:.2vh .8vw;pointer-events:none;transition:opacity .6s}
   .bos-rosa.usata .aiuto{opacity:0}
   .cap8 #fumS{z-index:7}
+  .grande .bos-grande{max-height:min(58vh,54vw);max-width:66vw;display:block;filter:drop-shadow(0 1.5vh 3vh rgba(0,0,0,.6))}
   .grande .bos-lago-grande{position:relative;height:min(64vh,60vw);aspect-ratio:1000/980}
   .grande .bos-lago-grande img{width:100%;height:100%;display:block;filter:drop-shadow(0 1.5vh 3vh rgba(0,0,0,.6))}
   .grande .bos-lago-grande svg{position:absolute;inset:0;width:100%;height:100%}
@@ -6322,9 +6323,10 @@ function toccaBosco(o,d){
   if(o.trappola){ trappolaPupazzo(d); return; }
   if(o.id==='laghetto'){ guardaLaghetto(); return; }
   if(o.id==='tronco'){ guardaTroncoCavo(); return; }
-  d.classList.remove('trema'); void d.offsetWidth; d.classList.add('trema');
-  if(o.lato){ dici([{pensa:true,testo:"Un vecchio tronco spezzato. Il muschio cresce tutto sul lato "+o.lato+"."}]); return; }
-  dici([{pensa:true,testo:TESTI_BOSCO[o.id]}]);
+  /* come nella stalla: l'oggetto si vede in grande e l'elfo lo commenta */
+  const html=`<img class="bos-grande" src="${IMG_BOSCO[o.img]}" alt=""${o.specchia?' style="transform:scaleX(-1)"':''}>`;
+  if(o.lato){ osserva(html,[{pensa:true,testo:"Un vecchio tronco spezzato. Il muschio cresce tutto sul lato "+o.lato+"."}]); return; }
+  osserva(html,[{pensa:true,testo:TESTI_BOSCO[o.id]}]);
 }
 /* il cielo specchiato nel laghetto: il Grande Carro (allo specchio) e la stella polare, che sta dalla parte del nord vero */
 const STELLE_CARRO = [[43.5,61.1],[36.8,64],[30.7,54.5],[34.7,49.7],[33.6,42.2],[33.3,35.9],[27.6,28.7]];
