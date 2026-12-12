@@ -7444,6 +7444,7 @@ function entraNelCovo(){
     book.classList.remove('closed'); book.classList.add('open');
     for(let i=0;i<=20;i++) girati[i]=true; aggiornaFogli();
     stato='mappaTorre';
+    if('torre'==='bosco') window.TRAPPOLA_ABETE_TORRE=false;   // nella demo la scatola dell'abete riporta all'inizio del Capitolo VIII
     setTimeout(()=>fogli[21].click(),700);
   }
 })();

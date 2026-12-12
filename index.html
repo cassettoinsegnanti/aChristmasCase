@@ -296,7 +296,7 @@
   .bruscolo-tetto.via{opacity:0;transform:translateY(25%) rotate(-12deg)}
   .elfo-intro{position:absolute;left:58%;bottom:5%;height:40%;z-index:2;pointer-events:none;filter:drop-shadow(0 .5cqw .7cqw rgba(0,0,0,.4))}
   /* 12 dic: senza isolation, in Chrome l'elfo delle tavole d'arrivo finiva dietro la pagina e non si vedeva */
-  #illuPosta,#illuForno,#illuNegozio,#illuTorre,#illuGalleria,#illuBosco,#illuChiusuraBosco{isolation:isolate}
+  #illuPosta,#illuForno,#illuNegozio,#illuTorre,#illuGalleria,#illuBosco,#illuChiusuraBosco,#illuCovo,#illuFinale{isolation:isolate}
   /* l'elfo torna da Mamma Natale con la mappa (tavola composta: stanza + sticker) */
   .ritorno{background-size:auto 100%;background-position:6% center}
   .ritorno .velo{z-index:4}   /* gli sticker della tavola compaiono insieme all'acquerello, non prima */
@@ -482,6 +482,7 @@
   .foglietto-nota span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Dancing Script',cursive;font-weight:700;color:#5a4632;font-size:1.6vh;pointer-events:none}
   .foglietto-grande{position:relative;width:min(84vw,120vh);aspect-ratio:900/430;overflow:hidden;border-radius:1vh;transform:rotate(-2deg);box-shadow:0 1.5vh 3vh rgba(0,0,0,.5)}
   .foglietto-grande img{width:100%;display:block}
+  .foglietto-grande span.nota-ricetta{inset:auto;left:60%;top:53%;display:block;font-size:min(5vh,3.6vw);color:rgba(60,60,64,.85);transform:rotate(-3deg);white-space:nowrap}
   .foglietto-grande span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Dancing Script',cursive;font-weight:700;font-size:min(16vh,11vw);color:#3a2313}
   .bruscolo-finestra{position:absolute;z-index:2;pointer-events:none;opacity:0;transform:translateY(30%);transition:opacity .6s,transform .6s;
     filter:brightness(.75) saturate(.9);-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
@@ -638,8 +639,7 @@
   .cap7 .oggetto.trema img{animation:trema .35s}
   .grande .coccio-grande{position:relative;height:min(52vh,46vw)}
   .grande .coccio-grande img{height:100%;display:block;filter:drop-shadow(0 1.5vh 3vh rgba(0,0,0,.6))}
-  .grande .coccio-grande .nota-coccio{position:absolute;right:2%;bottom:8%;font-family:'Dancing Script',cursive;font-weight:700;font-size:min(8vh,6vw);color:#3a2313;
-    background:rgba(239,224,184,.9);border-radius:1vh;padding:0 .5em;box-shadow:0 .5vh 1vh rgba(0,0,0,.35);transform:rotate(-6deg)}
+  .grande .coccio-grande .nota-coccio{position:absolute;left:57%;top:60%;font-family:'Dancing Script',cursive;font-weight:700;font-size:min(5.2vh,4.4vw);color:rgba(58,35,19,.88);mix-blend-mode:multiply;transform:rotate(-5deg);white-space:nowrap}
   #elfoRientroGalleria{left:24%;top:50%;height:40%}
   .chi-elfo.chi-elfo-torre{left:66%;bottom:2%;height:30%}
   .chi-elfo.chi-elfo-galleria{left:2%;bottom:2%;height:40%;transform:none}
@@ -662,6 +662,10 @@
   .cap6 .oggetto.cartellino-verde{transform-origin:50% 0;transform:translateX(-50%) rotate(7deg)}
   /* 12 dic: la scritta si misura sulla larghezza del cartellino (prima in vh, e su schermi larghi usciva dal bordo) */
   .cap6 .oggetto.cartellino-verde{container-type:inline-size}
+  .cap6 .oggetto.cartellino-verde img{border-radius:7%}
+  /* 12 dic, notte: la scatola dell'indovinello sta nell'ombra, vicino al muro: non deve saltare agli occhi */
+  .cap6 .oggetto.tor-scatola::after{content:"";position:absolute;left:-8%;right:-8%;bottom:-6%;height:22%;z-index:-1;border-radius:50%;background:radial-gradient(ellipse at center,rgba(25,14,5,.6) 0%,rgba(25,14,5,0) 70%)}
+  .cap6 .oggetto.tor-scatola img{filter:brightness(.66) saturate(.8) sepia(.5) drop-shadow(0 .3vh .35vh rgba(40,20,5,.5))}
   .cap6 .oggetto.cartellino-verde span{position:absolute;left:34%;top:62%;transform:translate(-50%,-50%) rotate(28deg);text-align:center;font-family:'Dancing Script',cursive;font-weight:700;
     font-size:16cqw;line-height:1;white-space:nowrap;color:#1f6a2a;pointer-events:none}
   .cap6 .oggetto.cartellino-verde.dondola{animation:dondolaTor .5s ease-in-out 4}
@@ -840,7 +844,8 @@
   @keyframes boing{0%{transform:scale(.6) translateY(20%)}60%{transform:scale(1.35) translateY(-15%)}100%{transform:scale(1.2) translateY(-8%)}}
   /* il mucchio di fieno che scivola via e scopre cosa c'è sotto */
   .mucchio .sotto{position:absolute;left:8%;right:8%;bottom:6%;opacity:0;transition:opacity .6s .35s}
-  .mucchio .sotto img{width:100%;filter:drop-shadow(0 .3vh .4vh rgba(40,20,5,.4))}
+  .foglio-note{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none}
+  .mucchio .sotto img{display:block;width:100%;filter:drop-shadow(0 .3vh .4vh rgba(40,20,5,.4))}
   .mucchio .sotto img.topo{width:62%;margin:0 auto}
   .mucchio .fieno{position:relative;width:100%;display:block;transition:transform .9s cubic-bezier(.4,.1,.3,1),opacity .9s;filter:drop-shadow(0 .4vh .5vh rgba(40,20,5,.45))}
   .mucchio.spostato .fieno{transform:translate(70%,8%) rotate(14deg) scale(.85);opacity:.9}
@@ -900,6 +905,8 @@
   .grande .aperto>img{width:100%;display:block;filter:drop-shadow(0 1.5vh 3vh rgba(0,0,0,.55))}
   .grande .aperto .pergamena{position:absolute;left:12%;top:8%;width:76%;opacity:0;filter:drop-shadow(0 1.2vh 2vh rgba(0,0,0,.5));
     animation:pergamenaCade 1.3s .8s cubic-bezier(.3,1.2,.5,1) forwards}
+  .grande .aperto .pergamena img{width:100%;display:block}
+  .grande .aperto .pergamena .nota-perg{position:absolute;left:57%;top:47%;font-family:'Dancing Script',cursive;font-weight:700;color:rgba(70,40,20,.88);font-size:min(3.6vh,2.6vw);transform:rotate(-4deg);white-space:nowrap}
   @keyframes pergamenaCade{0%{opacity:0;transform:translateY(-10%) rotate(4deg) scale(.55)}25%{opacity:1}100%{opacity:1;transform:translateY(18%) rotate(-5deg) scale(1.12)}}
   .grande .aperto.scatta>img{animation:richiudi .35s ease-in forwards}
   @keyframes richiudi{to{transform:scaleX(.08) rotate(-4deg);opacity:.9}}
@@ -979,7 +986,7 @@
   .foglio-grande{position:relative;width:min(60vw,80vh);transform:scale(.8) rotate(-4deg);transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
   .lente.on .foglio-grande{transform:scale(1) rotate(-3deg)}
   .foglio-grande img{width:100%;display:block;filter:drop-shadow(0 1.5vh 3vh rgba(0,0,0,.55))}
-  .nota-grande{position:absolute;left:44%;top:14%;font-family:'Dancing Script',cursive;font-weight:700;color:#2a170a;font-size:min(9vw,12vh);transform:rotate(-6deg);white-space:nowrap}
+  .nota-grande{position:absolute;left:47%;top:21%;font-family:'Dancing Script',cursive;font-weight:700;color:#2a170a;font-size:min(3.4vw,4.6vh);transform:rotate(-6deg);white-space:nowrap}
   .lente-tocca{margin-top:2vh;font-family:'Dancing Script',cursive;font-size:clamp(16px,2.6vh,26px);color:#f5e2b0;animation:pulse 1.4s ease-in-out infinite}
   /* osservazione da vicino: l'oggetto grande in alto, il commento dell'investigatore sotto */
   #stalla .lente{z-index:6;justify-content:flex-start;padding-top:6vh}
@@ -1009,6 +1016,116 @@
   .cap8 .bosco-btn{display:block}
   .bosco-btn.pronto::after{content:"↑ Tocca qui per leggere il biglietto"}
   .cap8 .tavola{isolation:isolate}
+
+  /* =========================================================
+     CAPITOLO IX: IL COVO DI BRUSCOLO (finale)
+     ========================================================= */
+  .cap9 .tavola{isolation:isolate}
+  .fin-gabbia{position:absolute;pointer-events:none}
+  .fin-gabbia img{position:absolute;left:0;top:0;width:100%;display:block;transition:opacity 1.6s}
+  .fin-gabbia .aperta{opacity:0}
+  .fin-gabbia.aperta .aperta{opacity:1}
+  .fin-gabbia.aperta .chiusa{opacity:0}
+  .fin-gabbia.trema{animation:tremaGabbia .5s ease-in-out 3}
+  @keyframes tremaGabbia{0%,100%{transform:translateX(0)}25%{transform:translateX(-.4%)}75%{transform:translateX(.4%)}}
+  .fin-ombra{position:absolute;border-radius:50%;background:radial-gradient(ellipse at center,rgba(25,14,5,.55) 0%,rgba(25,14,5,0) 70%);pointer-events:none}
+  .fin-renne{position:absolute;pointer-events:none;opacity:0;filter:drop-shadow(0 0 1.5vh rgba(255,220,140,.7))}
+  .fin-renne.vola{animation:volaRenne 4.2s cubic-bezier(.45,.05,.4,1) forwards}
+  @keyframes volaRenne{0%{opacity:0;transform:translate(0,0) scale(.55)}12%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(-95%,-115%) scale(.35)}}
+  .fin-bruscolo{position:absolute;pointer-events:none;opacity:0;transition:opacity .5s, transform .6s;filter:drop-shadow(0 .8vh 1vh rgba(20,10,0,.55))}
+  .fin-bruscolo.on{opacity:1}
+  .fin-bruscolo.via{transition:transform 3.2s ease-in, opacity 3.2s ease-in}
+  .fin-scintille{position:absolute;pointer-events:none;border-radius:50%;opacity:0;
+    background:radial-gradient(circle,rgba(255,236,170,.95) 0%,rgba(255,210,110,.5) 30%,rgba(255,200,90,0) 70%)}
+  .fin-scintille.on{animation:scintilleGabbia 1.8s ease-out forwards}
+  @keyframes scintilleGabbia{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+  /* il rotolo della mappa, in basso a sinistra, e il ritorno al covo nei ricordi */
+  .fin-rotolo,.fin-torna,.fin-ricordo-titolo{display:none}
+  .cap9.covo .fin-rotolo{display:block;position:absolute;left:1.4vw;bottom:1.6vh;z-index:6;width:min(17vw,25vh);cursor:pointer;
+    -webkit-tap-highlight-color:transparent;filter:drop-shadow(0 .8vh 1.2vh rgba(0,0,0,.6));animation:respiroRotolo 2.2s ease-in-out infinite}
+  .fin-rotolo img{width:100%;display:block}
+  .fin-rotolo span{position:absolute;left:50%;bottom:-.6vh;transform:translateX(-50%);white-space:nowrap;font-family:'Dancing Script',cursive;font-weight:700;
+    font-size:clamp(13px,2.2vh,22px);color:#f5e2b0;text-shadow:0 .2vh .6vh #000}
+  @keyframes respiroRotolo{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(-1deg) scale(1.05)}}
+  .cap9.ricordo .fin-torna{display:block;position:absolute;left:1.4vw;bottom:1.6vh;z-index:6;font-family:'IM Fell English',serif;
+    font-size:clamp(15px,2.6vh,26px);color:#4a2e14;background-color:#efe0b8;background-image:var(--grain);border:.3vh double #8a6a35;
+    border-radius:1vh;padding:1vh 1.6vw;box-shadow:0 .6vh 1.6vh rgba(30,15,5,.5);cursor:pointer;animation:prontoBtn 1.6s ease-in-out infinite}
+  .cap9.ricordo .fin-ricordo-titolo{display:block;position:absolute;top:1.4vh;left:50%;transform:translateX(-50%);z-index:6;pointer-events:none;
+    font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(16px,3vh,30px);color:#f5e2b0;text-shadow:0 .2vh .8vh #000;white-space:nowrap}
+  .cap9.ricordo .tavola{filter:sepia(.35) saturate(.8)}
+  .cap9.ricordo.ric-buio .tavola{filter:sepia(.35) saturate(.8) brightness(.72)}
+  .ric{position:absolute;transform:translateX(-50%);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .ric img{width:100%;display:block;filter:brightness(.88) saturate(.85) sepia(.12) drop-shadow(0 .3vh .35vh rgba(40,20,5,.5))}
+  .ric.piccolo::before{content:"";position:absolute;inset:-1.4vh}
+  .ric.scatta img{animation:boing .7s cubic-bezier(.3,1.8,.5,1)}
+  .hud.mezzanotte #orologio{color:var(--red);font-weight:bold;animation:pulse 1s ease-in-out infinite}
+  /* la mappa per il viaggio rapido */
+  .fin-mappa{position:absolute;inset:0;z-index:8;background:rgba(20,12,6,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;
+    opacity:0;pointer-events:none;transition:opacity .4s}
+  .fin-mappa.on{opacity:1;pointer-events:auto}
+  .fin-mappa h3{margin:0 0 1vh;font-family:'UnifrakturMaguntia',serif;font-weight:400;font-size:clamp(20px,4vh,40px);color:#f5e2b0}
+  .fin-mappa .carta{position:relative;width:min(94vw,130vh);aspect-ratio:16/10;background-size:100% 100%;border-radius:1vh;box-shadow:0 2vh 5vh rgba(0,0,0,.6)}
+  .fin-mappa .meta{position:absolute;transform:translate(-50%,-50%);width:9%;aspect-ratio:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .fin-mappa .meta svg{width:100%;height:100%;display:block}
+  .fin-mappa .meta span{position:absolute;left:50%;top:88%;transform:translateX(-50%);white-space:nowrap;font-family:'Dancing Script',cursive;font-weight:700;
+    font-size:clamp(12px,2.1vh,20px);color:#3a2313;background:rgba(239,224,184,.88);border-radius:.6vh;padding:0 .5em;box-shadow:0 .3vh .6vh rgba(0,0,0,.35)}
+  .fin-mappa .meta:active{transform:translate(-50%,-50%) scale(1.12)}
+  .fin-mappa button{margin-top:1.6vh;font-family:'IM Fell English',serif;font-size:clamp(14px,2.4vh,22px);border-radius:1vh;padding:.8vh 1.6vw;cursor:pointer;
+    background:#efe0b8;color:#4a2e14;border:.25vh solid #8a6a35}
+  /* il carillon: lo spartito e lo xilofono */
+  .carillon-foglio{width:96vw;max-width:150vh;height:94vh;display:flex;flex-direction:column;background:#efe1bd;background-image:var(--grain);border-radius:1.2vh;
+    padding:1.6vh 2vw;box-shadow:0 2vh 5vh rgba(0,0,0,.6);box-sizing:border-box}
+  .carillon-corpo{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-around;gap:1vh}
+  .spartito{display:grid;grid-template-columns:repeat(8,1fr);gap:.8vw;padding:1.2vh 1vw;border-radius:1vh;background:rgba(255,248,226,.55);
+    border:.25vh solid #c9ad7c}
+  .casella{display:flex;flex-direction:column;align-items:center;gap:.5vh;cursor:pointer;border-radius:1vh;padding:.6vh .2vw;-webkit-tap-highlight-color:transparent;transition:background .2s}
+  .casella.scelta{background:rgba(201,160,90,.35);box-shadow:inset 0 0 0 .3vh #b8862e}
+  .casella .icona{height:min(9vh,6.5vw);display:flex;align-items:flex-end;justify-content:center}
+  .casella .icona img,.casella .icona svg{max-height:100%;max-width:min(9vw,12vh);display:block;filter:drop-shadow(0 .3vh .4vh rgba(40,20,5,.4))}
+  .casella .tappa{font-family:'IM Fell English',serif;font-style:italic;font-size:clamp(10px,1.8vh,17px);color:#6a4a2a;text-align:center;line-height:1.05;min-height:2.2em}
+  .casella .nota{width:100%;height:min(8vh,6vw);display:flex;align-items:center;justify-content:center;border-radius:.8vh;border:.25vh dashed #a88a5a;
+    font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(18px,4.4vh,42px);color:#3a2313;background:rgba(255,255,255,.35)}
+  .casella .nota.piena{border-style:solid;border-color:#8a6a35;background:rgba(255,250,235,.8)}
+  .casella .icona svg{height:100%;width:auto;aspect-ratio:1}
+  .carillon-foglio .smista-testa h3{white-space:nowrap}
+  /* 12 dic, notte: al posto dello xilofono il pettine del carillon, come quello del lucchetto: una barra d'ottone
+     con i nomi incisi e otto lamelle d'acciaio, dalla più lunga (DO grave) alla più corta (DO acuto) */
+  .xilofono{display:flex;justify-content:center;padding:1vh 0}
+  .pettine{position:relative;display:flex;gap:min(1.1vw,1.5vh);padding:0 min(2vw,2.6vh) 0;align-items:flex-start}
+  .pettine::before{content:"";position:absolute;left:0;right:0;top:0;height:min(7vh,5vw);border-radius:1vh;
+    background:linear-gradient(180deg,#f1d68e 0%,#c99a44 45%,#8f6727 100%);box-shadow:0 .5vh 1vh rgba(0,0,0,.35),inset 0 .2vh 0 rgba(255,245,210,.7)}
+  .pettine .vite{position:absolute;top:min(2.2vh,1.6vw);width:min(2.4vh,1.7vw);aspect-ratio:1;border-radius:50%;z-index:1;
+    background:radial-gradient(circle at 35% 35%,#fff6d8,#b9b4a6 45%,#6d6a62 100%);box-shadow:inset 0 0 0 .15vh rgba(0,0,0,.35)}
+  .tasto{position:relative;z-index:1;width:min(6.6vw,9vh);display:flex;flex-direction:column;align-items:center;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  .tasto .nome{height:min(7vh,5vw);display:flex;align-items:center;justify-content:center;font-family:'Dancing Script',cursive;font-weight:700;
+    font-size:clamp(16px,3.2vh,30px);color:#4a2e0c;text-shadow:0 .15vh 0 rgba(255,240,200,.6)}
+  .tasto .dente{width:62%;border-radius:0 0 1.2vh 1.2vh;transform-origin:50% 0;
+    background:linear-gradient(90deg,#7e858c 0%,#dfe4e8 38%,#f7f9fa 50%,#b5bcc2 70%,#7a8188 100%);
+    box-shadow:0 .5vh .8vh rgba(0,0,0,.3)}
+  .tasto:active .dente,.tasto.suona .dente{animation:vibraDente .28s ease-in-out}
+  /* 12 dic, notte: la kalimba del prof (dettaglio delle lamelle); i numeri 1–8 dipinti sono coperti dai nomi delle note */
+  .kalimba{position:relative;height:min(40vh,30vw);aspect-ratio:860/640;border-radius:2vh;overflow:hidden;
+    box-shadow:0 1vh 2vh rgba(40,20,5,.45),inset 0 0 0 .3vh rgba(90,50,20,.5)}
+  .kalimba>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .kalimba .lam{position:absolute;top:0;bottom:0;width:10.6%;transform:translateX(-50%);cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:2}
+  .kalimba .lam .nome{position:absolute;left:50%;transform:translate(-50%,-50%);width:76%;padding:.3em 0;border-radius:.6em;text-align:center;
+    background:linear-gradient(90deg,#c9ced3,#f2f4f6 45%,#d7dbdf);font-family:'Dancing Script',cursive;font-weight:700;
+    font-size:calc(min(40vh,30vw)*.06);line-height:1;color:#2c2a28}
+  .kalimba .lam::after{content:"";position:absolute;left:18%;right:18%;top:12%;bottom:8%;border-radius:1vh;opacity:0;
+    background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,250,220,.75),rgba(255,255,255,0))}
+  .kalimba .lam.suona::after{animation:lucciKal .45s ease-out}
+  .kalimba .lam.suona .nome{animation:vibraNome .28s ease-in-out}
+  @keyframes vibraNome{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(-50%,-50%) rotate(4deg)}50%{transform:translate(-50%,-50%) rotate(-3deg)}75%{transform:translate(-50%,-50%) rotate(2deg)}}
+  @keyframes lucciKal{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+  @keyframes vibraDente{0%,100%{transform:rotate(0)}25%{transform:rotate(1.6deg)}50%{transform:rotate(-1.4deg)}75%{transform:rotate(.8deg)}}
+  .carillon-piede{display:flex;justify-content:space-between;gap:1vw}
+  .carillon-piede button{font-family:'IM Fell English',serif;font-size:clamp(14px,2.4vh,22px);border-radius:1vh;padding:.8vh 1.6vw;cursor:pointer;
+    background:#efe0b8;color:#4a2e14;border:.25vh solid #8a6a35}
+  .carillon-piede button.suona{background:#a5492e;color:#fff6e0;border-color:#6e2a16}
+  .carillon-piede button:disabled{opacity:.45;cursor:default}
+  .carillon-piede button.conferma{animation:prontoBtn 1s ease-in-out infinite}
+  .carillon-lucchetto{height:min(10vh,7vw);margin-right:1vw}
   .cap8 .zona{z-index:1}
   .cap8 .oggetto img{filter:brightness(.9) saturate(.78) hue-rotate(-6deg) drop-shadow(0 .3vh .35vh rgba(20,30,60,.45))}
   /* 12 dic: top:auto, altrimenti negli oggetti piccoli (che allargano l'area da toccare con ::before) l'ombra finiva sopra l'oggetto */
@@ -1149,9 +1266,47 @@
       <img id="lanternaGiocoImg" alt="Lanterna">
     </div>
 
-    <!-- ultima pagina di destra (sotto a tutto): la chiusura del capitolo VIII, l'elfo davanti alla porta del covo -->
-    <div class="half illu ritorno" id="illuChiusuraBosco" style="overflow:hidden">
-      <img class="chi-elfo chi-elfo-bosco" id="elfoChiusuraBosco" alt="Elfo investigatore">
+    <!-- ultima pagina di destra (sotto a tutto): la tavola finale, Natale salvo o Natale perduto -->
+    <div class="half illu" id="illuFinale" style="overflow:hidden">
+      <img class="elfo-intro" id="elfoFinale" alt="Elfo investigatore">
+    </div>
+
+    <!-- FOGLIO 33: davanti la metà destra del covo, dietro il racconto finale -->
+    <div class="leaf" id="foglio33">
+      <div class="face front illu posta-dx" id="covoDx" style="overflow:hidden">
+        <div class="corner" id="angoloGG" title="Volta pagina"><span class="hint">volta pagina</span><div class="fold"></div></div>
+        <div class="shade"></div>
+      </div>
+      <div class="face back paper sx text-page">
+        <div class="story" id="testoT"></div>
+        <div class="flourish" id="fregioT">~ Fine ~</div>
+        <div class="pagenum">64</div>
+      </div>
+    </div>
+
+    <!-- FOGLIO 32: davanti la tavola d'arrivo nel covo, dietro la metà sinistra del covo -->
+    <div class="leaf" id="foglio32">
+      <div class="face front illu" id="illuCovo" style="overflow:hidden">
+        <img class="elfo-intro" id="elfoCovo" alt="Elfo investigatore">
+        <div class="corner" id="angoloFF" title="Volta pagina"><span class="hint">volta pagina</span><div class="fold"></div></div>
+        <div class="shade"></div>
+      </div>
+      <div class="face back illu posta-sx" id="covoSx"></div>
+    </div>
+
+    <!-- FOGLIO 31: davanti la chiusura del capitolo VIII (l'elfo davanti alla porta del covo), dietro il racconto del covo -->
+    <div class="leaf" id="foglio31">
+      <div class="face front illu ritorno" id="illuChiusuraBosco" style="overflow:hidden">
+        <img class="chi-elfo chi-elfo-bosco" id="elfoChiusuraBosco" alt="Elfo investigatore">
+        <div class="corner" id="angoloEE" title="Volta pagina"><span class="hint">volta pagina</span><div class="fold"></div></div>
+        <div class="shade"></div>
+      </div>
+      <div class="face back paper sx text-page">
+        <div class="capitolo"><span class="cap-num">Capitolo IX</span><span class="cap-tit">Il covo di Bruscolo</span><span class="cap-orn">❦</span></div>
+        <div class="story" id="testoS"></div>
+        <div class="flourish" id="fregioS">~ ❦ ~</div>
+        <div class="pagenum">60</div>
+      </div>
     </div>
 
     <!-- FOGLIO 30: davanti la metà destra della radura nel Bosco dei Ghiaccioli, dietro la chiusura del capitolo VIII -->
@@ -1645,6 +1800,25 @@
   </div>
   <div class="bos-rosa" id="rosaBosco"></div>
   <div class="bos-base" id="baseAbete"></div>
+  <!-- CAPITOLO IX: il covo di Bruscolo -->
+  <div class="fin-rotolo" id="finRotolo"><img src="assets/img/pergamena.webp" alt="La mappa arrotolata"><span>La mappa</span></div>
+  <button class="fin-torna" id="finTorna">↩ Torna al covo</button>
+  <div class="fin-ricordo-titolo" id="finRicordoTitolo"></div>
+  <div class="fin-mappa" id="finMappa">
+    <h3>Dove vuoi tornare?</h3>
+    <div class="carta" id="finCarta"></div>
+    <button id="finMappaChiudi">↩ Resta nel covo</button>
+  </div>
+  <div class="smista" id="carillon">
+    <div class="carillon-foglio">
+      <div class="smista-testa"><img class="carillon-lucchetto" src="assets/img/fin_lucchetto.webp" alt=""><h3>Il lucchetto-carillon</h3><div class="smista-aiuto" id="carillonAiuto">Scrivi sullo spartito le otto note del viaggio, una per ogni tappa. Tocca una casella, poi la lamella della kalimba con la nota.</div></div>
+      <div class="carillon-corpo">
+        <div class="spartito" id="spartito"></div>
+        <div class="xilofono" id="xilofono"></div>
+      </div>
+      <div class="carillon-piede"><button id="carillonChiudi">↩ Torna nel covo</button><button class="suona" id="carillonSuona" disabled>🎵 Gira la chiavetta</button></div>
+    </div>
+  </div>
   <button class="banco-btn pacchi-btn" id="pacchiBtn">🎁 Bancone dei pacchi <span id="contaRegali">0</span></button>
   <div class="smista" id="pacchi">
     <div class="smista-foglio">
@@ -1899,7 +2073,7 @@ function completaScrittura(){
 
 /* ---------- fogli e voltare pagina ---------- */
 const book=document.getElementById('book');
-const fogli=['cover','foglio1','foglio2','foglio3','foglio4','foglio5','foglio6','foglio7','foglio8','foglio9','foglio10','foglio11','foglio12','foglio13','foglio14','foglio15','foglio16','foglio17','foglio18','foglio19','foglio20','foglio21','foglio22','foglio23','foglio24','foglio25','foglio26','foglio27','foglio28','foglio29','foglio30'].map(id=>document.getElementById(id));
+const fogli=['cover','foglio1','foglio2','foglio3','foglio4','foglio5','foglio6','foglio7','foglio8','foglio9','foglio10','foglio11','foglio12','foglio13','foglio14','foglio15','foglio16','foglio17','foglio18','foglio19','foglio20','foglio21','foglio22','foglio23','foglio24','foglio25','foglio26','foglio27','foglio28','foglio29','foglio30','foglio31','foglio32','foglio33'].map(id=>document.getElementById(id));
 const girati=fogli.map(()=>false);
 function aggiornaFogli(){
   const n=fogli.length;
@@ -2656,9 +2830,10 @@ const PROPORZIONE=1586/992;
 const ZONA_SICURA={x0:11, x1:90, y0:13, y1:95};   // in % del disegno
 const ZONA_SICURA_POSTA={x0:5, x1:95, y0:8, y1:96};   // l'ufficio postale ha nascondigli più vicini ai bordi
 /* dove finisce il bordo sfumato (in % del disegno), per le scene che lo hanno largo: non deve mai vedersi */
-const BORDI_TAVOLA={5:{x0:3.6,x1:96.2,y0:5.6,y1:94.3}, 6:{x0:5,x1:95.5,y0:8,y1:94.5}, 8:{x0:4.4,x1:95.8,y0:5.2,y1:94.4}};
+const BORDI_TAVOLA={5:{x0:3.6,x1:96.2,y0:5.6,y1:94.3}, 6:{x0:5,x1:95.5,y0:8,y1:94.5}, 8:{x0:4.4,x1:95.8,y0:5.2,y1:94.4}, 9:{x0:3.5,x1:96.5,y0:3.5,y1:90}};
+let vistaCap=0;   /* finale: il capitolo di cui si sta guardando la scena (0 = quello in corso) */
 /* zona da tenere al centro in quelle scene: sta tutta sullo schermo anche su un iPad 4:3 */
-const ZONE_SICURE={5:{x0:13,x1:87,y0:8,y1:93}, 6:{x0:15,x1:88,y0:10,y1:94}, 8:{x0:12,x1:88,y0:36,y1:92}};
+const ZONE_SICURE={5:{x0:13,x1:87,y0:8,y1:93}, 6:{x0:15,x1:88,y0:10,y1:94}, 8:{x0:12,x1:88,y0:36,y1:92}, 9:{x0:7,x1:92,y0:14,y1:80}};
 const BORDO=3.5;                                   // % di bordo strappato da nascondere, se si può
 /* scene disegnate in un altro formato (la galleria del faraone è 16:9): la zona sicura deve
    vedersi tutta; se lo schermo non lo permette senza tagliarla, restano due fasce scure
@@ -2666,10 +2841,11 @@ const BORDO=3.5;                                   // % di bordo strappato da na
 const PROPORZIONI={7:1920/1080};
 const ZONE_INTERE={7:{x0:2.5,x1:94,y0:12,y1:97}};
 function adattaTavola(){
+  const cap=vistaCap||capitolo;   /* nel viaggio rapido del finale si guarda la scena di un altro capitolo */
   const W=innerWidth, H=innerHeight;
-  const P=PROPORZIONI[capitolo]||PROPORZIONE;
+  const P=PROPORZIONI[cap]||PROPORZIONE;
   tavola.style.aspectRatio = P===PROPORZIONE ? '' : String(P);
-  const L=ZONE_INTERE[capitolo];
+  const L=ZONE_INTERE[cap];
   if(L){
     const copre=Math.max(W, H*P), massimo=Math.min(W/((L.x1-L.x0)/100), H/((L.y1-L.y0)/100)*P);
     const w=Math.min(copre,massimo), h=w/P;
@@ -2684,9 +2860,9 @@ function adattaTavola(){
   }
   /* scene col bordo sfumato largo (il negozio): il bordo non deve vedersi mai, e la parte
      importante sta in una zona più raccolta, centrata sullo schermo */
-  const B=BORDI_TAVOLA[capitolo];
+  const B=BORDI_TAVOLA[cap];
   if(B){
-    const Z=ZONE_SICURE[capitolo];
+    const Z=ZONE_SICURE[cap];
     const w=Math.max(W/((B.x1-B.x0)/100), H/((B.y1-B.y0)/100)*PROPORZIONE), h=w/PROPORZIONE;
     let left=W/2-(Z.x0+Z.x1)/200*w, top=H/2-(Z.y0+Z.y1)/200*h;
     left=Math.min(-B.x0/100*w, Math.max(W-B.x1/100*w, left));
@@ -2694,7 +2870,7 @@ function adattaTavola(){
     tavola.style.width=w+'px'; tavola.style.left=left+'px'; tavola.style.top=top+'px';
     return;
   }
-  const Z=(capitolo>=3?ZONA_SICURA_POSTA:ZONA_SICURA);
+  const Z=(cap>=3?ZONA_SICURA_POSTA:ZONA_SICURA);
   const copre=Math.max(W, H*PROPORZIONE);                     // larghezza minima per non lasciare bordi
   const perBordi=Math.max(W/(1-2*BORDO/100), H/(1-2*BORDO/100)*PROPORZIONE);
   const massimo=Math.min(W/((Z.x1-Z.x0)/100), H/((Z.y1-Z.y0)/100)*PROPORZIONE); // oltre, la zona sicura non ci sta
@@ -2753,7 +2929,7 @@ function preparaStalla(){
       if(o.tipo==='nota'||o.tipo==='topo'){
         d.classList.add('mucchio');
         const sotto=document.createElement('div'); sotto.className='sotto';
-        if(o.tipo==='nota') sotto.innerHTML=`<img src="${IMG_STALLA.foglietto}" alt=""><span class="nota-scritta">♪ ${NOTA_STALLA}</span>`;
+        if(o.tipo==='nota') sotto.innerHTML=`<img src="${IMG_STALLA.foglietto}" alt="">${svgFoglioStalla()}`;
         else sotto.innerHTML=`<img src="${IMG_STALLA.topolino}" alt="" class="topo">`;
         d.appendChild(sotto);
         const f=document.createElement('img'); f.className='fieno'; f.src=IMG_STALLA.fieno; d.appendChild(f);
@@ -2911,8 +3087,32 @@ function osserva(html,battute){
   L.onclick=e=>{ e.stopPropagation(); avantiS(); };
   dici(battute, ()=>{ L.classList.remove('on'); L.onclick=null; libero=true; });
 }
+/* il foglietto della stalla: sopra il MI (senza nome), sotto il promemoria con le note da DO a DO.
+   I righi del disegno sono inclinati: le funzioni ricalcano la loro posizione (pixel del disegno 700 × 532). */
+function svgFoglioStalla(){
+  const INK='rgba(52,30,14,.92)', PENNA='rgba(104,66,36,.9)', INCL=-8;
+  const sopra=x=>235-0.137*(x-200), SP1=22;        // rigo più basso del pentagramma di sopra
+  const sotto=x=>400-0.14*(x-200),  SP2=20.5;      // rigo più basso del pentagramma di sotto
+  const semibreve=(x,y,sp)=>`<ellipse cx="${x}" cy="${y}" rx="${(sp*.6).toFixed(1)}" ry="${(sp*.4).toFixed(1)}" transform="rotate(-25 ${x} ${y})" fill="none" stroke="${INK}" stroke-width="${(sp*.2).toFixed(1)}"/>`;
+  let g='';
+  // sopra: un MI (semiminima sul primo rigo), senza nome
+  { const x=380, y=sopra(x), sp=SP1;
+    g+=`<g transform="rotate(${INCL} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="${sp*.62}" ry="${sp*.42}" transform="rotate(-22 ${x} ${y})" fill="${INK}"/>
+      <line x1="${x+sp*.56}" y1="${y-sp*.15}" x2="${x+sp*.56}" y2="${y-sp*3.4}" stroke="${INK}" stroke-width="${sp*.13}"/></g>`; }
+  // sotto: chiave di violino e la scala DO RE MI FA SOL LA SI DO, coi nomi
+  { const xc=116, yc=sotto(xc);
+    g+=`<text x="${xc}" y="${yc+SP2*.15}" font-size="${SP2*5.6}" font-family="serif" fill="${PENNA}" transform="rotate(${INCL} ${xc} ${yc})">𝄞</text>`; }
+  ['DO','RE','MI','FA','SOL','LA','SI','DO'].forEach((nome,k)=>{
+    const x=214+k*54, base=sotto(x), sp=SP2, h=k-2, y=base-h*sp/2;
+    g+=`<g transform="rotate(${INCL} ${x} ${base})">`;
+    if(h===-2) g+=`<line x1="${x-sp*.95}" x2="${x+sp*.95}" y1="${y}" y2="${y}" stroke="${PENNA}" stroke-width="1.8"/>`;
+    g+=semibreve(x,y,sp);
+    g+=`<text x="${x}" y="${base+sp*2.35}" text-anchor="middle" font-family="'Dancing Script',cursive" font-weight="700" font-size="${sp*.9}" fill="${INK}">${nome}</text></g>`;
+  });
+  return `<svg class="foglio-note" viewBox="0 0 700 532" aria-label="Un pezzo di spartito: una nota sola, e sotto tutte le note da DO a DO con i loro nomi">${g}</svg>`;
+}
 function osservaNota(){
-  osserva(`<div class="foglio"><img src="${IMG_STALLA.foglietto}" alt="Foglietto di spartito"><span class="nota-grande">♪ ${NOTA_STALLA}</span></div>`,
+  osserva(`<div class="foglio"><img src="${IMG_STALLA.foglietto}" alt="Foglietto di spartito">${svgFoglioStalla()}</div>`,
           [pensiero('fienoNota')]);
 }
 /* il foglio dei turni appeso in bacheca, leggibile */
@@ -3468,7 +3668,7 @@ function toccaLibro(o,d){
   if(o.id==='trappola'){ libroTrappola(); return; }
   if(o.id==='miti'){ if(bruciato) return; leggiMito(); return; }
   if(o.id==='musica'){
-    osserva(`<div class="aperto"><img src="${IMG_BIBLIO.ap_musica}" alt=""><img class="pergamena" src="${IMG_BIBLIO.spartito}" alt="Spartito macchiato"></div>`,[pensiero('musica')]);
+    osserva(`<div class="aperto"><img src="${IMG_BIBLIO.ap_musica}" alt=""><div class="pergamena"><img src="${IMG_BIBLIO.spartito}" alt="Spartito macchiato"></div></div>`,[pensiero('musica')]);
     return;
   }
   osserva(`<div class="aperto"><img src="${IMG_BIBLIO['ap_'+o.id]}" alt=""></div>`,[pensiero(o.id)]);
@@ -3880,8 +4080,7 @@ function guardaFrancobollo(){
   osserva(`<div class="francobollo"><img src="${IMG_POSTA.francobollo}" alt="Francobollo"><svg class="disegno" viewBox="0 0 200 100" aria-label="Una nota musicale">
     ${[0,1,2,3,4].map(k=>`<line x1="12" x2="188" y1="${30+k*10}" y2="${30+k*10}" stroke="#3a2313" stroke-width="1.6"/>`).join('')}
     <text x="14" y="78" font-size="62" font-family="serif" fill="#3a2313">𝄞</text>
-    <ellipse cx="112" cy="65" rx="8.5" ry="6" transform="rotate(-20 112 65)" fill="#3a2313"/><line x1="119.5" y1="63" x2="119.5" y2="28" stroke="#3a2313" stroke-width="2.4"/>
-    <text x="140" y="96" font-size="15" font-family="'Dancing Script',cursive" font-weight="700" fill="#a5492e">♪ ${NOTA_POSTA}</text></svg></div>`,
+    <ellipse cx="112" cy="55" rx="8.5" ry="6" transform="rotate(-20 112 55)" fill="#3a2313"/><line x1="119.5" y1="53" x2="119.5" y2="18" stroke="#3a2313" stroke-width="2.4"/></svg></div>`,
     [pensiero('francobollo')]);
 }
 function parlaConTimbro(){
@@ -4938,6 +5137,7 @@ function entraNelNegozio(){
    ========================================================= */
 const ILLUSTRAZIONE_CHIUSURA_NEGOZIO = "assets/img/chiusura_negozio.webp";   // tavola 4:5: il bancone coi pacchi (Trottola e l'elfo li mette il gioco)
 const ILLUSTRAZIONE_ARRIVO_TORRE = "assets/img/arrivo_torre.webp";   // tavola 4:5: la torre di notte (l'elfo lo mette il gioco, in basso a destra)
+const SFONDO_TORRE_LIBRO = "assets/img/torre_lancette.webp";   // 16:10: lo stesso interno con le lancette disegnate, per la doppia pagina e il ricordo del finale
 const SFONDO_TORRE = "assets/img/torre.webp";   // 16:10: l'interno della torre, che sarà anche lo sfondo della scena
 /* tavola 4:5 per la chiusura del Capitolo VI (la botola aperta davanti alla torre): già pronta in assets/img/chiusura_torre.webp */
 const RACCONTO_CHIUSURA_NEGOZIO = i => [
@@ -4958,7 +5158,7 @@ document.getElementById('trottolaSaluta').src=IMG_NEGOZIO.felice;
 mappa4Sx.style.backgroundImage=mappa4Dx.style.backgroundImage=`url("${MAPPA_APERTA}")`;
 illuTorre.style.backgroundImage=`url("${ILLUSTRAZIONE_ARRIVO_TORRE}")`;
 illuTorre.style.backgroundSize='cover'; illuTorre.style.backgroundPosition='center';
-torreSx.style.backgroundImage=torreDx.style.backgroundImage=`url("${SFONDO_TORRE}")`;
+torreSx.style.backgroundImage=torreDx.style.backgroundImage=`url("${SFONDO_TORRE_LIBRO}")`;
 const veloChiusuraNegozio=preparaVelo(illuChiusuraNegozio), veloMappa4Sx=preparaVelo(mappa4Sx), veloMappa4Dx=preparaVelo(mappa4Dx);
 const veloTorre=preparaVelo(illuTorre), veloTorreSx=preparaVelo(torreSx), veloTorreDx=preparaVelo(torreDx);
 let testoL=null, testoM=null;
@@ -5516,7 +5716,7 @@ function toccaCoccio(c,d){
   if(!libero||fine7) return;
   if(!c.nota){ d.classList.remove('trema'); void d.offsetWidth; d.classList.add('trema'); dici([{pensa:true,testo:c.testo}]); return; }
   d.classList.add('girato');
-  const html=`<div class="coccio-grande"><img src="${IMG_GAL.coccio_nota}" alt="Un coccio con un pentagramma"><span class="nota-coccio">♪ ${NOTA_GALLERIA}</span></div>`;
+  const html=`<div class="coccio-grande"><img src="${IMG_GAL.coccio_nota}" alt="Un coccio con un pentagramma"></div>`;
   if(!notaTrovata7){ notaTrovata7=true; osserva(html,[{pensa:true,testo:"Un coccio liscio… Aspetta: dall'altra parte c'è qualcosa di dipinto!"},pensiero('coccioNota')]); }
   else osserva(html,[pensiero('coccioNota')]);
 }
@@ -5698,11 +5898,16 @@ function pennelloGal(vol){
 const IMG_TORRE = {
   sfondo:"assets/img/torre.webp", foto:"assets/img/tor_foto.webp", retro:"assets/img/tor_foto_retro.webp",
   indovinello:"assets/img/foglio_combinazione.webp", scatola:"assets/img/neg_scatola_cartone.webp",
-  pacco_verde:"assets/img/neg_pacco_verde.webp", cartellino:"assets/img/neg_biglietto.webp",
-  pergamena:"assets/img/pergamena.webp", biglietto:"assets/img/tor_foto_biglietto.webp", stropicciata:"assets/img/cart_stropicciata.webp", piegato:"assets/img/cart_foglio_piegato.webp"
+  pacco_verde:"assets/img/neg_pacco_verde.webp", cartellino:"assets/img/tor_girami.webp",
+  pergamena:"assets/img/tor_pergamena.webp", biglietto:"assets/img/tor_foto_biglietto.webp", stropicciata:"assets/img/cart_stropicciata.webp", piegato:"assets/img/cart_foglio_piegato.webp"
 };
 const NOTA_TORRE = "MI";                       // incisa sul disco del pendolo
-const QUADRANTE = {cx:974, cy:434, r:174};     // centro e raggio del quadrante nuovo, in pixel del disegno
+const QUADRANTE = {cx:976, cy:436, r:174};     // centro e raggio del quadrante, in pixel del disegno (1586 × 992)
+/* 12 dic, notte: il quadrante speculare ora è nel disegno del prof (torre.jpg, senza lancette): il gioco disegna solo le lancette.
+   Con false il gioco torna a disegnare da sé quadrante, tacche e numeri. */
+const QUADRANTE_NEL_DISEGNO = true;
+/* 12 dic, notte: anche le due targhe («Anno MDCCCXC» e «Tempus fugit») ora sono scritte giuste nel disegno: il gioco non le copre più (false = le ridisegna il gioco) */
+const TARGHE_NEL_DISEGNO = true;
 const ORA_GIUSTA = {ore:11, minuti:40};
 const LANCETTE_INIZIO = {ore:4, minuti:10};    // dove Bruscolo ha lasciato le lancette
 /* tolleranza: la lancetta lunga deve stare fra 39 e 41 minuti; la corta fra poco prima del XI
@@ -5711,20 +5916,20 @@ const TOLLERANZA_MINUTI = 1;
 const ORE_DA = 10.75, ORE_A = 11.95;
 /* gli oggetti: x = centro, y = base, w = larghezza (in %) */
 const FOTO_TORRE = {x:35.6, y:61.8, w:4.6};
-const SCATOLA_TORRE = {x:50.5, y:92, w:6.6};            // dentro c'è l'indovinello di Bruscolo
-const PACCO_TORRE = {x:70.5, y:93.8, w:4.4};             // trappola: il pacco verde
-const CARTELLINO_TORRE = {x:74.6, y:71, w:6.4};        // trappola: «Girami!» appeso al perno della grande ruota
+const SCATOLA_TORRE = {x:28.6, y:81.6, w:4.4};            // dentro c'è l'indovinello di Bruscolo
+const PACCO_TORRE = {x:61, y:85, w:3.8};             // trappola: il pacco verde
+const CARTELLINO_TORRE = {x:73.2, y:65.3, w:1.8};        // trappola: «Girami!» appeso al perno della grande ruota
 const REGOLE_TORRE = {x:81.6, y:70.2, w:5.6};            // la pergamena con le regole del custode, sul banco
 const CARTE_TORRE = [
-  {img:'stropicciata', x:40.8, y:86.5, w:2.8, r:-10, testo:"Una brutta copia del custode, tutta stropicciata: «Olio per gli ingranaggi: II bottiglie. Candele: XII.» Niente di utile."},
-  {img:'piegato',      x:62.5, y:90.5, w:3.4, r:6,   testo:"Un foglio piegato in quattro: «Lucidare il pendolo ogni III settimane.» Il custode era proprio un tipo preciso."}
+  {img:'stropicciata', x:46, y:74.5, w:2.3, r:-10, testo:"Una brutta copia del custode, tutta stropicciata: «Olio per gli ingranaggi: II bottiglie. Candele: XII.» Niente di utile."},
+  {img:'piegato',      x:24, y:92.5, w:3.4, r:6,   testo:"Un foglio piegato in quattro: «Lucidare il pendolo ogni III settimane.» Il custode era proprio un tipo preciso."}
 ];
 /* zone da toccare sul disegno [left, top, width, height] */
 const ZONE_TORRE = [
   {id:'pendolo',  z:[38.8,53.4,8.8,14.4], nota:true},
   {id:'asta',     z:[39.4,12,4.8,41], testo:"La lunga asta del pendolo. È ferma, immobile. In una torre dell'orologio, il silenzio fa paura."},
   {id:'lanterna', z:[31.4,40.5,4.2,11], testo:"Una lanterna appesa al muro. Fa una luce calda… ma non dice che ore sono."},
-  {id:'targa',    z:[32.9,35.6,7.4,5.9], testo:"Una targa d'ottone: «Anno MDCCCXC». La torre è stata costruita nel milleottocentonovanta: ha più di cent'anni!"},
+  {id:'targa',    z:[31.4,35,6.6,5.4], testo:"Una targa d'ottone: «Anno MDCCCXC». La torre è stata costruita nel milleottocentonovanta: ha più di cent'anni!"},
   {id:'finestra', z:[10.5,23,12,46], testo:"Dalla finestra si vedono i tetti del villaggio sotto la neve. Tutti dormono, e nessuno si è accorto che l'orologio si è fermato."},
   {id:'assi',     z:[31.2,62.5,6,15], testo:"Delle vecchie assi appoggiate al muro. Dietro c'è solo polvere."},
   {id:'ruota',    z:[70,52,9.8,18.6], testo:"La grande ruota della carica, con i suoi denti d'ottone. È ferma, come tutto il resto."},
@@ -5827,7 +6032,7 @@ function preparaTorre(){
   sticker('tor-pergamena',IMG_TORRE.pergamena,REGOLE_TORRE,()=>leggiRegole());
   CARTE_TORRE.forEach(c=>sticker('piccolo tor-carta',IMG_TORRE[c.img],c,d=>{ d.classList.remove('trema'); void d.offsetWidth; d.classList.add('trema'); dici([{pensa:true,testo:c.testo}]); }));
   sticker('tor-pacco',IMG_TORRE.pacco_verde,PACCO_TORRE,d=>trappolaPaccoTorre(d));
-  sticker('cartellino-verde piccolo',IMG_TORRE.cartellino,CARTELLINO_TORRE,d=>trappolaRuota(d),'<span>Girami!</span>');
+  sticker('cartellino-verde piccolo',IMG_TORRE.cartellino,CARTELLINO_TORRE,d=>trappolaRuota(d));   // 12 dic, notte: il cartellino del prof ha già la scritta «Girami»
 }
 
 /* 12 dic: la targa grande sul muro di destra in prospettiva vera. I quattro angoli (pixel del disegno)
@@ -5888,21 +6093,21 @@ function disegnaQuadrante(){
       <clipPath id="torClip"><circle cx="0" cy="0" r="${Q.r}"/></clipPath>
     </defs>
     <!-- targa piccola, sul muro a sinistra -->
-    <g><rect x="521" y="351" width="118" height="60" rx="7" fill="url(#torOttone)" stroke="#5e4520" stroke-width="2.5"/>
+    ${TARGHE_NEL_DISEGNO?'':`<g><rect x="521" y="351" width="118" height="60" rx="7" fill="url(#torOttone)" stroke="#5e4520" stroke-width="2.5"/>
       <rect x="527" y="357" width="106" height="48" rx="4" fill="none" stroke="#7d5d2a" stroke-width="1.2"/>${viti}
       <text x="580" y="373" text-anchor="middle" font-family="'IM Fell English',serif" font-size="14" letter-spacing="2" fill="#3d2a10">ANNO</text>
-      <text x="580" y="396" text-anchor="middle" font-family="'IM Fell English',serif" font-size="19" letter-spacing="1" fill="#3d2a10">MDCCCXC</text></g>
+      <text x="580" y="396" text-anchor="middle" font-family="'IM Fell English',serif" font-size="19" letter-spacing="1" fill="#3d2a10">MDCCCXC</text></g>`}
     <!-- targa grande, sul muro di destra: in prospettiva vera (vedi targaInProspettiva) -->
-    ${targaInProspettiva()}
+    ${TARGHE_NEL_DISEGNO?'':targaInProspettiva()}
     <!-- il quadrante -->
     <g transform="translate(${Q.cx} ${Q.cy})">
       <circle class="tor-alone" r="${Q.r+40}" fill="url(#torAlone)"/>
-      <circle r="${Q.r}" fill="url(#torFaccia)" stroke="#7a5a26" stroke-width="3"/>
+      ${QUADRANTE_NEL_DISEGNO?'':`<circle r="${Q.r}" fill="url(#torFaccia)" stroke="#7a5a26" stroke-width="3"/>
       <g clip-path="url(#torClip)" opacity=".45"><rect x="${-Q.r}" y="${-Q.r}" width="${2*Q.r}" height="${2*Q.r}" filter="url(#torMacchie)"/></g>
       <circle r="164" fill="none" stroke="#5b3d1c" stroke-width="2"/><circle r="144" fill="none" stroke="#5b3d1c" stroke-width="1.3"/>
       <circle r="98" fill="none" stroke="#8a6a35" stroke-width="1.6"/><circle r="48" fill="none" stroke="#8a6a35" stroke-width="1.3"/>
       <g stroke="#a88a52" stroke-width="1.2" opacity=".8"><line x1="0" y1="-98" x2="0" y2="98"/><line x1="-98" y1="0" x2="98" y2="0"/></g>
-      ${tacche}${numeri}
+      ${tacche}${numeri}`}
       <g class="tor-lancetta" id="torOre" filter="url(#torOmbra)">
         <path d="M-6.5,26 L-4.6,-58 C-17,-62 -17,-82 0,-98 C17,-82 17,-62 4.6,-58 L6.5,26 Z" fill="#2a1b0e" stroke="#b08a43" stroke-width="1.2"/>
         <circle cx="0" cy="-70" r="4.5" fill="#d9b768"/><circle cx="0" cy="22" r="8" fill="#2a1b0e" stroke="#b08a43" stroke-width="1.2"/></g>
@@ -6008,7 +6213,7 @@ function guardaPendolo(){
   ticTorre(.6);
   const html=`<div class="tor-pendolo"><svg class="ritaglio" viewBox="600 515 172 172" preserveAspectRatio="xMidYMid slice">
     <image href="assets/img/torre.webp" x="0" y="0" width="1586" height="992" preserveAspectRatio="none"/>
-    <g transform="rotate(-8 686 604)"><text x="686" y="606" text-anchor="middle" dominant-baseline="central" font-family="'Dancing Script',cursive" font-weight="700" font-size="34"
+    <g transform="rotate(-8 686 604)"><text x="686" y="606" text-anchor="middle" dominant-baseline="central" font-family="'Dancing Script',cursive" font-weight="700" font-size="20"
       fill="rgba(90,58,18,.82)" stroke="rgba(255,236,170,.55)" stroke-width=".8">♪ ${NOTA_TORRE}</text></g></svg></div>`;
   if(!notaTrovata6){ notaTrovata6=true; osserva(html,[{pensa:true,testo:"Il grande disco del pendolo, d'ottone lucido… Aspetta: c'è qualcosa inciso proprio nel mezzo!"},pensiero('nota6')]); }
   else osserva(html,[pensiero('nota6')]);
@@ -6358,7 +6563,7 @@ fogli[30].addEventListener('click',()=>{
   gira(30);
   setTimeout(()=>rivela(veloChiusuraBosco),900);
   setTimeout(()=>scrivi(testoR,document.getElementById('fregioR'),()=>{
-    stato='chiusura8'; next.textContent='Il covo di Bruscolo: il finale è in costruzione…'; next.classList.add('on');
+    stato='chiusura8'; document.getElementById('angoloEE').classList.add('on');
   }),1500);
 });
 rientroDallaTavola(29,'elfoBosco','rientroBosco','dentroBosco',entraNelBosco);
@@ -6683,6 +6888,530 @@ function entraNelBosco(){
     {testo:"Leggi il biglietto di Spiffero (in alto a destra). Tocca una riga, poi tocca sulla rosa dei venti, in basso a sinistra, la direzione da seguire: la rosa si gira trascinandola col dito. Quando le quattro righe sono pronte, tocca «Segui il percorso»: solo allora "+investigatore+" si mette in cammino."}
   ],()=>{ boscoBtn.classList.add('pronto'); libero=true; }),1100);
 }
+/* =========================================================
+   CAPITOLO IX – IL COVO DI BRUSCOLO (il finale)
+   Le renne sono chiuse in una gabbia a forma di pacco regalo; il lucchetto è un carillon:
+   si apre solo con la melodia delle otto note raccolte (una per tappa, nell'ordine del viaggio).
+   Si parte alle 23:55 e a mezzanotte, se la gabbia è ancora chiusa, il Natale è perduto (nessuna seconda possibilità).
+   In basso a sinistra c'è la mappa arrotolata: porta in un lampo nelle tappe già fatte, a ricercare le note
+   («ricordi»: l'enigma è già risolto, restano la nota, qualche oggetto e una trappola che fa perdere tempo).
+   ========================================================= */
+const ILLUSTRAZIONE_ARRIVO_COVO = "assets/img/arrivo_covo.webp";    // 4:5: il covo con la gabbia, montata dal covo e dalla gabbia (l'elfo lo mette il gioco)
+const SFONDO_COVO_LIBRO = "assets/img/covo_gabbia.webp";            // 16:10: il covo con la gabbia, per la doppia pagina
+const SFONDO_COVO = "assets/img/covo.webp";                         // 16:10: il covo senza gabbia (la gabbia è uno sticker): sfondo della scena
+const ILLUSTRAZIONE_NATALE_SALVO = "assets/img/fin_natale_salvo.webp";
+const ILLUSTRAZIONE_NATALE_PERDUTO = "assets/img/fin_natale_perduto.webp";
+const IMG_FIN = {
+  gabbia_chiusa:"assets/img/fin_gabbia_chiusa.webp", gabbia_aperta:"assets/img/fin_gabbia_aperta.webp", lucchetto:"assets/img/fin_lucchetto.webp",
+  renne:"assets/img/fin_renne_volo.webp", ridacchia:"assets/img/fin_bruscolo_ridacchia.webp", brontola:"assets/img/fin_bruscolo_brontola.webp",
+  via:"assets/img/fin_bruscolo_via.webp"
+};
+/* il conto alla rovescia: dalle 23:55 a mezzanotte, cinque minuti veri */
+const MINUTI_FINALE = 5;
+const PENALITA_SECONDI = 30;          // una trappola nel covo o nei ricordi fa avanzare l'orologio
+/* la gabbia nella scena (in % del disegno 16:10), e il lucchetto dentro lo sticker della gabbia */
+const GABBIA_COVO = {left:48.95, top:19.1, width:28.5};
+const LUCCHETTO_GABBIA = {x:52.9, y:72.2, w:17, h:17};   // in % dello sticker della gabbia
+/* gli oggetti del covo, già nel disegno: zone da toccare [left, top, width, height] in % */
+const ZONE_COVO = [
+  {id:'piatto',  z:[17.5,48.5,11,10], trappola:true},
+  {id:'bussole', z:[25.5,51,9,9]},
+  {id:'bussola2',z:[8,43,8,11], come:'bussole'},
+  {id:'pacchi',  z:[5,52,9,15]},
+  {id:'scala',   z:[19,12,14,38]},
+  {id:'lanterne',z:[14.5,12,6,18]}
+];
+const TESTI_COVO = {
+  bussole:"Bussole, bussole e ancora bussole: sono quelle che Bruscolo ha rubato nel bosco! Adesso non servono più.",
+  pacchi:"Pacchi strappati e nastri aggrovigliati: la refurtiva di Bruscolo. Niente che serva per aprire la gabbia.",
+  scala:"La scala di radici da cui sono sceso. Lassù c'è il bosco… ma le renne da sole non possono uscire.",
+  lanterne:"Vecchie lanterne appese alle radici. Fanno una luce calda e tremolante.",
+  gabbia:"Le renne sono lì dietro le sbarre, strette strette. Mi guardano come per dire: «Presto, apri!» Il lucchetto è un carillon con la chiavetta."
+};
+/* l'ordine delle tappe sullo spartito: il disegnino, il nome e la nota giusta (presa dalla tappa stessa) */
+const SVG_OROLOGIO_ICONA = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#f4e6c4" stroke="#7a5a2a" stroke-width="6"/>
+  ${[...Array(12)].map((_,k)=>{const a=k*Math.PI/6;return `<line x1="${50+34*Math.sin(a)}" y1="${50-34*Math.cos(a)}" x2="${50+40*Math.sin(a)}" y2="${50-40*Math.cos(a)}" stroke="#7a5a2a" stroke-width="${k%3?3:6}"/>`}).join('')}
+  <line x1="50" y1="50" x2="50" y2="20" stroke="#3a2313" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="50" x2="34" y2="40" stroke="#3a2313" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="#3a2313"/></svg>`;
+const TAPPE_FINALE = [
+  {id:'stalla',     nome:"La stalla",          nota:NOTA_STALLA,     icona:"assets/img/fieno.webp"},
+  {id:'biblioteca', nome:"La biblioteca",      nota:NOTA_BIBLIOTECA, icona:"assets/img/libro_miti.webp"},
+  {id:'posta',      nome:"L'ufficio postale",  nota:NOTA_POSTA,      icona:"assets/img/cart_busta_renna.webp"},
+  {id:'forno',      nome:"Il forno",           nota:NOTA_FORNO,      icona:"assets/img/biscotti_buoni.webp"},
+  {id:'negozio',    nome:"Il negozio",         nota:NOTA_NEGOZIO,    icona:"assets/img/neg_trottola.webp"},
+  {id:'torre',      nome:"La torre",           nota:NOTA_TORRE,      icona:"assets/img/fin_icona_torre.webp"},   // il quadrante speculare del prof
+  {id:'faraone',    nome:"La galleria",        nota:NOTA_GALLERIA,   icona:"assets/img/gal_vaso_sciacallo.webp"},
+  {id:'bosco',      nome:"Il bosco",           nota:NOTA_BOSCO,      icona:"assets/img/bos_abete_giovane.webp"}
+];
+const LUNGHE = [3,7];                // nella melodia il SOL centrale e il DO finale durano di più
+const TASTI = [['DO',523.25,'#d9534a'],['RE',587.33,'#e8873a'],['MI',659.25,'#e8c13a'],['FA',698.46,'#5aa04a'],
+               ['SOL',783.99,'#3a9ec2'],['LA',880,'#3d63b8'],['SI',987.77,'#8a55b5'],['DO',1046.5,'#d0609a']];
+/* i ricordi delle tappe: lo sfondo, il capitolo (per l'inquadratura) e pochi oggetti.
+   x = centro, y = base, w = larghezza (in % del disegno), r = rotazione; azione: 'nota' | 'trappola' | un commento */
+const RICORDI = {
+  stalla:{cap:1, titolo:"La stalla", sfondo:"assets/img/stalla.webp", oggetti:[
+    {img:IMG_STALLA.fieno, x:22.4, y:76.5, w:4.8, nota:()=>osservaNota()},
+    {img:IMG_STALLA.chiavistello, x:18.6, y:68, w:3.4, testo:"Il chiavistello del secondo box. È da qui che è cominciato tutto."},
+    {img:IMG_STALLA.tazza, x:70, y:27.7, w:2.1, testo:"La tazza di cioccolata di Spiffero, ormai fredda."},
+    {img:IMG_STALLA.manuale, x:57, y:80.5, w:4.6, testo:"«Manuale del perfetto guardiano». Non è servito a molto, quella notte."},
+    {img:IMG_STALLA.pacchetto, x:68, y:84, w:4.2, trappola:"Il pacchetto col fiocco verde… BOING! Il guantone a molla di Bruscolo, di nuovo!"}]},
+  biblioteca:{cap:2, buio:true, titolo:"La biblioteca", sfondo:IMG_BIBLIO.sfondo, oggetti:[
+    {img:IMG_BIBLIO.musica, x:85.5, y:70.8, w:4.2, r:-18, nota:()=>osserva(`<div class="aperto"><img src="${IMG_BIBLIO.ap_musica}" alt=""><img class="pergamena" src="${IMG_BIBLIO.spartito}" alt="Spartito macchiato"></div>`,[pensiero('musica')])},
+    {img:IMG_BIBLIO.erbario, x:70, y:70, w:3.6, testo:"L'erbario di Babbo Natale. Solo foglie secche e fiori schiacciati."},
+    {img:IMG_BIBLIO.atlante, x:31.5, y:88.5, w:4.4, r:-9, testo:"Il vecchio atlante, a terra contro il leggio. Niente di nuovo."},
+    {img:IMG_BIBLIO.astronomia, x:19, y:19.9, w:3.4, testo:"Il libro di astronomia, lassù in cima alla scala. Non c'è tempo per le stelle, adesso!"},
+    {img:IMG_BIBLIO.trappola, x:50, y:79, w:4.6, r:6, trappola:"Il libro davanti alla porta… CLAC! Si richiude di scatto e sputa polvere nera. Di nuovo!"}]},
+  posta:{cap:3, titolo:"L'ufficio postale", sfondo:SFONDO_POSTA, oggetti:[
+    {img:IMG_POSTA.francobollo, x:FRANCOBOLLO.x, y:FRANCOBOLLO.y, w:FRANCOBOLLO.w+.6, r:FRANCOBOLLO.r, nota:()=>guardaFrancobollo()},
+    {img:IMG_CART.mazzetto_stella, x:37, y:76, w:6.5, r:4, testo:"Un mazzetto di buste già smistate. Timbro ha fatto un ottimo lavoro."},
+    {img:IMG_CART.pacco_nastro, x:33, y:92, w:7, r:-8, testo:"Un pacchetto col nastro. Non è per me."},
+    {img:IMG_CART.foglio_righe, x:47, y:88, w:5, r:15, testo:"Un foglio a righe, bianco. Nessuna nota qui."},
+    {img:IMG_CART.busta_rossa, x:56, y:82, w:5, r:-10, trappola:"La busta rossa senza francobollo… BOING! Il guantone di Bruscolo, di nuovo!"}]},
+  forno:{cap:4, titolo:"Il forno", sfondo:SFONDO_FORNO, oggetti:[
+    {img:IMG_FORNO.farina, x:52, y:77.5, w:7.5, nota:()=>guardaNotaForno()},
+    {img:IMG_BISCOTTI.omino_rotto, x:34, y:74, w:3.8, r:12, testo:"Un omino di pan di zenzero senza una gamba. Povero!"},
+    {img:IMG_BISCOTTI.stella_bruciata, x:40, y:70.5, w:3, r:-10, testo:"Una stella bruciata. Puzza ancora di fumo."},
+    {img:IMG_BISCOTTI.cuore_bruciato, x:43, y:63.6, w:2.8, r:-6, testo:"Un cuore carbonizzato. Questo non lo mangerebbe nessuno."},
+    {img:IMG_BISCOTTI.omino, x:48, y:70.2, w:3.6, r:-8, trappola:"Un omino intero e bellissimo… al peperoncino! Brucia, brucia! Bruscolo ride da qualche parte."}]},
+  negozio:{cap:5, titolo:"Il negozio di giocattoli", sfondo:SFONDO_NEGOZIO, oggetti:[
+    {img:IMG_NEGOZIO.xilofono, x:XILOFONO.x, y:XILOFONO.y, w:XILOFONO.w, nota:()=>guardaXilofono()},
+    {img:imgNeg('trenino'), x:73, y:77.6, w:6, testo:"Il trenino di legno. Ciuf ciuf… ma non c'è tempo per giocare."},
+    {img:imgNeg('orsacchiotto'), x:30.8, y:57.7, w:3.2, testo:"Un orsacchiotto con il fiocco. Mi guarda con aria triste."},
+    {img:imgNeg('cubi'), x:68.3, y:62.3, w:2.8, testo:"I cubi con le lettere. Non formano nessuna parola utile."},
+    {img:IMG_NEGOZIO.molla, x:59.5, y:75, w:3.6, trappola:"La scatola a righe… BOING! Il pupazzo di Bruscolo salta fuori un'altra volta!"}]},
+  torre:{cap:6, titolo:"La torre dell'orologio", sfondo:SFONDO_TORRE_LIBRO, zone:[
+    {z:ZONE_TORRE[0].z, nota:()=>guardaPendolo()},
+    {z:ZONE_TORRE[1].z, testo:"La lunga asta del pendolo. Adesso oscilla di nuovo: tic, tac."},
+    {z:ZONE_TORRE[2].z, testo:ZONE_TORRE[2].testo},
+    {z:ZONE_TORRE[4].z, testo:"Dalla finestra si vedono i tetti del villaggio. Manca poco a mezzanotte!"}],
+    oggetti:[{img:IMG_TORRE.pacco_verde, x:PACCO_TORRE.x, y:PACCO_TORRE.y, w:PACCO_TORRE.w, trappola:"Il pacco verde… PUFF! Una nuvola di polvere verde. Bruscolo ride lontano."}]},
+  faraone:{cap:7, titolo:"La galleria del faraone", sfondo:SFONDO_GALLERIA, toppe:true, oggetti:[
+    {img:IMG_GAL.coccio_liscio, x:62, y:91, w:2.2, r:-8, nota:()=>osserva(`<div class="coccio-grande"><img src="${IMG_GAL.coccio_nota}" alt=""></div>`,[pensiero('coccioNota')])},
+    {img:IMG_GAL.coccio_bordo, x:45.5, y:95.5, w:3.2, r:6, testo:COCCI_GAL[4].testo},
+    {img:IMG_GAL.coccio_piatto, x:70.5, y:95.5, w:2.2, r:14, testo:COCCI_GAL[6].testo},
+    {img:IMG_GAL.rotto_falco, x:17.5, y:93.8, w:3.4, r:8, testo:COCCI_GAL[1].testo},
+    {img:IMG_GAL.scarabeo, x:SCARABEO_GAL.x, y:SCARABEO_GAL.y, w:SCARABEO_GAL.w, r:SCARABEO_GAL.r, trappola:"Lo scarabeo d'oro… salta come una molla e sputa polvere verde! Di nuovo!"}]},
+  bosco:{cap:8, titolo:"Il Bosco dei Ghiaccioli", sfondo:SFONDO_BOSCO, oggetti:[
+    {img:IMG_BOSCO.tronco_cavo, c:2, r:2, w:11, nota:()=>guardaTroncoCavo()},
+    {img:IMG_BOSCO.slitta, c:1, r:2, w:9, testo:TESTI_BOSCO.slitta},
+    {img:IMG_BOSCO.legna, c:1, r:0, w:7, testo:TESTI_BOSCO.legna},
+    {img:IMG_BOSCO.ceppo, c:3, r:3, w:6.5, testo:TESTI_BOSCO.ceppo},
+    {img:IMG_BOSCO.pupazzo, c:0, r:1, w:8.5, trappola:"Il pupazzo con la sciarpa di Bruscolo… gira la testa e PUFF, polvere verde! Di nuovo!"}]}
+};
+const RACCONTO_COVO = i => [
+  "In fondo alla scala di radici si apriva una grotta calda e silenziosa, illuminata da vecchie lanterne. Dappertutto c'erano nastri, carta da regalo strappata, bussole rubate e un piatto di biscotti dall'aria sospetta.",
+  "E laggiù, nella nicchia più buia, c'era un enorme pacco regalo con le sbarre al posto delle pareti. Dentro, strette strette, c'erano le otto renne di Babbo Natale! A chiuderlo, un lucchetto d'oro con una chiavetta, come quella dei carillon.",
+  "Da qualche parte un orologio batté un colpo: mancavano cinque minuti a mezzanotte. "+i+" capì che non c'era un istante da perdere."
+];
+const RACCONTO_SALVO = i => [
+  "Le renne volarono su per la scala di radici, fuori dal Bosco dei Ghiaccioli, e in un batter d'occhio furono alla stalla, dove la slitta le aspettava, carica di doni.",
+  "Allo scoccare della mezzanotte Babbo Natale prese le redini e partì nel cielo stellato. Passando sopra il villaggio salutò con la mano: tutti i bambini avrebbero avuto i loro regali, anche Sofia, Matteo e Chiara.",
+  "E "+i+"? Mamma Natale gli preparò la cioccolata più buona del mondo. Ma in fondo al bosco, sotto le radici del grande abete, qualcuno brontolava già: «Il prossimo Natale… il prossimo Natale!»"
+];
+const RACCONTO_PERDUTO = i => [
+  "Il dodicesimo rintocco della mezzanotte risuonò fino in fondo al covo, e la gabbia rimase chiusa.",
+  "Quella notte nessuna slitta attraversò il cielo. Davanti alla stalla, la slitta di Babbo Natale restò ferma sotto la neve, con i sacchi dei doni ancora chiusi, e i sonagli tacquero.",
+  "Da qualche parte, nel bosco, Bruscolo rideva. E "+i+", con il cuore pesante, pensò che forse qualcuno, da qualche parte, conosceva ancora un modo per rimettere le cose a posto…"
+];
+Object.assign(COMMENTI,{
+  ingresso9:{
+    sorridente:"Le renne! Sono tutte qui! Tenete duro, adesso vi tiro fuori!",
+    musone:"Otto renne chiuse in un pacco regalo. Bruscolo ha un pessimo senso dell'umorismo.",
+    goloso:"Le renne! E quei biscotti sul piatto… no, no: concentrati. Prima le renne!",
+    secchione:"Un lucchetto a carillon: si apre con una melodia. E io le note le ho raccolte, una per tappa."},
+  piatto9:{
+    sorridente:"Biscotti! Ne ho preso uno… AHIA, brucia! Erano al peperoncino!",
+    musone:"Biscotti al peperoncino. Lo sapevo. E li ho assaggiati lo stesso.",
+    goloso:"Non ho resistito… e adesso ho la bocca in fiamme! Acqua, acqua!",
+    secchione:"Biscotti al peperoncino, come quelli del forno. Avrei dovuto ricordarmene."}
+});
+
+const illuCovo=document.getElementById('illuCovo'), covoSx=document.getElementById('covoSx'), covoDx=document.getElementById('covoDx');
+const illuFinale=document.getElementById('illuFinale');
+illuCovo.style.backgroundImage=`url("${ILLUSTRAZIONE_ARRIVO_COVO}")`; illuCovo.style.backgroundSize='cover'; illuCovo.style.backgroundPosition='center';
+covoSx.style.backgroundImage=covoDx.style.backgroundImage=`url("${SFONDO_COVO_LIBRO}")`;
+illuFinale.style.backgroundSize='cover'; illuFinale.style.backgroundPosition='center';
+const veloCovo=preparaVelo(illuCovo), veloCovoSx=preparaVelo(covoSx), veloCovoDx=preparaVelo(covoDx), veloFinale=preparaVelo(illuFinale);
+let testoS=null, testoT=null;
+const _completaScrittura10=completaScrittura;
+completaScrittura=function(){
+  if(scritturaInCorso && scritturaInCorso.testo===testoS) completaVelo(veloCovo);
+  if(scritturaInCorso && scritturaInCorso.testo===testoT) completaVelo(veloFinale);
+  _completaScrittura10();
+};
+
+/* ---------- nel libro: dalla porta del covo al Capitolo IX, poi il covo a doppia pagina ---------- */
+fogli[31].addEventListener('click',()=>{
+  if(girati[31]){ completaScrittura(); return; }
+  if(stato==='testoS'){ completaScrittura(); return; }
+  if(stato!=='chiusura8') return;
+  stato='testoS';
+  document.getElementById('angoloEE').classList.remove('on');
+  const story=document.getElementById('testoS'); story.innerHTML='';
+  testoS=preparaTesto(story,RACCONTO_COVO(investigatore),true);
+  adatta(story);
+  document.getElementById('elfoCovo').src=IMMAGINI['elfo_'+tipoInv];
+  gira(31);
+  setTimeout(()=>rivela(veloCovo),900);
+  setTimeout(()=>scrivi(testoS,document.getElementById('fregioS'),()=>{
+    document.getElementById('angoloFF').classList.add('on'); stato='arrivoCovo';
+  }),1500);
+});
+fogli[32].addEventListener('click',()=>{
+  if(stato!=='arrivoCovo') return;
+  stato='internoCovo';
+  document.getElementById('angoloFF').classList.remove('on');
+  gira(32);
+  setTimeout(()=>{ rivela(veloCovoSx); rivela(veloCovoDx,()=>setTimeout(()=>tuffati(null,entraNelCovo),900)); },900);
+});
+/* dopo il covo: l'ultima pagina, con il Natale salvo o perduto */
+let esitoFinale=null;
+fogli[33].addEventListener('click',()=>{
+  if(girati[33]){ completaScrittura(); return; }
+  if(stato==='testoT'){ completaScrittura(); return; }
+  if(stato!=='fineCovo') return;
+  stato='testoT';
+  document.getElementById('angoloGG').classList.remove('on');
+  const salvo=esitoFinale==='salvo';
+  illuFinale.style.backgroundImage=`url("${salvo?ILLUSTRAZIONE_NATALE_SALVO:ILLUSTRAZIONE_NATALE_PERDUTO}")`;
+  const el=document.getElementById('elfoFinale'); el.src=IMMAGINI['elfo_'+tipoInv];
+  const story=document.getElementById('testoT'); story.innerHTML='';
+  testoT=preparaTesto(story,(salvo?RACCONTO_SALVO:RACCONTO_PERDUTO)(investigatore),true);
+  adatta(story);
+  document.getElementById('fregioT').textContent = salvo ? '~ Fine ~' : '~ ❦ ~';
+  gira(33);
+  setTimeout(()=>rivela(veloFinale),900);
+  setTimeout(()=>scrivi(testoT,document.getElementById('fregioT'),()=>{
+    stato='fine';
+    next.textContent = salvo ? 'Fine. Buon Natale!' : 'Il Natale è perduto… Chiama il prof!';
+    next.classList.add('on');
+  }),1500);
+});
+
+/* ---------- la scena del covo ---------- */
+let fine9=false, giaEntrati9=false, inizioCovo=0, penalitaCovo=0, timerCovo=null, ultimoTic=-1;
+let gabbiaEl=null, ricordoAperto=null, sceltaCasella=0, spartitoNote=Array(8).fill(null), confermaSuona=null;
+const finRotolo=document.getElementById('finRotolo'), finTorna=document.getElementById('finTorna'), finMappa=document.getElementById('finMappa');
+const carillonPan=document.getElementById('carillon'), spartitoEl=document.getElementById('spartito'), xilofonoEl=document.getElementById('xilofono');
+
+function svuotaScena(){
+  stallaScena.classList.remove('cap2','cap3','cap4','cap5','cap6','cap7','cap8','tor-fine','gal-fase2','gal-uscita','bos-cammina','ricordo','ric-buio','covo');
+  stallaScena.classList.add('cap9');
+  document.querySelector('#stalla .impronte').style.display='none';
+  tavola.style.transition=''; tavola.style.transform=''; tavola.style.transformOrigin='';
+  contZone.innerHTML=''; contTest.innerHTML=''; for(const k in elTest) delete elTest[k];
+}
+function zonaCovo(z,fai){
+  const d=document.createElement('div'); d.className='zona';
+  Object.assign(d.style,{left:z[0]+'%',top:z[1]+'%',width:z[2]+'%',height:z[3]+'%'});
+  d.addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine9) return; fai(d); });
+  contZone.appendChild(d); return d;
+}
+function preparaCovo(){
+  vistaCap=0; svuotaScena(); stallaScena.classList.add('covo');
+  document.getElementById('finRicordoTitolo').textContent='';
+  document.documentElement.style.setProperty('--stalla',`url("${SFONDO_COVO}")`);
+  /* la gabbia, con la sua ombra sul pavimento */
+  const G=GABBIA_COVO;
+  const om=document.createElement('div'); om.className='fin-ombra';
+  Object.assign(om.style,{left:(G.left+G.width*.06)+'%',width:(G.width*.9)+'%',top:(G.top+46.66*.93)+'%',height:'7%'}); contZone.appendChild(om);
+  gabbiaEl=document.createElement('div'); gabbiaEl.className='fin-gabbia'+(fine9&&esitoFinale==='salvo'?' aperta':'');
+  Object.assign(gabbiaEl.style,{left:G.left+'%',top:G.top+'%',width:G.width+'%',aspectRatio:'1075/1100'});
+  gabbiaEl.innerHTML=`<img class="chiusa" src="${IMG_FIN.gabbia_chiusa}" alt=""><img class="aperta" src="${IMG_FIN.gabbia_aperta}" alt="">`;
+  contZone.appendChild(gabbiaEl);
+  /* toccare la gabbia: un commento; toccare il lucchetto: si apre lo spartito */
+  const L=LUCCHETTO_GABBIA, hG=G.width*1100/1075*1586/992;   // altezza della gabbia in % della scena
+  zonaCovo([G.left+G.width*.08,G.top+hG*.3,G.width*.84,hG*.65],()=>dici([{pensa:true,testo:TESTI_COVO.gabbia}]));
+  zonaCovo([G.left+G.width*(L.x-L.w/2)/100, G.top+hG*(L.y-L.h/2)/100, G.width*L.w/100, hG*L.h/100],()=>apriCarillon());
+  ZONE_COVO.forEach(o=>zonaCovo(o.z,d=>{
+    if(o.trappola){ trappolaCovo(pensiero('piatto9'),"Un biscotto dal piatto… era al peperoncino!"); return; }
+    dici([{pensa:true,testo:TESTI_COVO[o.come||o.id]}]);
+  }));
+  adattaTavola();
+}
+/* l'orologio del finale: segna l'ora della notte, dalle 23:55 a mezzanotte */
+function secondiPassati(){ return Math.floor((Date.now()-inizioCovo)/1000)+penalitaCovo; }
+function aggiornaOrologioCovo(){
+  const resta=Math.max(0,MINUTI_FINALE*60-secondiPassati());
+  const ora=(24*3600-resta), h=Math.floor(ora/3600)%24, m=Math.floor(ora/60)%60, sec=ora%60;
+  orologio.textContent='🕰 '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+  hud.classList.toggle('mezzanotte',resta<=60);
+  if(resta<=30 && resta!==ultimoTic && resta>0){ ultimoTic=resta; try{ ticTorre(.5); }catch(_){} }
+  if(resta<=0 && !fine9) mezzanotte();
+}
+function avviaOrologioCovo(){
+  clearInterval(orologioTimer); clearInterval(timerCovo); hud.classList.remove('ritardo');
+  inizioCovo=Date.now(); penalitaCovo=0; aggiornaOrologioCovo();
+  timerCovo=setInterval(aggiornaOrologioCovo,250);
+}
+/* trappola nel covo o nei ricordi: Bruscolo ride e l'orologio fa un salto in avanti */
+function bruscoloRide(){
+  risataGrinch();
+  const b=document.createElement('img'); b.className='fin-bruscolo'; b.src=IMG_FIN.ridacchia; b.alt='';
+  Object.assign(b.style,{left:'62%',bottom:'4%',width:'26%',zIndex:60});
+  stallaScena.querySelector('.tavola').appendChild(b);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('on')));
+  setTimeout(()=>{ b.classList.remove('on'); setTimeout(()=>b.remove(),600); },2600);
+}
+function trappolaCovo(battuta,racconto){
+  libero=false; bruscoloRide();
+  errori++; contaErrori.textContent='Errori: '+errori; if(errori>=ERRORI_PER_AIUTO) chiamaProf("Chiama il prof!");
+  penalitaCovo+=PENALITA_SECONDI; aggiornaOrologioCovo();
+  setTimeout(()=>{ if(fine9) return; dici([{testo:racconto},battuta,{testo:"Bruscolo ha fatto correre l'orologio: hai perso "+PENALITA_SECONDI+" secondi!"}]); },700);
+}
+
+/* ---------- il carillon: lo spartito e lo xilofono ---------- */
+let suonoBloccato=false;
+function campanella(freq,quando,dur,vol){
+  try{
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    audioCtx.resume();
+    const ac=audioCtx, t=ac.currentTime+(quando||0)+.02;
+    [[1,1,1],[2.01,.32,.55],[3.98,.12,.3],[5.4,.05,.2]].forEach(([k,v,d])=>{
+      const o=ac.createOscillator(), g=ac.createGain(); o.type='sine'; o.frequency.value=freq*k;
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime((vol||.3)*v,t+.006); g.gain.exponentialRampToValueAtTime(.0008,t+(dur||1.2)*d+.25);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t+(dur||1.2)*d+.3);
+    });
+  }catch(e){}
+}
+function disegnaSpartito(){
+  spartitoEl.innerHTML='';
+  TAPPE_FINALE.forEach((T,i)=>{
+    const c=document.createElement('div'); c.className='casella'+(i===sceltaCasella?' scelta':'')+(LUNGHE.includes(i)?' lunga':'');
+    c.innerHTML=`<div class="icona">${T.icona?`<img src="${T.icona}" alt="">`:SVG_OROLOGIO_ICONA}</div><div class="tappa">${i+1}. ${T.nome}</div>
+      <div class="nota${spartitoNote[i]!==null?' piena':''}">${spartitoNote[i]!==null?TASTI[spartitoNote[i]][0]:'?'}</div>`;
+    c.addEventListener('click',e=>{ e.stopPropagation(); sceltaCasella=i; disegnaSpartito(); });
+    spartitoEl.appendChild(c);
+  });
+  const pieno=spartitoNote.every(n=>n!==null);
+  const b=document.getElementById('carillonSuona'); b.disabled=!pieno || suonoBloccato;
+  if(!pieno){ confermaSuona=null; b.classList.remove('conferma'); b.textContent='🎵 Gira la chiavetta'; }
+}
+/* la kalimba: centro di ogni lamella e posto del numero dipinto, in % del ritaglio (860 × 640) */
+const LAMELLE_KALIMBA = [[15.5,50.8],[25.6,58.6],[36.3,64.8],[46.7,72.7],[57.8,75.8],[68.6,65.3],[78.8,57],[89,50.8]];
+function disegnaXilofono(){
+  xilofonoEl.innerHTML='';
+  const K=document.createElement('div'); K.className='kalimba';
+  K.innerHTML=`<img src="assets/img/fin_kalimba.webp" alt="La kalimba">`;
+  TASTI.forEach(([nome,f],k)=>{
+    const [x,y]=LAMELLE_KALIMBA[k];
+    const t=document.createElement('div'); t.className='lam tasto'; t.style.left=x+'%';
+    t.innerHTML=`<span class="nome" style="top:${y}%">${nome}</span>`;
+    t.addEventListener('click',e=>{ e.stopPropagation(); if(suonoBloccato) return;
+      campanella(f,0,1,.32); t.classList.remove('suona'); void t.offsetWidth; t.classList.add('suona'); setTimeout(()=>t.classList.remove('suona'),480);
+      spartitoNote[sceltaCasella]=k;
+      const vuota=spartitoNote.findIndex((n,i)=>n===null && i>sceltaCasella);
+      sceltaCasella = vuota>=0 ? vuota : Math.min(7,sceltaCasella+1);
+      disegnaSpartito();
+    });
+    K.appendChild(t);
+  });
+  xilofonoEl.appendChild(K);
+}
+function apriCarillon(){
+  if(fine9) return;
+  libero=false; carillonPan.classList.add('on');
+  if(spartitoNote.every(n=>n===null)) sceltaCasella=0;
+  disegnaSpartito(); disegnaXilofono();
+}
+function chiudiCarillon(){ carillonPan.classList.remove('on'); confermaSuona=null; libero=true; }
+document.getElementById('carillonChiudi').addEventListener('click',e=>{ e.stopPropagation(); if(suonoBloccato) return; chiudiCarillon(); });
+document.getElementById('carillonSuona').addEventListener('click',e=>{
+  e.stopPropagation(); const b=e.currentTarget;
+  if(b.disabled||suonoBloccato||fine9) return;
+  if(!confermaSuona){
+    b.textContent='Sicuro? Tocca di nuovo!'; b.classList.add('conferma');
+    confermaSuona=setTimeout(()=>{ confermaSuona=null; b.classList.remove('conferma'); b.textContent='🎵 Gira la chiavetta'; },4000);
+    return;
+  }
+  clearTimeout(confermaSuona); confermaSuona=null; b.classList.remove('conferma'); b.textContent='🎵 Gira la chiavetta';
+  suonaSpartito();
+});
+/* il carillon suona quello che c'è scritto; solo alla fine si sa se il lucchetto si apre */
+function suonaSpartito(){
+  suonoBloccato=true; disegnaSpartito();
+  let t=0; const passo=.46;
+  spartitoNote.forEach((k,i)=>{
+    const d=LUNGHE.includes(i)?passo*2:passo;
+    campanella(TASTI[k][1],t,d*2.2,.3);
+    setTimeout(()=>{ const c=spartitoEl.children[i]; if(c){ c.classList.add('scelta'); setTimeout(()=>c.classList.remove('scelta'),d*900); } },t*1000);
+    t+=d;
+  });
+  const giusto=spartitoNote.every((k,i)=>TASTI[k][0]===TAPPE_FINALE[i].nota);
+  setTimeout(()=>{
+    suonoBloccato=false;
+    if(fine9) return;
+    carillonPan.classList.remove('on');
+    if(giusto) gabbiaAperta(); else melodiaSbagliata();
+  },(t+.9)*1000);
+}
+function melodiaSbagliata(){
+  gabbiaEl.classList.remove('trema'); void gabbiaEl.offsetWidth; gabbiaEl.classList.add('trema');
+  libero=false; bruscoloRide();
+  errori++; contaErrori.textContent='Errori: '+errori; if(errori>=ERRORI_PER_AIUTO) chiamaProf("Chiama il prof!");
+  setTimeout(()=>{ if(fine9) return;
+    dici([{testo:"Il carillon tacque. Il lucchetto tremò… e restò chiuso. Da qualche parte, nel covo, qualcuno ridacchiava."},
+      {pensa:true,testo:"Quella non era la melodia giusta. Devo ricontrollare le note, una per ogni tappa… e in fretta!"}]); },800);
+}
+
+/* ---------- la mappa e i ricordi ---------- */
+function apriMappa(){
+  if(!libero||fine9) return;
+  libero=false;
+  const C=document.getElementById('finCarta'); C.innerHTML=''; C.style.backgroundImage=`url("${MAPPA_APERTA}")`;
+  TAPPE_FINALE.forEach(T=>{
+    const [X,Y]=CROCI_MAPPA[T.id];
+    const m=document.createElement('div'); m.className='meta';
+    m.style.left=X+'%'; m.style.top=Y+'%';
+    m.innerHTML=(T.id==='faraone'
+      ? `<svg viewBox="0 0 100 100"><path d="M18 78 L50 22 L82 78 Z M50 22 L58 78" fill="none" stroke="#5a5550" stroke-width="5" stroke-linejoin="round" filter="url(#inchiostro)"/></svg>`
+      : SVG_CROCE)+`<span>${T.nome}</span>`;
+    m.addEventListener('click',e=>{ e.stopPropagation(); finMappa.classList.remove('on'); vaiAlRicordo(T.id); });
+    C.appendChild(m);
+  });
+  finMappa.classList.add('on');
+}
+function chiudiMappa(){ finMappa.classList.remove('on'); libero=true; }
+finRotolo.addEventListener('click',e=>{ e.stopPropagation(); apriMappa(); });
+document.getElementById('finMappaChiudi').addEventListener('click',e=>{ e.stopPropagation(); chiudiMappa(); });
+finMappa.addEventListener('click',e=>e.stopPropagation());
+carillonPan.addEventListener('click',e=>e.stopPropagation());
+
+function vaiAlRicordo(id){
+  const R=RICORDI[id]; ricordoAperto=id;
+  tavola.style.transition='opacity .35s'; tavola.style.opacity='0';
+  setTimeout(()=>{
+    vistaCap=R.cap; svuotaScena(); stallaScena.classList.add('ricordo'); if(R.buio) stallaScena.classList.add('ric-buio');
+    document.getElementById('finRicordoTitolo').textContent='Ricordo: '+R.titolo.toLowerCase();
+    document.documentElement.style.setProperty('--stalla',`url("${R.sfondo}")`);
+    if(R.toppe) Object.entries(TOPPE_GAL).forEach(([k,box])=>{   /* la parete com'è dopo la soluzione: le due figure ridipinte */
+      const t=document.createElement('div'); t.className='gal-toppa on'; t.style.transition='none';
+      Object.assign(t.style,{left:box[0]+'%',top:box[1]+'%',width:box[2]+'%',height:box[3]+'%',backgroundImage:`url("${IMG_GAL[k+'_ok']}")`});
+      contZone.appendChild(t); });
+    (R.zone||[]).forEach(o=>{
+      const d=document.createElement('div'); d.className='zona';
+      Object.assign(d.style,{left:o.z[0]+'%',top:o.z[1]+'%',width:o.z[2]+'%',height:o.z[3]+'%'});
+      d.addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine9) return; toccaRicordo(o,d); });
+      contZone.appendChild(d);
+    });
+    (R.oggetti||[]).forEach(o=>{
+      let x=o.x, y=o.y, w=o.w, bottom;
+      if(o.c!==undefined){ const p=puntoBosco(o.c,o.r); x=p.x; w=o.w*p.k; bottom=100-p.y-1.2*p.k; }
+      else bottom=100-y;
+      const d=document.createElement('div'); d.className='ric'+(w<=4.5?' piccolo':'');
+      d.style.left=x+'%'; d.style.width=w+'%'; d.style.bottom=bottom+'%'; d.style.zIndex=10+Math.round(100-bottom);
+      d.innerHTML=`<img src="${o.img}" alt=""${o.r?` style="transform:rotate(${o.r}deg)"`:''}>`;
+      d.addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine9) return; toccaRicordo(o,d); });
+      contZone.appendChild(d);
+    });
+    adattaTavola();
+    tavola.style.opacity='1';
+    setTimeout(()=>{ tavola.style.transition=''; libero=true; },380);
+  },380);
+}
+function toccaRicordo(o,d){
+  if(o.nota){ o.nota(); return; }
+  if(o.trappola){ d.classList.remove('scatta'); void d.offsetWidth; d.classList.add('scatta'); trappolaCovo({pensa:true,testo:"Ci sono cascato di nuovo! E l'orologio corre…"},o.trappola); return; }
+  dici([{pensa:true,testo:o.testo}]);
+}
+function tornaAlCovo(){
+  if(!ricordoAperto) return;
+  ricordoAperto=null; chiudiTutto();
+  const L=document.getElementById('lente'); L.classList.remove('on'); L.onclick=null;
+  tavola.style.transition='opacity .35s'; tavola.style.opacity='0';
+  setTimeout(()=>{ preparaCovo(); tavola.style.opacity='1'; setTimeout(()=>{ tavola.style.transition=''; libero=true; },380); },380);
+}
+finTorna.addEventListener('click',e=>{ e.stopPropagation(); if(fine9) return; tornaAlCovo(); });
+
+/* ---------- la gabbia si apre: le renne volano via, Bruscolo brontola e se ne va ---------- */
+function gabbiaAperta(){
+  fine9=true; esitoFinale='salvo'; clearInterval(timerCovo); libero=false;
+  window.TEMPI.covo={secondi:secondiPassati(), errori};
+  hud.classList.remove('mezzanotte');
+  const sc=document.createElement('div'); sc.className='fin-scintille';
+  const G=GABBIA_COVO; Object.assign(sc.style,{left:(G.left+G.width*.25)+'%',top:(G.top+10)+'%',width:(G.width*.5)+'%',aspectRatio:'1',zIndex:50});
+  contZone.appendChild(sc); requestAnimationFrame(()=>sc.classList.add('on'));
+  try{ ticTorre(1); setTimeout(()=>ticTorre(1),140); }catch(_){}
+  setTimeout(()=>gabbiaEl.classList.add('aperta'),300);
+  setTimeout(()=>{
+    const r=document.createElement('img'); r.className='fin-renne'; r.src=IMG_FIN.renne; r.alt='';
+    Object.assign(r.style,{left:(G.left-6)+'%',top:(G.top+4)+'%',width:'42%',zIndex:55});
+    contZone.appendChild(r); requestAnimationFrame(()=>requestAnimationFrame(()=>r.classList.add('vola')));
+    [0,1,2,3,4,5,6,7].forEach(k=>campanella(TASTI[(k*3)%8][1]*1.5,k*.12,.5,.12));
+  },1700);
+  setTimeout(()=>{
+    const b=document.createElement('img'); b.className='fin-bruscolo'; b.id='bruscoloFinale'; b.src=IMG_FIN.brontola; b.alt='';
+    Object.assign(b.style,{left:'70%',bottom:'7%',height:'50%',zIndex:58});
+    stallaScena.querySelector('.tavola').appendChild(b);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('on')));
+    dici([
+      {testo:"CLIC! Il lucchetto-carillon si aprì, i nastri del pacco si sciolsero come neve al sole e le otto renne, con un tintinnio di sonagli, volarono via su per la scala di radici, verso il cielo."},
+      pensiero('fine9'),
+      {testo:"Fu allora che, da dietro una pila di pacchi, sbucò Bruscolo. Aveva le braccia conserte e il lungo naso a ghiacciolo all'insù."},
+      {testo:"«Bah! Il Natale è troppo luccicante, troppo rumoroso e troppo dolce» brontolò. «Tutte quelle canzoncine, tutti quei fiocchi… Non lo sopporto!»"},
+      {testo:"Poi si sistemò la sciarpa rattoppata e si avviò verso la scala. Sul primo gradino si voltò, ti salutò con la mano e ridacchiò: «Per quest'anno hai vinto tu. Ma ci riproverò il prossimo Natale!»"}
+    ],()=>{
+      b.src=IMG_FIN.via; b.classList.add('via'); b.style.transform='translateX(-160%)'; b.style.opacity='0';
+      setTimeout(()=>esciDalCovo(),2600);
+    });
+  },5200);
+}
+function esciDalCovo(){
+  stallaScena.classList.remove('on');
+  riemergi(()=>{
+    contZone.innerHTML=''; stallaScena.classList.remove('covo','ricordo','ric-buio');
+    const b=document.getElementById('bruscoloFinale'); if(b) b.remove();
+    if(esitoFinale==='salvo') covoSx.style.backgroundImage=covoDx.style.backgroundImage=`url("assets/img/covo_gabbia_aperta.webp")`;
+    stato='fineCovo'; document.getElementById('angoloGG').classList.add('on');
+  });
+}
+/* ---------- mezzanotte: il Natale è perduto ---------- */
+function mezzanotte(){
+  if(fine9) return;
+  fine9=true; esitoFinale='perduto'; clearInterval(timerCovo);
+  window.TEMPI.covo={secondi:MINUTI_FINALE*60, errori, perso:true};
+  chiudiTutto(); carillonPan.classList.remove('on'); finMappa.classList.remove('on');
+  const L=document.getElementById('lente'); L.classList.remove('on'); L.onclick=null;
+  const continua=()=>{
+    libero=false;
+    for(let k=0;k<12;k++) campanella(196,k*.9,2.4,.36);
+    setTimeout(()=>{ bruscoloRide(); dici([
+      {testo:"DONG… DONG… DONG… Dodici rintocchi riempirono il covo. Era mezzanotte, e la gabbia era ancora chiusa."},
+      {testo:"Le renne abbassarono la testa. Bruscolo, da dietro una pila di pacchi, rideva a crepapelle: il Natale era perduto."}
+    ],()=>esciDalCovo()); },3000);
+  };
+  if(ricordoAperto){ ricordoAperto=null; tavola.style.transition='opacity .35s'; tavola.style.opacity='0';
+    setTimeout(()=>{ preparaCovo(); tavola.style.opacity='1'; setTimeout(()=>{ tavola.style.transition=''; continua(); },380); },380); }
+  else continua();
+}
+Object.assign(COMMENTI,{
+  fine9:{
+    sorridente:"Sono libere! Correte, renne, correte! Babbo Natale vi aspetta!",
+    musone:"Ce l'ho fatta. E adesso, per favore, che qualcuno mi porti una cioccolata.",
+    goloso:"Libere! E adesso tutti a casa: Mamma Natale avrà sicuramente sfornato qualcosa!",
+    secchione:"Otto tappe, otto note, una melodia. Tutto tornava, fin dall'inizio."}
+});
+
+/* ---------- ingresso ---------- */
+function entraNelCovo(){
+  capitolo=9;
+  if(window.elfoScelto){ tipoInv=window.elfoScelto.tipo||tipoInv; investigatore=ELFI[tipoInv].nome; }
+  tondoS.style.backgroundImage=`url("${IMMAGINI['elfo_'+tipoInv]}")`;
+  tondoS.style.backgroundPosition=({sorridente:'50% 6%',musone:'60% 17%',goloso:'50% 6%',secchione:'50% 8%'})[tipoInv]||'50% 6%';
+  aiutoProf.classList.remove('on'); catturato.classList.remove('on');
+  preparaCovo();
+  stallaScena.classList.add('on');
+  if(giaEntrati9) return;
+  giaEntrati9=true;
+  errori=0; contaErrori.textContent='Errori: 0';
+  clearInterval(orologioTimer); orologio.textContent='🕰 23:55:00';
+  setTimeout(()=>dici([
+    {testo:"Il covo era caldo e silenzioso. Nella nicchia, dietro le sbarre del grande pacco regalo, le otto renne alzarono la testa e scampanellarono piano: ti avevano riconosciuto!"},
+    pensiero('ingresso9'),
+    {testo:"In quel momento, da qualche parte, un orologio cominciò a ticchettare. Erano le 23:55: mancavano cinque minuti a mezzanotte!"},
+    {testo:"Tocca il lucchetto-carillon e scrivi sullo spartito le otto note del viaggio, una per ogni tappa. Se te ne manca qualcuna, tocca la mappa in basso a sinistra: ti porta in un lampo nei posti dove sei già stato. Ma fa' presto, e attento alle trappole: l'orologio non si ferma!"}
+  ],()=>{ libero=true; avviaOrologioCovo(); }),1100);
+}
+
 </script>
 </body>
 </html>
