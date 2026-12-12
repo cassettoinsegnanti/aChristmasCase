@@ -296,7 +296,7 @@
   .bruscolo-tetto.via{opacity:0;transform:translateY(25%) rotate(-12deg)}
   .elfo-intro{position:absolute;left:58%;bottom:5%;height:40%;z-index:2;pointer-events:none;filter:drop-shadow(0 .5cqw .7cqw rgba(0,0,0,.4))}
   /* 12 dic: senza isolation, in Chrome l'elfo delle tavole d'arrivo finiva dietro la pagina e non si vedeva */
-  #illuPosta,#illuForno,#illuNegozio,#illuTorre,#illuGalleria{isolation:isolate}
+  #illuPosta,#illuForno,#illuNegozio,#illuTorre,#illuGalleria,#illuBosco,#illuChiusuraBosco{isolation:isolate}
   /* l'elfo torna da Mamma Natale con la mappa (tavola composta: stanza + sticker) */
   .ritorno{background-size:auto 100%;background-position:6% center}
   .ritorno .velo{z-index:4}   /* gli sticker della tavola compaiono insieme all'acquerello, non prima */
@@ -1004,6 +1004,84 @@
   .capitolo .cap-num{display:block;font-family:'IM Fell English',serif;font-style:italic;font-size:1.8cqw;letter-spacing:.3cqw;color:#7a5a35}
   .capitolo .cap-tit{display:block;font-family:'UnifrakturMaguntia','IM Fell English',serif;font-size:4.2cqw;line-height:1.1;color:var(--red)}
   .capitolo .cap-orn{display:block;font-size:1.6cqw;color:#8a6a40;margin-top:.4cqw}
+
+  /* ---------- CAPITOLO VIII: il Bosco dei Ghiaccioli ---------- */
+  .cap8 .bosco-btn{display:block}
+  .bosco-btn.pronto::after{content:"↑ Tocca qui per leggere il biglietto"}
+  .cap8 .tavola{isolation:isolate}
+  .cap8 .zona{z-index:1}
+  .cap8 .oggetto img{filter:brightness(.9) saturate(.78) hue-rotate(-6deg) drop-shadow(0 .3vh .35vh rgba(20,30,60,.45))}
+  .cap8 .oggetto::before{content:"";position:absolute;left:-8%;right:-8%;bottom:-3%;height:18%;border-radius:50%;pointer-events:none;z-index:-1;
+    background:radial-gradient(ellipse at 50% 50%,rgba(40,60,100,.42) 0%,rgba(40,60,100,.18) 50%,rgba(40,60,100,0) 72%)}
+  .cap8 .oggetto.trema img{animation:trema .35s}
+  .cap8 .oggetto.bos-covo{opacity:0;pointer-events:none;transition:opacity 1.8s}
+  .cap8 .oggetto.bos-covo.on{opacity:1}
+  .cap8 .oggetto.bos-covo.on img{filter:brightness(1) saturate(.95) drop-shadow(0 0 1.6vh rgba(255,215,120,.9))}
+  .cap8 .oggetto.pupazzo.gira img{animation:giraPupazzo .9s ease-in-out}
+  @keyframes giraPupazzo{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}55%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+  .cap8 .oggetto.polvere::after{content:"";position:absolute;left:-60%;right:-60%;bottom:20%;height:180%;border-radius:50%;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(90,150,60,.85),rgba(90,150,60,.35) 60%,transparent);animation:sbuffo 1.6s ease-out forwards}
+  .cap8 .oggetto.polvere img{filter:hue-rotate(60deg) saturate(2) brightness(.8)}
+  .bos-elfo{position:absolute;transform:translate(-50%,-94%);pointer-events:none;
+    transition:left .75s linear,top .75s linear,height .75s linear,opacity 1.2s;filter:drop-shadow(0 .4vh .5vh rgba(20,30,60,.5))}
+  .bos-elfo.perso{opacity:0}
+  .bos-orme{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2}
+  .bos-orme ellipse{animation:orma .4s ease-out both}
+  @keyframes orma{from{opacity:0}to{opacity:1}}
+  /* il biglietto: resta aperto a destra mentre si usa la rosa a sinistra */
+  .bos-biglietto{display:none;position:absolute;right:1.2vw;top:9vh;height:min(80vh,64vw);aspect-ratio:717/1000;z-index:5;container-type:inline-size;
+    filter:drop-shadow(0 1.2vh 2.4vh rgba(0,0,0,.55));transform:rotate(1deg)}
+  .cap8 .bos-biglietto.on{display:block}
+  .bos-biglietto>img{width:100%;height:100%;display:block}
+  .bos-biglietto .scritta{position:absolute;left:10%;right:9%;top:9.5%;bottom:5%;font-family:'Dancing Script',cursive;font-weight:700;color:#4a2a12;
+    font-size:4.35cqw;line-height:1.22}
+  .bos-biglietto p{margin:0 0 .45em}
+  .bos-biglietto .riga{display:flex;align-items:center;gap:2.4cqw;margin:0 0 .35em;padding:.15em .6em .15em .3em;border-radius:1.6cqw;cursor:pointer;
+    border:.35cqw dashed transparent;transition:background .3s,border-color .3s}
+  .bos-biglietto .riga .num{min-width:1.1em}
+  .bos-biglietto .riga .testo{flex:1}
+  .bos-biglietto .riga.scelta{background:rgba(255,236,170,.7);border-color:rgba(168,35,26,.55)}
+  .bos-biglietto .casella{width:8.2cqw;height:8.2cqw;flex:none;border:.45cqw solid #7a4b22;border-radius:1.2cqw;background:rgba(255,250,235,.75);
+    display:flex;align-items:center;justify-content:center}
+  .bos-biglietto .casella svg{width:80%;height:80%}
+  .bos-biglietto .firma{text-align:right;font-size:1.15em;margin:.1em 2em 0 0}
+  .bos-biglietto .bottoni{position:absolute;left:0;right:22%;bottom:0;display:flex;gap:2.5cqw}
+  .bos-biglietto .bottoni button{font-family:'IM Fell English',serif;font-size:3.5cqw;padding:.5em .9em;border-radius:1.4cqw;cursor:pointer;
+    border:.4cqw double #8a6a35;background:#efe0b8;color:#3a2313;box-shadow:0 .5cqw 1.2cqw rgba(0,0,0,.35)}
+  .bos-biglietto .bottoni button.via{background:#a8231a;color:#fff6e0;border-color:#6e140e}
+  .bos-biglietto .bottoni button:disabled{opacity:.45;cursor:default}
+  .bos-biglietto .bottoni button.via:not(:disabled){animation:prontoBtn 1.2s ease-in-out infinite}
+  /* la rosa dei venti da girare */
+  .bos-rosa{display:none;position:absolute;left:1.8vw;bottom:3.4vh;width:min(38vh,21vw);aspect-ratio:1;z-index:5;touch-action:none;cursor:grab;
+    filter:drop-shadow(0 .8vh 1.6vh rgba(0,0,0,.55))}
+  .cap8 .bos-rosa{display:block}
+  .bos-cammina .bos-rosa,.bos-cammina .bos-biglietto,.bos-cammina .bosco-btn{opacity:0;pointer-events:none;transition:opacity .6s}
+  .bos-rosa .rosa-corpo{position:relative;width:100%;height:100%}
+  .bos-rosa .anello,.bos-rosa .giro,.bos-rosa .giro img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none;-webkit-user-select:none}
+  .bos-rosa .giro .lettera{position:absolute;left:50%;top:0;height:50%;width:0;transform-origin:50% 100%}
+  .bos-rosa .giro .lettera b{position:absolute;left:-.75em;top:-3%;width:1.5em;height:1.5em;line-height:1.5em;text-align:center;border-radius:50%;
+    font-family:'IM Fell English',serif;font-weight:bold;font-size:min(2.6vh,1.6vw);color:#5a3a1c;background:#f3e6c4;border:.2vh solid #8a6a35;box-shadow:0 .3vh .6vh rgba(0,0,0,.35);
+    transform:rotate(calc(-1deg * (var(--rot) + var(--a))))}
+  .bos-rosa .giro .lettera.nord b{color:#fff6e0;background:#a8231a;border-color:#6e140e;font-size:min(3.2vh,2vw)}
+  .bos-rosa .lampo-punta{position:absolute;left:50%;top:0;height:50%;width:0;transform-origin:50% 100%;pointer-events:none}
+  .bos-rosa .lampo-punta i{position:absolute;left:-1.6vh;top:12%;width:3.2vh;height:3.2vh;border-radius:50%;opacity:0;
+    background:radial-gradient(closest-side,rgba(255,230,140,1),rgba(255,200,80,.6) 50%,transparent)}
+  .bos-rosa .lampo-punta.on i{animation:lampoPunta .5s ease-out}
+  @keyframes lampoPunta{0%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(1.8)}}
+  .bos-rosa .aiuto{position:absolute;left:50%;top:-1vh;transform:translate(-50%,-100%);white-space:nowrap;font-family:'Dancing Script',cursive;font-weight:700;
+    font-size:clamp(13px,2.3vh,22px);color:#3a2313;background:rgba(239,224,184,.94);border:.25vh double #8a6a35;border-radius:.8vh;padding:.2vh .8vw;pointer-events:none;transition:opacity .6s}
+  .bos-rosa.usata .aiuto{opacity:0}
+  .cap8 #fumS{z-index:7}
+  .grande .bos-lago-grande{position:relative;height:min(64vh,60vw);aspect-ratio:1000/980}
+  .grande .bos-lago-grande img{width:100%;height:100%;display:block;filter:drop-shadow(0 1.5vh 3vh rgba(0,0,0,.6))}
+  .grande .bos-lago-grande svg{position:absolute;inset:0;width:100%;height:100%}
+  .grande .bos-cavo-grande{position:relative;width:min(70vw,90vh)}
+  .grande .bos-cavo-grande img{width:100%;display:block;filter:drop-shadow(0 1.5vh 3vh rgba(0,0,0,.6))}
+  .grande .bos-cavo-grande .nota-cavo{position:absolute;left:12%;top:53%;transform:rotate(-8deg);font-family:'Dancing Script',cursive;font-weight:700;
+    font-size:min(3.8vh,2.9vw);color:#e6c99a;text-shadow:0 0 .3vh #2a160a,.1vh .1vh 0 #2a160a}
+  .grande .bos-biglietto-grande{height:min(60vh,56vw);display:block;filter:drop-shadow(0 1.5vh 3vh rgba(0,0,0,.6))}
+  .bos-chi-covo{position:absolute;left:-4%;bottom:12%;width:74%;z-index:1;pointer-events:none;filter:saturate(.9) drop-shadow(0 0 1.4cqw rgba(255,215,120,.7))}
+  .chi-elfo.chi-elfo-bosco{left:-2%;bottom:-11%;height:56%;transform:none}
 </style>
 </head>
 <body>
@@ -1045,8 +1123,47 @@
       <img id="lanternaGiocoImg" alt="Lanterna">
     </div>
 
-    <!-- ultima pagina di destra (sotto a tutto): metà destra della mappa, dove l'elfo disegna il passaggio segreto -->
-    <div class="half illu mappa-dx" id="mappa5Dx"></div>
+    <!-- ultima pagina di destra (sotto a tutto): la chiusura del capitolo VIII, l'elfo davanti alla porta del covo -->
+    <div class="half illu ritorno" id="illuChiusuraBosco">
+      <img class="chi-elfo chi-elfo-bosco" id="elfoChiusuraBosco" alt="Elfo investigatore">
+    </div>
+
+    <!-- FOGLIO 30: davanti la metà destra della radura nel Bosco dei Ghiaccioli, dietro la chiusura del capitolo VIII -->
+    <div class="leaf" id="foglio30">
+      <div class="face front illu posta-dx" id="boscoDx" style="overflow:hidden">
+        <div class="corner" id="angoloDD" title="Volta pagina"><span class="hint">volta pagina</span><div class="fold"></div></div>
+        <div class="shade"></div>
+      </div>
+      <div class="face back paper sx text-page">
+        <div class="story" id="testoR"></div>
+        <div class="flourish" id="fregioR">~ Fine del Capitolo VIII ~</div>
+        <div class="pagenum">58</div>
+      </div>
+    </div>
+
+    <!-- FOGLIO 29: davanti l'elfo sbuca nel Bosco dei Ghiaccioli, dietro la metà sinistra della radura -->
+    <div class="leaf" id="foglio29">
+      <div class="face front illu" id="illuBosco" style="overflow:hidden">
+        <img class="elfo-intro" id="elfoBosco" alt="Elfo investigatore">
+        <div class="corner" id="angoloCC" title="Volta pagina"><span class="hint">volta pagina</span><div class="fold"></div></div>
+        <div class="shade"></div>
+      </div>
+      <div class="face back illu posta-sx" id="boscoSx"></div>
+    </div>
+
+    <!-- FOGLIO 28: davanti la metà destra della mappa col passaggio segreto, dietro il racconto del bosco (Capitolo VIII) -->
+    <div class="leaf" id="foglio28">
+      <div class="face front illu mappa-dx" id="mappa5Dx">
+        <div class="corner" id="angoloBB" title="Volta pagina"><span class="hint">volta pagina</span><div class="fold"></div></div>
+        <div class="shade"></div>
+      </div>
+      <div class="face back paper sx text-page">
+        <div class="capitolo"><span class="cap-num">Capitolo VIII</span><span class="cap-tit">Il Bosco dei Ghiaccioli</span><span class="cap-orn">❦</span></div>
+        <div class="story" id="testoQ"></div>
+        <div class="flourish" id="fregioQ">~ ❦ ~</div>
+        <div class="pagenum">54</div>
+      </div>
+    </div>
 
     <!-- FOGLIO 27: davanti il foro nella camera segreta (chiusura del capitolo VII), dietro la metà sinistra della mappa -->
     <div class="leaf" id="foglio27">
@@ -1494,6 +1611,13 @@
   </div>
   <button class="banco-btn galleria-btn" id="galleriaBtn">🖌 Ridipingi la parete <span id="contaGalleria">0/2</span></button>
   <button class="banco-btn torre-btn" id="torreBtn">⚙ Dai la carica all'orologio</button>
+  <!-- CAPITOLO VIII: il biglietto di Spiffero e la rosa dei venti (sopra la scena, fissi sullo schermo) -->
+  <button class="banco-btn bosco-btn" id="boscoBtn">📜 Biglietto di Spiffero <span id="contaRighe">0/4</span></button>
+  <div class="bos-biglietto" id="bigliettoBosco">
+    <img src="assets/img/bos_biglietto.webp" alt="">
+    <div class="scritta" id="bigliettoScritta"></div>
+  </div>
+  <div class="bos-rosa" id="rosaBosco"></div>
   <button class="banco-btn pacchi-btn" id="pacchiBtn">🎁 Bancone dei pacchi <span id="contaRegali">0</span></button>
   <div class="smista" id="pacchi">
     <div class="smista-foglio">
@@ -1748,7 +1872,7 @@ function completaScrittura(){
 
 /* ---------- fogli e voltare pagina ---------- */
 const book=document.getElementById('book');
-const fogli=['cover','foglio1','foglio2','foglio3','foglio4','foglio5','foglio6','foglio7','foglio8','foglio9','foglio10','foglio11','foglio12','foglio13','foglio14','foglio15','foglio16','foglio17','foglio18','foglio19','foglio20','foglio21','foglio22','foglio23','foglio24','foglio25','foglio26','foglio27'].map(id=>document.getElementById(id));
+const fogli=['cover','foglio1','foglio2','foglio3','foglio4','foglio5','foglio6','foglio7','foglio8','foglio9','foglio10','foglio11','foglio12','foglio13','foglio14','foglio15','foglio16','foglio17','foglio18','foglio19','foglio20','foglio21','foglio22','foglio23','foglio24','foglio25','foglio26','foglio27','foglio28','foglio29','foglio30'].map(id=>document.getElementById(id));
 const girati=fogli.map(()=>false);
 function aggiornaFogli(){
   const n=fogli.length;
@@ -2505,9 +2629,9 @@ const PROPORZIONE=1586/992;
 const ZONA_SICURA={x0:11, x1:90, y0:13, y1:95};   // in % del disegno
 const ZONA_SICURA_POSTA={x0:5, x1:95, y0:8, y1:96};   // l'ufficio postale ha nascondigli più vicini ai bordi
 /* dove finisce il bordo sfumato (in % del disegno), per le scene che lo hanno largo: non deve mai vedersi */
-const BORDI_TAVOLA={5:{x0:3.6,x1:96.2,y0:5.6,y1:94.3}, 6:{x0:5,x1:95.5,y0:8,y1:94.5}};
+const BORDI_TAVOLA={5:{x0:3.6,x1:96.2,y0:5.6,y1:94.3}, 6:{x0:5,x1:95.5,y0:8,y1:94.5}, 8:{x0:4.4,x1:95.8,y0:5.2,y1:94.4}};
 /* zona da tenere al centro in quelle scene: sta tutta sullo schermo anche su un iPad 4:3 */
-const ZONE_SICURE={5:{x0:13,x1:87,y0:8,y1:93}, 6:{x0:15,x1:88,y0:10,y1:94}};
+const ZONE_SICURE={5:{x0:13,x1:87,y0:8,y1:93}, 6:{x0:15,x1:88,y0:10,y1:94}, 8:{x0:12,x1:88,y0:36,y1:92}};
 const BORDO=3.5;                                   // % di bordo strappato da nascondere, se si può
 /* scene disegnate in un altro formato (la galleria del faraone è 16:9): la zona sicura deve
    vedersi tutta; se lo schermo non lo permette senza tagliarla, restano due fasce scure
@@ -2821,6 +2945,7 @@ function rientroDallaTavola(foglio,idElfo,statoAtteso,statoDentro,entra){
 function tornaAInizioMissione(){
   /* 12 dic: come all'ufficio postale, dopo un errore il libro volta indietro fino alla pagina d'inizio del capitolo
      e l'elfo brilla sulla tavola d'arrivo; toccandolo si rivolta sull'interno e si rientra */
+  if(capitolo===8){ chiudiBiglietto(); stallaScena.classList.remove('on','bos-cammina'); riemergi(()=>tornaAllaTavola(29,'elfoBosco','rientroBosco')); return; }
   if(capitolo===6){ stallaScena.classList.remove('on'); riemergi(()=>tornaAllaTavola(22,'elfoTorre','rientroTorre')); return; }
   if(capitolo===7){ esciDallaGalleria(()=>tornaAllaTavola(25,'elfoGalleria','rientroGalleria')); return; }
   if(capitolo===5){ pacchi.classList.remove('on'); stallaScena.classList.remove('on'); riemergi(()=>tornaAllaTavola(18,'elfoNegozio','rientroNegozio')); return; }
@@ -2872,7 +2997,7 @@ function avviaOrologio(){
     if(sec>=(capitolo===3?DURATA_POSTA_MINUTI:DURATA_TAPPA_MINUTI)*60 && !indizioDato){
       indizioDato=true; hud.classList.add('ritardo');
       chiamaProf("Tempo scaduto: chiedi aiuto al prof!");
-      const dai=()=>{ const fatto=capitolo===7?fine7:capitolo===6?fine6:capitolo===5?fine5:capitolo===4?fine4:capitolo===3?fine3:capitolo===2?fine2:finita; if(libero && !fatto && stallaScena.classList.contains('on') && !smista.classList.contains('on') && !impasto.classList.contains('on') && !pacchi.classList.contains('on')) dici([{testo:capitolo===7?INDIZIO_GALLERIA:capitolo===6?INDIZIO_TORRE:capitolo===5?INDIZIO_NEGOZIO:capitolo===4?INDIZIO_FORNO:capitolo===3?INDIZIO_POSTA:capitolo===2?INDIZIO_BIBLIOTECA:INDIZIO_AUTOMATICO}]); else if(!fatto) setTimeout(dai,3000); };
+      const dai=()=>{ const fatto=capitolo===8?fine8:capitolo===7?fine7:capitolo===6?fine6:capitolo===5?fine5:capitolo===4?fine4:capitolo===3?fine3:capitolo===2?fine2:finita; if(libero && !fatto && stallaScena.classList.contains('on') && !smista.classList.contains('on') && !impasto.classList.contains('on') && !pacchi.classList.contains('on')) dici([{testo:capitolo===8?INDIZIO_BOSCO:capitolo===7?INDIZIO_GALLERIA:capitolo===6?INDIZIO_TORRE:capitolo===5?INDIZIO_NEGOZIO:capitolo===4?INDIZIO_FORNO:capitolo===3?INDIZIO_POSTA:capitolo===2?INDIZIO_BIBLIOTECA:INDIZIO_AUTOMATICO}]); else if(!fatto) setTimeout(dai,3000); };
       dai();
     }
   },500);
@@ -5455,7 +5580,7 @@ fogli[27].addEventListener('click',()=>{
     segnaMappa(mappa5Sx,mappa5Dx,fatte,null);
     setTimeout(()=>disegnaPassaggio(PASSAGGIO_MAPPA.meta==='dx'?mappa5Dx:mappa5Sx,()=>{
       segnaMappa(mappa5Sx,mappa5Dx,[],'bosco');
-      setTimeout(()=>{ stato='mappaBosco'; next.textContent='Capitolo VIII – Il Bosco dei Ghiaccioli: in costruzione…'; next.classList.add('on'); },1500);
+      setTimeout(()=>{ stato='mappaBosco'; document.getElementById('angoloBB').classList.add('on'); },1500);
     }),300+fatte.length*500+400);
   }); },900);
 });
@@ -5983,6 +6108,436 @@ rientroDallaTavola(22,'elfoTorre','rientroTorre','dentroTorre',entraNellaTorre);
 rientroDallaTavola(25,'elfoGalleria','rientroGalleria','dentroGalleria',entraNellaGalleria);
 /* 12 dic: le croci verdi su tutte le doppie pagine con la mappa (sotto il velo d'acquerello, compaiono con la mappa) */
 [[mappaSx,mappaDx],[mappa2Sx,mappa2Dx],[mappa3Sx,mappa3Dx],[mappa4Sx,mappa4Dx],[mappa5Sx,mappa5Dx]].forEach(([a,b])=>disegnaCroci(a,b));
+
+/* =========================================================
+   CAPITOLO VIII – IL BOSCO DEI GHIACCIOLI (geografia, 10 minuti)
+   Spiffero, pentito, ha lasciato un biglietto con la strada per il covo di Bruscolo:
+   si parte dal ceppo spezzato e si contano i passi (due a ovest, uno a nord-ovest,
+   uno a est, uno a sud-ovest). Per ogni riga si tocca la direzione sulla rosa dei venti,
+   che ha segnata solo la N e si gira trascinandola. Nel bosco il nord NON è in alto:
+   è a destra sullo schermo. Lo si scopre dal cielo che si specchia nel laghetto ghiacciato
+   (il Grande Carro e la stella polare). Il muschio dei tre tronchi è un depistaggio:
+   due lo hanno a sinistra, uno a destra.
+   Nessun controllo finché non si tocca «Segui il percorso»: l'elfo cammina e solo alla
+   fine si vede se è arrivato al covo, in una radura vuota o perso tra gli abeti.
+   Coordinate in % del disegno (1586 × 992).
+   ========================================================= */
+const ILLUSTRAZIONE_ARRIVO_BOSCO = "assets/img/arrivo_bosco.webp";   // 4:5: lo sbocco del cunicolo e il biglietto sul tronco (l'elfo lo mette il gioco)
+const SFONDO_BOSCO = "assets/img/bosco.webp";                        // 16:10: la radura, anche sfondo della scena
+const ILLUSTRAZIONE_CHIUSURA_BOSCO = "assets/img/chiusura_bosco.webp";  // 4:5: la porta del covo tra le radici (l'elfo lo mette il gioco, in basso a sinistra)
+const IMG_BOSCO = {
+  ceppo:"assets/img/bos_ceppo.webp", abete:"assets/img/bos_abete.webp", masso:"assets/img/bos_masso.webp",
+  slitta:"assets/img/bos_slitta.webp", pupazzo:"assets/img/bos_pupazzo.webp", tronco_cavo:"assets/img/bos_tronco_cavo.webp",
+  legna:"assets/img/bos_legna.webp", laghetto:"assets/img/bos_laghetto_valle.webp", laghetto_alto:"assets/img/bos_laghetto.webp",
+  covo:"assets/img/bos_covo.webp", muschio:"assets/img/bos_muschio.webp", biglietto:"assets/img/bos_biglietto.webp",
+  rosa_anello:"assets/img/bos_rosa_anello.webp", rosa_stella:"assets/img/bos_rosa_stella.webp"
+};
+const NOTA_BOSCO = "DO";                       // incisa dentro il tronco cavo
+/* il nord vero, in gradi sullo schermo (0 = in alto, 90 = a destra) */
+const NORD_SCHERMO = 90;
+/* la radura è una griglia di 5 colonne × 4 file, in prospettiva: per ogni fila y della base, distanza fra le colonne, scala */
+const FILE_BOSCO = [[45,9.5,.62],[55,11.5,.75],[66,13.5,.88],[79,15.5,1]];
+const CEPPO_BOSCO = {c:3, r:3};                   // il ceppo spezzato
+const COVO_BOSCO = {c:3, r:0};                       // la porta del covo (nascosta finché non ci si arriva)
+const PERCORSO_BOSCO = [                             // il biglietto di Spiffero
+  {dir:'O',  passi:2, testo:"due passi verso ovest"},
+  {dir:'NO', passi:1, testo:"un passo verso nord-ovest"},
+  {dir:'E',  passi:1, testo:"un passo verso est"},
+  {dir:'SO', passi:1, testo:"un passo verso sud-ovest"}
+];
+/* sulla rosa si legge solo la N; con false compaiono anche E, S, O */
+const ROSA_SOLO_NORD = true;
+/* gli oggetti della radura: c, r = casella della griglia; oppure x, y liberi con la scala k; w = larghezza in % */
+const OGGETTI_BOSCO = [
+  {id:'ceppo',   img:'ceppo',      c:3, r:3, w:9},
+  {id:'abete',   img:'abete',      c:2, r:0, w:14},
+  {id:'legna',   img:'legna',      c:1, r:0, w:8.5},
+  {id:'pupazzo', img:'pupazzo',    c:0, r:1, w:6.5, trappola:true},
+  {id:'laghetto',img:'laghetto',   c:1, r:1, w:15},
+  {id:'masso',   img:'masso',      c:4, r:1, w:9},
+  {id:'slitta',  img:'slitta',     c:1, r:2, w:10},
+  {id:'tronco',  img:'tronco_cavo',c:2, r:2, w:11},
+  {id:'muschio1',img:'muschio', x:14, y:60, k:.8,  w:5, lato:'sinistro'},
+  {id:'muschio2',img:'muschio', x:86, y:54, k:.75, w:5, lato:'destro', specchia:true},
+  {id:'muschio3',img:'muschio', x:46, y:88, k:1.05,w:5, lato:'sinistro'}
+];
+const TESTI_BOSCO = {
+  ceppo:"Il ceppo spezzato. È da qui che comincia la strada di Spiffero.",
+  abete:"Un abete enorme, vecchissimo, molto più alto di tutti gli altri. Chissà quanti inverni ha visto passare.",
+  legna:"Un mucchio di legna da ardere, ben impilata. Qualcuno, da queste parti, accende il fuoco.",
+  masso:"Un grosso masso coperto di neve. Intorno non c'è niente di strano.",
+  slitta:"Una vecchia slitta di legno, rotta. Di certo non porterà più nessuno da nessuna parte."
+};
+const RACCONTO_BOSCO = i => [
+  i+" rimise in tasca la mappa e la matita e si guardò intorno. Abeti, abeti e ancora abeti, tutti uguali, carichi di neve e di ghiaccioli che tintinnavano al vento. Una nebbia azzurrina copriva ogni cosa.",
+  "Da che parte andare? Fu allora che lo vide: sul tronco più vicino, fermato con uno spillo, c'era un foglietto. In fondo, una firma un po' storta: Spiffero!",
+  "L'elfo bugiardo della stalla, esiliato proprio in quel bosco, si era pentito, e aveva lasciato la strada per il covo di Bruscolo. "+i+" staccò il biglietto e si incamminò verso la radura."
+];
+const RACCONTO_CHIUSURA_BOSCO = i => [
+  "La porticina verde cigolò piano. Dietro, una scala di radici scendeva nel cuore della terra, e in fondo tremolava una luce calda, come quella di un camino.",
+  i+" trattenne il fiato. Da laggiù arrivava un tintinnio di sonagli… e lo sbuffo inconfondibile di una renna.",
+  "Le renne erano lì, vicinissime. Ma da qualche parte, nel covo, c'era anche Bruscolo. "+i+" fece un respiro profondo e scese il primo gradino."
+];
+const INDIZIO_BOSCO = "Un piccolo aiuto: di notte il nord si trova con la stella polare. Nel laghetto ghiacciato si specchia il cielo: cerca le sette stelle del Grande Carro, prendi le due stelle in fondo al carro e prolunga la loro linea di circa cinque volte. Lì c'è la stella polare: quella è la direzione del nord. Il muschio, invece, non è una bussola: cresce dove c'è umido e ombra, non per forza a nord. Gira la rosa dei venti in modo che la N guardi verso il nord vero, poi segna le direzioni.";
+Object.assign(COMMENTI,{
+  ingresso8:{
+    sorridente:"Che posto incantato! Ma questi abeti sono tutti uguali: senza il biglietto di Spiffero mi perderei in un attimo.",
+    musone:"Abeti. Neve. Altri abeti. Il regno di Bruscolo è proprio come me lo immaginavo.",
+    goloso:"Che freddo! Questi ghiaccioli sembrano ghiaccioli alla menta… ma meglio non assaggiarli.",
+    secchione:"Abeti tutti uguali e nessun sentiero: il posto perfetto per far perdere chiunque. Serve un metodo."},
+  laghetto8:{
+    sorridente:"Nel ghiaccio si specchia il cielo! Sette stelle formano un carro, e poco più in là ne brilla una tutta sola.",
+    musone:"Stelle. Anche dentro il ghiaccio, adesso. Sette in fila fanno un carro, e laggiù ce n'è una tutta sola. Bella compagnia.",
+    goloso:"Nel ghiaccio si specchia il cielo! Quelle sette stelle sembrano un mestolone per la cioccolata… e in fondo, da sola, ne brilla una piccolina.",
+    secchione:"Interessante: nel ghiaccio si riflettono le stelle. Sette formano un carro, ne sono sicuro. E poco più in là ce n'è una isolata. Chissà perché mi colpisce tanto."},
+  nota8:{
+    sorridente:"Dentro il tronco c'è una nota incisa nel legno! Chi l'avrà messa qui?",
+    musone:"Una nota musicale. Dentro un tronco. In mezzo al bosco. Ormai non mi stupisco più di niente.",
+    goloso:"Una nota nel tronco… Speravo in una scorta di biscotti nascosta dagli scoiattoli.",
+    secchione:"Una nota incisa con cura, al riparo dalla neve. Non è un segno naturale: qualcuno l'ha lasciata apposta."},
+  trappola8:{
+    sorridente:"Quella sciarpa a righe, tutta rattoppata… era la sciarpa di Bruscolo! Dovevo accorgermene.",
+    musone:"Un pupazzo di neve con la sciarpa di Bruscolo. E io lo tocco. Complimenti a me.",
+    goloso:"Sembrava un pupazzo simpatico… e invece era uno scherzo di Bruscolo. Etciù!",
+    secchione:"Sciarpa a righe rattoppata: la stessa di Bruscolo. Era evidente che fosse una trappola."},
+  fine8:{
+    sorridente:"Ce l'ho fatta! La porta del covo! Le renne sono qui sotto, me lo sento!",
+    musone:"Una porta verde tra le radici. Elegante, per essere la tana di un dispettoso.",
+    goloso:"Una porticina tra le radici… e da dentro arriva un profumo di biscotti allo zenzero. Ti ho trovato, Bruscolo!",
+    secchione:"Nord trovato, passi contati, porta trovata. La geografia non sbaglia mai."}
+});
+
+/* ---------- la griglia in prospettiva ---------- */
+function puntoBosco(c,r){
+  const F=FILE_BOSCO, n=F.length;
+  const lin=(a,b,t)=>[0,1,2].map(j=>a[j]+(b[j]-a[j])*t);
+  let v;
+  if(r<=0) v=lin(F[0],F[1],r);                       // oltre la prima fila: si prolunga
+  else if(r>=n-1) v=lin(F[n-2],F[n-1],r-(n-2));      // oltre l'ultima fila: idem
+  else { const f=Math.floor(r); v=lin(F[f],F[f+1],r-f); }
+  return {x:50+(c-2)*v[1], y:v[0], k:Math.max(.4,v[2])};
+}
+const ANGOLI_DIR = {N:0,NE:45,E:90,SE:135,S:180,SO:225,O:270,NO:315};
+const passoSchermo = ang => { const a=((Math.round(ang/45)*45)%360+360)%360*Math.PI/180; return {dc:Math.round(Math.sin(a)), dr:Math.round(-Math.cos(a))}; };
+
+const illuBosco=document.getElementById('illuBosco'), boscoSx=document.getElementById('boscoSx'), boscoDx=document.getElementById('boscoDx');
+const illuChiusuraBosco=document.getElementById('illuChiusuraBosco');
+const boscoBtn=document.getElementById('boscoBtn'), contaRighe=document.getElementById('contaRighe');
+const bigliettoBosco=document.getElementById('bigliettoBosco'), bigliettoScritta=document.getElementById('bigliettoScritta'), rosaBosco=document.getElementById('rosaBosco');
+illuBosco.style.backgroundImage=`url("${ILLUSTRAZIONE_ARRIVO_BOSCO}")`; illuBosco.style.backgroundSize='cover'; illuBosco.style.backgroundPosition='center';
+boscoSx.style.backgroundImage=boscoDx.style.backgroundImage=`url("${SFONDO_BOSCO}")`;
+illuChiusuraBosco.style.backgroundImage=`url("${ILLUSTRAZIONE_CHIUSURA_BOSCO}")`; illuChiusuraBosco.style.backgroundSize='cover'; illuChiusuraBosco.style.backgroundPosition='center';
+const veloBosco=preparaVelo(illuBosco), veloBoscoSx=preparaVelo(boscoSx), veloBoscoDx=preparaVelo(boscoDx), veloChiusuraBosco=preparaVelo(illuChiusuraBosco);
+let testoQ=null, testoR=null;
+const _completaScrittura9=completaScrittura;
+completaScrittura=function(){
+  if(scritturaInCorso && scritturaInCorso.testo===testoQ) completaVelo(veloBosco);
+  if(scritturaInCorso && scritturaInCorso.testo===testoR) completaVelo(veloChiusuraBosco);
+  _completaScrittura9();
+};
+
+/* ---------- nel libro: dalla mappa al Capitolo VIII, poi la radura a doppia pagina ---------- */
+fogli[28].addEventListener('click',()=>{
+  if(girati[28]){ completaScrittura(); return; }
+  if(stato==='testoQ'){ completaScrittura(); return; }
+  if(stato!=='mappaBosco') return;
+  stato='testoQ';
+  document.getElementById('angoloBB').classList.remove('on');
+  const story=document.getElementById('testoQ'); story.innerHTML='';
+  testoQ=preparaTesto(story,RACCONTO_BOSCO(investigatore),true);
+  adatta(story);
+  document.getElementById('elfoBosco').src=IMMAGINI['elfo_'+tipoInv];
+  gira(28);
+  setTimeout(()=>rivela(veloBosco),900);
+  setTimeout(()=>scrivi(testoQ,document.getElementById('fregioQ'),()=>{
+    document.getElementById('angoloCC').classList.add('on'); stato='arrivoBosco';
+  }),1500);
+});
+fogli[29].addEventListener('click',()=>{
+  if(stato!=='arrivoBosco') return;
+  stato='internoBosco';
+  document.getElementById('angoloCC').classList.remove('on');
+  gira(29);
+  setTimeout(()=>{ rivela(veloBoscoSx); rivela(veloBoscoDx,()=>setTimeout(()=>tuffati(null,entraNelBosco),900)); },900);
+});
+/* dopo il covo: la chiusura del capitolo VIII; per ora il libro finisce qui */
+fogli[30].addEventListener('click',()=>{
+  if(girati[30]){ completaScrittura(); return; }
+  if(stato==='testoR'){ completaScrittura(); return; }
+  if(stato!=='fineBosco') return;
+  stato='testoR';
+  document.getElementById('angoloDD').classList.remove('on');
+  const story=document.getElementById('testoR'); story.innerHTML='';
+  testoR=preparaTesto(story,RACCONTO_CHIUSURA_BOSCO(investigatore),true);
+  adatta(story);
+  document.getElementById('elfoChiusuraBosco').src=IMMAGINI['elfo_'+tipoInv];
+  gira(30);
+  setTimeout(()=>rivela(veloChiusuraBosco),900);
+  setTimeout(()=>scrivi(testoR,document.getElementById('fregioR'),()=>{
+    stato='chiusura8'; next.textContent='Il covo di Bruscolo: il finale è in costruzione…'; next.classList.add('on');
+  }),1500);
+});
+rientroDallaTavola(29,'elfoBosco','rientroBosco','dentroBosco',entraNelBosco);
+
+/* ---------- la scena ---------- */
+let fine8=false, giaEntrati8=false, giaLetto8=false, notaTrovata8=false, rigaScelta=0, rotRosa=0;
+let direzioni=[null,null,null,null], elfoBos=null, ormeBos=null, oggCovo=null;
+
+function preparaBosco(){
+  stallaScena.classList.remove('cap2','cap3','cap4','cap5','cap6','cap7','tor-fine','gal-fase2','gal-uscita','bos-cammina'); stallaScena.classList.add('cap8');
+  document.documentElement.style.setProperty('--stalla',`url("${SFONDO_BOSCO}")`);
+  document.querySelector('#stalla .impronte').style.display='none';
+  tavola.style.transition=''; tavola.style.transform=''; tavola.style.transformOrigin='';
+  contZone.innerHTML=''; contTest.innerHTML=''; for(const k in elTest) delete elTest[k];
+  ormeBos=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  ormeBos.setAttribute('class','bos-orme'); ormeBos.setAttribute('viewBox','0 0 1586 992'); ormeBos.setAttribute('preserveAspectRatio','none');
+  contZone.appendChild(ormeBos);
+  const metti=(o,src,cls)=>{
+    const p=o.c!==undefined ? puntoBosco(o.c,o.r) : {x:o.x,y:o.y,k:o.k};
+    const d=document.createElement('div'); d.className='oggetto '+(cls||o.id);
+    d.style.left=p.x+'%'; d.style.width=(o.w*p.k)+'%'; d.style.bottom=(100-p.y-1.2*p.k)+'%'; d.style.zIndex=10+Math.round(p.y);
+    d.innerHTML=`<img src="${src}" alt=""${o.specchia?' style="transform:scaleX(-1)"':''}>`;
+    contZone.appendChild(d); return d;
+  };
+  OGGETTI_BOSCO.forEach(o=>{
+    const d=metti(o,IMG_BOSCO[o.img]);
+    d.addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine8) return; toccaBosco(o,d); });
+  });
+  oggCovo=metti({c:COVO_BOSCO.c,r:COVO_BOSCO.r,w:15},IMG_BOSCO.covo,'bos-covo');
+  /* l'elfo, fermo accanto al ceppo */
+  elfoBos=document.createElement('img'); elfoBos.className='bos-elfo'; elfoBos.src=IMMAGINI['elfo_'+tipoInv]; elfoBos.alt='';
+  contZone.appendChild(elfoBos); piazzaElfo(CEPPO_BOSCO.c+.45,CEPPO_BOSCO.r,false);
+  direzioni=[null,null,null,null]; rigaScelta=0; rotRosa=0;
+  disegnaRosa(); scriviBiglietto(); chiudiBiglietto();
+  rosaBosco.classList.remove('usata');
+}
+function piazzaElfo(c,r,anima){
+  const p=puntoBosco(c,r);
+  if(!anima){ elfoBos.style.transition='none'; requestAnimationFrame(()=>requestAnimationFrame(()=>elfoBos.style.transition='')); }
+  elfoBos.style.left=p.x+'%'; elfoBos.style.top=p.y+'%'; elfoBos.style.height=(15*p.k)+'%'; elfoBos.style.zIndex=11+Math.round(p.y);
+}
+
+/* ---------- gli oggetti toccati ---------- */
+function toccaBosco(o,d){
+  if(o.trappola){ trappolaPupazzo(d); return; }
+  if(o.id==='laghetto'){ guardaLaghetto(); return; }
+  if(o.id==='tronco'){ guardaTroncoCavo(); return; }
+  d.classList.remove('trema'); void d.offsetWidth; d.classList.add('trema');
+  if(o.lato){ dici([{pensa:true,testo:"Un vecchio tronco spezzato. Il muschio cresce tutto sul lato "+o.lato+"."}]); return; }
+  dici([{pensa:true,testo:TESTI_BOSCO[o.id]}]);
+}
+/* il cielo specchiato nel laghetto: il Grande Carro (allo specchio) e la stella polare, che sta dalla parte del nord vero */
+const STELLE_CARRO = [[43.5,61.1],[36.8,64],[30.7,54.5],[34.7,49.7],[33.6,42.2],[33.3,35.9],[27.6,28.7]];
+const STELLA_POLARE = [80,48];
+const STELLE_DEBOLI = [[22,47,.5],[28,70,.4],[47,24,.45],[56,74,.5],[60,31,.35],[41,79,.4],[19,59,.35],[52,44,.3],[64,60,.4],[24,36,.35],[58,52,.3],[45,33,.3],[67,72,.35],[38,22,.3]];
+function cieloNelLago(){
+  /* le stelle sono ruotate col nord dello schermo: la polare sta sempre dalla parte del nord vero */
+  const rot=NORD_SCHERMO-90, g=(x,y,r,op,glow)=>`<circle cx="${x}" cy="${y}" r="${r*2}" fill="rgba(200,220,255,${glow})"/><circle cx="${x}" cy="${y}" r="${r}" fill="rgba(255,255,245,${op})"/>`;
+  return `<svg viewBox="0 0 100 100"><g transform="rotate(${rot} 50 50)">
+    ${STELLE_DEBOLI.map(([x,y,r])=>g(x,y,r,.55,.05)).join('')}
+    ${STELLE_CARRO.map(([x,y])=>g(x,y,.8,.95,.12)).join('')}
+    ${g(STELLA_POLARE[0],STELLA_POLARE[1],.75,.95,.12)}</g></svg>`;
+}
+function guardaLaghetto(){
+  osserva(`<div class="bos-lago-grande"><img src="${IMG_BOSCO.laghetto_alto}" alt="Il laghetto ghiacciato visto dall'alto">${cieloNelLago()}</div>`,
+    [{testo:investigatore+" si chinò sul laghetto. Il ghiaccio era liscio e scuro come uno specchio, e ci si rifletteva tutto il cielo."},pensiero('laghetto8')]);
+}
+function guardaTroncoCavo(){
+  const html=`<div class="bos-cavo-grande"><img src="${IMG_BOSCO.tronco_cavo}" alt="Il tronco cavo"><span class="nota-cavo">♪ ${NOTA_BOSCO}</span></div>`;
+  if(!notaTrovata8){ notaTrovata8=true; osserva(html,[{pensa:true,testo:"Un tronco caduto, tutto vuoto dentro. Al riparo dalla neve, sul legno, c'è qualcosa di inciso…"},pensiero('nota8')]); }
+  else osserva(html,[pensiero('nota8')]);
+}
+function trappolaPupazzo(d){
+  libero=false; d.classList.add('gira');
+  setTimeout(()=>d.classList.add('polvere'),700);
+  setTimeout(()=>dici([{testo:"Appena lo toccasti, la testa del pupazzo girò di scatto verso di te: due occhi color ambra ti fissavano! Poi, con uno sbuffo, il pupazzo si sciolse in una nuvola di polvere verde."},pensiero('trappola8')],
+    ()=>errore("Catturato da Bruscolo!","Era un pupazzo trappola di Bruscolo. Si torna all'inizio del Capitolo VIII.")),1500);
+}
+
+/* ---------- il biglietto di Spiffero, con una casella per riga ---------- */
+function frecciaSvg(ang){
+  return `<svg viewBox="-10 -10 20 20"><g transform="rotate(${ang.toFixed(0)})"><path d="M0 -8 L5 -1 L1.6 -1 L1.6 8 L-1.6 8 L-1.6 -1 L-5 -1 Z" fill="#a8231a"/></g></svg>`;
+}
+function scriviBiglietto(){
+  bigliettoScritta.innerHTML=`<p>A chi troverà questo biglietto,<br>sono Spiffero. Ho sbagliato ad aiutare Bruscolo e voglio rimediare. La porta del suo covo è nascosta sotto la neve, qui nella radura. Parti dal ceppo spezzato e conta i passi:</p>
+    ${PERCORSO_BOSCO.map((p,i)=>`<div class="riga${i===rigaScelta?' scelta':''}" data-i="${i}"><span class="num">${i+1}.</span><span class="testo">${p.testo}</span><span class="casella">${direzioni[i]===null?'':frecciaSvg(direzioni[i])}</span></div>`).join('')}
+    <p>Bruscolo ha rubato tutte le bussole del bosco: il nord, dovrai trovarlo da solo.</p>
+    <div class="firma">Spiffero</div>
+    <div class="bottoni"><button id="bigliettoChiudi">↩ Chiudi</button><button class="via" id="seguiPercorso"${direzioni.every(d=>d!==null)?'':' disabled'}>Segui il percorso</button></div>`;
+  bigliettoScritta.querySelectorAll('.riga').forEach(r=>r.addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine8) return; rigaScelta=+r.dataset.i; scriviBiglietto(); }));
+  bigliettoScritta.querySelector('#bigliettoChiudi').addEventListener('click',e=>{ e.stopPropagation(); chiudiBiglietto(); });
+  bigliettoScritta.querySelector('#seguiPercorso').addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine8) return; confermaPercorso(); });
+  contaRighe.textContent=direzioni.filter(d=>d!==null).length+'/4';
+}
+function apriBiglietto(){ bigliettoBosco.classList.add('on'); boscoBtn.classList.remove('pronto'); }
+function chiudiBiglietto(){ bigliettoBosco.classList.remove('on'); }
+bigliettoBosco.addEventListener('click',e=>e.stopPropagation());
+boscoBtn.addEventListener('click',e=>{
+  e.stopPropagation();
+  if(!libero||fine8) return;
+  if(bigliettoBosco.classList.contains('on')){ chiudiBiglietto(); return; }
+  apriBiglietto();
+  if(!giaLetto8){ giaLetto8=true;
+    dici([{pensa:true,testo:"Quattro righe, quattro direzioni. Per ogni riga tocco la direzione giusta sulla rosa dei venti… ma prima devo capire da che parte è il nord."}]); }
+});
+
+/* ---------- la rosa dei venti: si gira trascinandola, si tocca una punta per segnare la direzione ---------- */
+function disegnaRosa(){
+  /* l'anello sta fermo, la stella con la N gira (disegni di Gemini, centrati sullo stesso punto) */
+  const lettere = (ROSA_SOLO_NORD ? [['N',0]] : [['N',0],['E',90],['S',180],['O',270]]).map(([t,a])=>`<span class="lettera${t==='N'?' nord':''}" style="transform:rotate(${a}deg);--a:${a}"><b>${t}</b></span>`).join('');
+  rosaBosco.innerHTML=`<div class="aiuto">Girala col dito · tocca una punta</div><div class="rosa-corpo">
+    <img class="anello" src="${IMG_BOSCO.rosa_anello}" alt="" draggable="false">
+    <div class="giro" id="rosaGiro" style="transform:rotate(${rotRosa}deg);--rot:${rotRosa}"><img src="${IMG_BOSCO.rosa_stella}" alt="Rosa dei venti" draggable="false">${lettere}</div>
+    <div class="lampo-punta" id="rosaLampo"><i></i></div></div>`;
+}
+(function rosaComandi(){
+  let giu=null;
+  const centro=()=>{ const r=rosaBosco.querySelector('.rosa-corpo').getBoundingClientRect(); return {x:r.left+r.width/2, y:r.top+r.height/2, R:r.width*.4}; };
+  const angolo=(e,c)=>(Math.atan2(e.clientX-c.x, -(e.clientY-c.y))*180/Math.PI+360)%360;
+  rosaBosco.addEventListener('click',e=>e.stopPropagation());
+  rosaBosco.addEventListener('pointerdown',e=>{
+    e.preventDefault(); e.stopPropagation();
+    if(!libero||fine8) return;
+    const c=centro(); giu={x:e.clientX,y:e.clientY,a:angolo(e,c),rot:rotRosa,mosso:false,c,id:e.pointerId};
+    try{ rosaBosco.setPointerCapture(e.pointerId); }catch(_){}
+  });
+  rosaBosco.addEventListener('pointermove',e=>{
+    if(!giu) return; e.preventDefault();
+    if(!giu.mosso && Math.hypot(e.clientX-giu.x,e.clientY-giu.y)<9) return;
+    giu.mosso=true;
+    rotRosa=(giu.rot+angolo(e,giu.c)-giu.a+720)%360;
+    const giro=rosaBosco.querySelector('#rosaGiro'); giro.style.transform=`rotate(${rotRosa.toFixed(1)}deg)`; giro.style.setProperty('--rot',rotRosa.toFixed(1));
+    rosaBosco.classList.add('usata');
+  });
+  const lascia=e=>{
+    if(!giu) return; const g=giu; giu=null;
+    if(g.mosso || !e || e.type!=='pointerup') return;
+    /* un tocco senza trascinare: si segna la punta più vicina */
+    const d=Math.hypot(e.clientX-g.c.x,e.clientY-g.c.y);
+    if(d<g.R*.16) return;
+    const i=((Math.round((g.a-rotRosa)/45)%8)+8)%8;
+    segnaDirezione(i);
+  };
+  rosaBosco.addEventListener('pointerup',lascia); rosaBosco.addEventListener('pointercancel',()=>{ giu=null; });
+})();
+function segnaDirezione(i){
+  const el=rosaBosco.querySelector('#rosaLampo');
+  if(el){ el.style.transform=`rotate(${rotRosa+i*45}deg)`; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
+  ticTorre && ticTorre(.4);
+  if(!bigliettoBosco.classList.contains('on')) apriBiglietto();
+  if(rigaScelta<0) rigaScelta=direzioni.findIndex(d=>d===null);
+  if(rigaScelta<0) rigaScelta=0;
+  direzioni[rigaScelta]=((rotRosa+i*45)%360+360)%360;     // la direzione sullo schermo
+  const prossima=direzioni.findIndex(d=>d===null);
+  rigaScelta=prossima;
+  scriviBiglietto();
+}
+
+/* ---------- in cammino: il controllo si fa solo qui ---------- */
+function confermaPercorso(){
+  dici([{pensa:true,testo:"Ho segnato tutte e quattro le direzioni. Mi metto in cammino dal ceppo spezzato?"}],()=>
+    scegli([{testo:"Sì, segui il percorso!", fai:camminaBosco},{testo:"Aspetta, ricontrollo.", fai:()=>{ libero=true; }}]));
+}
+function ormaBosco(x0,y0,x1,y1){
+  const W=1586,H=992, n=4, a=Math.atan2((y1-y0)*H,(x1-x0)*W)*180/Math.PI;
+  for(let i=1;i<=n;i++){
+    const t=i/(n+1), x=(x0+(x1-x0)*t)/100*W, y=(y0+(y1-y0)*t)/100*H, lato=(i%2?1:-1)*5, k=puntoBosco(0,0).k;
+    const e=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+    e.setAttribute('cx',(x).toFixed(1)); e.setAttribute('cy',(y+lato).toFixed(1)); e.setAttribute('rx','6'); e.setAttribute('ry','2.8');
+    e.setAttribute('transform',`rotate(${a.toFixed(0)} ${x.toFixed(1)} ${(y+lato).toFixed(1)})`); e.setAttribute('fill','rgba(80,100,140,.5)');
+    e.style.animationDelay=(i*.15)+'s'; ormeBos.appendChild(e);
+  }
+}
+function passoNeve(){
+  try{ const ac=acGal(); if(!ac) return; const t=ac.currentTime;
+    const s=rumoreGal(.16), f=ac.createBiquadFilter(); f.type='lowpass'; f.frequency.value=1400;
+    const g=ac.createGain(); g.gain.setValueAtTime(.35,t); g.gain.exponentialRampToValueAtTime(.001,t+.15);
+    s.connect(f).connect(g).connect(ac.destination); s.start(t); }catch(e){}
+}
+function camminaBosco(){
+  libero=false; chiudiBiglietto(); stallaScena.classList.add('bos-cammina');
+  /* i passi uno per uno */
+  const passi=[]; PERCORSO_BOSCO.forEach((p,i)=>{ const v=passoSchermo(direzioni[i]); for(let k=0;k<p.passi;k++) passi.push(v); });
+  let c=CEPPO_BOSCO.c, r=CEPPO_BOSCO.r, perso=false, n=0;
+  const da=puntoBosco(CEPPO_BOSCO.c+.45,CEPPO_BOSCO.r); piazzaElfo(c,r,true);
+  ormaBosco(da.x,da.y,puntoBosco(c,r).x,puntoBosco(c,r).y);
+  const avanti=()=>{
+    if(n>=passi.length || perso){ setTimeout(()=>arrivo(c,r,perso),900); return; }
+    const v=passi[n++], p0=puntoBosco(c,r);
+    c+=v.dc; r+=v.dr;
+    if(c<0||c>4||r<0||r>3) perso=true;
+    const p1=puntoBosco(c,r);
+    passoNeve(); setTimeout(passoNeve,350);
+    piazzaElfo(c,r,true); ormaBosco(p0.x,p0.y,p1.x,p1.y);
+    if(perso) setTimeout(()=>elfoBos.classList.add('perso'),500);
+    setTimeout(avanti,850);
+  };
+  setTimeout(avanti,900);
+}
+function arrivo(c,r,perso){
+  if(perso){
+    dici([{testo:"Un passo dopo l'altro, "+investigatore+" si ritrovò in mezzo agli abeti fitti. La radura era sparita alle sue spalle, e tutti gli alberi erano uguali: si era perso! Da qualche parte, nel buio, qualcuno ridacchiava."}],
+      ()=>errore("Strada sbagliata!","Hai seguito il biglietto… ma sei finito nel posto sbagliato. Si torna all'inizio del Capitolo VIII."));
+    return;
+  }
+  if(c!==COVO_BOSCO.c || r!==COVO_BOSCO.r){
+    dici([{testo:investigatore+" contò l'ultimo passo e si guardò intorno. Niente porta, niente radici: solo neve e silenzio. Poi, da dietro gli abeti, arrivò una risatina."}],
+      ()=>errore("Strada sbagliata!","Hai seguito il biglietto… ma sei finito nel posto sbagliato. Si torna all'inizio del Capitolo VIII."));
+    return;
+  }
+  boscoRisolto();
+}
+function boscoRisolto(){
+  fine8=true; clearInterval(orologioTimer);
+  window.TEMPI.bosco={secondi:Math.floor((Date.now()-inizioTappa)/1000), errori};
+  dici([{testo:investigatore+" contò l'ultimo passo… e sotto i piedi sentì qualcosa di duro. Spazzò via la neve con le mani."}],()=>{
+    giustoGal(); oggCovo.classList.add('on');
+    piazzaElfo(COVO_BOSCO.c+.42,COVO_BOSCO.r+.08,true);
+    setTimeout(()=>dici([
+      {testo:"Tra le radici di un vecchio ceppo comparve una porticina verde, socchiusa. Dalla fessura filtrava una luce calda, e sulla neve c'erano nastri da regalo e aghi di pino."},
+      pensiero('fine8'),
+      {testo:"Non c'erano dubbi: era il covo di Bruscolo! E da dentro arrivava un rumore di zoccoli…"}
+    ],()=>{
+      /* lo zoom dentro la porta, poi il libro */
+      const p=puntoBosco(COVO_BOSCO.c,COVO_BOSCO.r);
+      tavola.style.transformOrigin=`${p.x}% ${p.y-4}%`;
+      tavola.style.transition='transform 1.8s ease-in';
+      tavola.style.transform='scale(3.4)';
+      setTimeout(()=>{
+        stallaScena.classList.remove('on');
+        riemergi(()=>{ stallaScena.classList.remove('bos-cammina'); tavola.style.transition=''; tavola.style.transform='';
+          stato='fineBosco'; document.getElementById('angoloDD').classList.add('on'); });
+      },1700);
+    }),1600);
+  });
+}
+
+/* ---------- ingresso e rientro ---------- */
+function entraNelBosco(){
+  capitolo=8;
+  if(window.elfoScelto){ tipoInv=window.elfoScelto.tipo||tipoInv; investigatore=ELFI[tipoInv].nome; }
+  tondoS.style.backgroundImage=`url("${IMMAGINI['elfo_'+tipoInv]}")`;
+  tondoS.style.backgroundPosition=({sorridente:'50% 6%',musone:'60% 17%',goloso:'50% 6%',secchione:'50% 8%'})[tipoInv]||'50% 6%';
+  /* si riparte sempre da capo: biglietto senza frecce, rosa col nord in alto, elfo al ceppo */
+  fine8=false;
+  preparaBosco(); adattaTavola();
+  stallaScena.classList.add('on');
+  catturato.classList.remove('on'); aiutoProf.classList.remove('on');
+  if(giaEntrati8){
+    boscoBtn.classList.add('pronto');
+    setTimeout(()=>dici([{testo:"Di nuovo al ceppo spezzato. Le impronte sono sparite sotto la neve fresca, e sul biglietto le frecce si sono cancellate."}]),1100);
+    return;
+  }
+  giaEntrati8=true;
+  errori=0; contaErrori.textContent='Errori: 0';
+  avviaOrologio();
+  setTimeout(()=>dici([
+    {testo:"La radura era immensa e silenziosa. Tutto intorno, abeti carichi di neve; sopra, la luna e un cielo pieno di stelle. Qua e là, sparsi sulla neve, c'erano un vecchio ceppo, una slitta rotta, un laghetto ghiacciato…"},
+    pensiero('ingresso8'),
+    {pensa:true,testo:"Il biglietto di Spiffero dice di partire dal ceppo spezzato e di contare i passi. Ma il nord, dice, devo trovarlo da solo. Come si fa, di notte e senza bussola?"},
+    {testo:"Leggi il biglietto di Spiffero (in alto a destra). Tocca una riga, poi tocca sulla rosa dei venti, in basso a sinistra, la direzione da seguire: la rosa si gira trascinandola col dito. Quando le quattro righe sono pronte, tocca «Segui il percorso»: solo allora "+investigatore+" si mette in cammino."}
+  ],()=>{ boscoBtn.classList.add('pronto'); libero=true; }),1100);
+}
 </script>
 </body>
 </html>
