@@ -255,6 +255,12 @@
   .fr-title{font-family:'UnifrakturMaguntia','IM Fell English',serif;font-size:5cqw;line-height:1.05;color:var(--red);margin:.8cqw 0 .4cqw}
   .fr-sub{font-family:'IM Fell English',serif;font-size:1.4cqw;letter-spacing:.45cqw;text-transform:uppercase;color:#7a5a35}
   .fr-orn{font-family:'IM Fell English',serif;font-size:2cqw;color:#8a6a40;margin:1.6cqw 0 1.2cqw}
+  /* biglietto scritto di pugno dall'autore: corsivo del libro, inchiostro sbavato, firma in fondo */
+  .al-lettore{width:80%;margin-top:1.2cqw;text-align:left;font-family:'Dancing Script',cursive;font-size:2.15cqw;line-height:1.38;color:#24150a;text-shadow:0 0 .05cqw rgba(36,21,10,.6);transform:rotate(-.8deg)}
+  .al-lettore p{margin:0 0 .8cqw;text-indent:1.6cqw}
+  .al-lettore .apertura{text-indent:0;margin-bottom:.6cqw}
+  .al-lettore .domanda{text-align:center;text-indent:0;margin-top:1.4cqw}
+  .al-lettore .firma{text-align:right;text-indent:0;margin:1cqw 7cqw 0 0;font-weight:700;font-size:2.4cqw;transform:rotate(-3deg)}
   .indice{width:84%;text-align:left}
   .indice h3{font-family:'IM Fell English',serif;font-style:italic;font-weight:400;font-size:2.2cqw;text-align:center;margin-bottom:1.2cqw;color:var(--red)}
   .voce{display:flex;align-items:baseline;font-family:'IM Fell English',serif;font-size:1.75cqw;margin-bottom:.85cqw}
@@ -1346,9 +1352,13 @@
         <div class="fr-title">A Christmas Case</div>
         <div class="fr-sub">Il caso delle renne scomparse</div>
         <div class="fr-orn">❄ ✦ ❄</div>
-        <div class="indice">
-          <h3>Indice</h3>
-          <div id="indice"></div>
+        <!-- 12 dic: al posto dell'indice, un invito al lettore (senza anticipare niente) -->
+        <div class="al-lettore">
+          <p class="apertura">Caro lettore,</p>
+          <p>la storia che stai per leggere è una storia di Natale, ma non è una fiaba come le altre.</p>
+          <p>Le sue pagine nascondono segreti, trappole e qualcuno che non vuole affatto che tu arrivi alla fine.</p>
+          <p class="domanda">Sarai davvero capace<br>di leggerla fino in fondo?</p>
+          <p class="firma">l'Autore</p>
         </div>
         <div class="corner" id="angoloF" title="Volta pagina"><span class="hint">volta pagina</span><div class="fold"></div></div>
         <div class="shade"></div>
@@ -1380,12 +1390,6 @@
         <div class="tap">tocca per aprire il libro</div>
       </div>
       <div class="face back endpaper">
-        <div class="exlibris">
-          <div class="t">Ex libris</div>
-          <div class="l">Questo libro appartiene alla squadra</div>
-          <div class="line"></div>
-          <div class="tree">🎄</div>
-        </div>
       </div>
     </div>
 
@@ -1548,7 +1552,7 @@ document.getElementById('illuB').style.backgroundImage =
 
 /* ---------- indice ---------- */
 const indice=document.getElementById('indice');
-INDICE.forEach(([n,t,p])=>{
+if(indice) INDICE.forEach(([n,t,p])=>{
   const v=document.createElement('div');v.className='voce';
   v.innerHTML=`<span class="num">${n}</span><span>${t}</span><span class="dots"></span><span>${p}</span>`;
   indice.appendChild(v);
