@@ -647,6 +647,13 @@
   .indovinello-p{font-size:1.12em}
 
   /* PRIMARIA: i due puzzle della galleria */
+  /* 13 dic, sera: il disegno della parete sulla pergamena (primaria) */
+  #stalla .oggetto.gal-pergamena{z-index:8}
+  .gal-pergamena img{filter:drop-shadow(0 .4vh .5vh rgba(40,20,5,.55))}
+  .grande .gal-disegno{position:relative;width:min(88vw,120vh);aspect-ratio:1000/716;padding:9% 8% 9% 9%;box-sizing:border-box;transform:rotate(-1deg);
+    background:url("assets/img/tor_romani.webp") center/100% 100% no-repeat;filter:drop-shadow(0 1.4vh 2.2vh rgba(0,0,0,.5));
+    display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.6em;font-family:'Caveat',cursive;font-weight:600;color:#3b2412;font-size:clamp(15px,3vh,30px)}
+  .gal-disegno .quadro{width:100%;background-repeat:no-repeat;filter:sepia(.35) saturate(.85) contrast(.95);mix-blend-mode:multiply;opacity:.92;border-radius:.4vh}
   .gp-muro{position:absolute;z-index:2;transition:opacity 1.6s}
   .gal-fase2 .gp-pezzo{opacity:0;pointer-events:none;transition:opacity 1.2s}
   .gp-muro.via{opacity:0;pointer-events:none}
@@ -785,6 +792,17 @@
   .grande .foglioComb.tor-indov .scritta{column-count:1;left:28%;top:21%;right:8%;font-size:2.55cqw;line-height:1.2}
   .grande .foglioComb.tor-indov p{margin:0 0 .45em}
   .grande .foglioComb.tor-indov b{color:#a8231a}
+  /* 13 dic: foglietto dei numeri romani (solo primaria) */
+  .grande .tor-romani{position:relative;width:min(70vw,80vh);aspect-ratio:1000/716;padding:8% 10% 8% 11%;box-sizing:border-box;transform:rotate(1deg);
+    background:url("assets/img/tor_romani.webp") center/100% 100% no-repeat;filter:drop-shadow(0 1.4vh 2.2vh rgba(0,0,0,.5));
+    font-family:'Caveat',cursive;font-weight:600;color:#3b2412;font-size:clamp(16px,3.4vh,34px);line-height:1.05;display:flex;flex-direction:column;justify-content:center}
+  .tor-romani h4{margin:0 0 .4em;text-align:center;font-weight:600;font-size:1.05em;color:#4a2a12;transform:rotate(-.8deg)}
+  .tor-romani .griglia{display:grid;grid-template-columns:repeat(6,1fr);gap:.35em .2em}
+  .tor-romani .cella{display:flex;flex-direction:column;align-items:center;border-bottom:1.5px dashed rgba(90,55,25,.35);padding-bottom:.1em}
+  .tor-romani .rom{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:1.05em;letter-spacing:.03em;color:#3b2412}
+  .tor-romani .ar{font-size:1.35em;color:#a8231a}
+  .tor-romani .cella:nth-child(odd){transform:rotate(-1.5deg)} .tor-romani .cella:nth-child(3n){transform:rotate(1.2deg)}
+  .tor-romani .firma{text-align:right;margin:.5em .6em 0 0;transform:rotate(-2.5deg);font-size:.9em}
   /* 13 dic: le regole del custode sono un pezzo di carta vecchia, strappato ai bordi e piegato, scritto a mano (grafia Caveat) */
   .grande .tor-regole{position:relative;width:min(78vw,92vh);aspect-ratio:1400/965;padding:6% 20.5% 21% 22%;box-sizing:border-box;transform:rotate(-1deg);
     background:url("assets/img/tor_regole.webp") center/100% 100% no-repeat;filter:drop-shadow(0 1.4vh 2.2vh rgba(0,0,0,.5));
@@ -5761,7 +5779,7 @@ const VASI_GAL = [
   {id:'sciacallo', img:'vaso_sciacallo', x:52.5, y:84.5, w:2.9, testa:"una testa di sciacallo", organo:"lo stomaco"},
   {id:'falco',     img:'vaso_falco',     x:57.5, y:84.5, w:3.1, testa:"una testa di falco",     organo:"gli intestini"}
 ];
-const INDIZIO_GALLERIA_PRIMARIA = "Un piccolo aiuto: guarda bene i pezzi per terra prima di attaccarli. Due non vengono dalla scena della bilancia: ce n'è qualcosa sopra che non c'entra. Per il tempietto di Osiride, a scorrimento, sistema prima la riga in alto, poi quella in mezzo.";
+const INDIZIO_GALLERIA_PRIMARIA = "Un piccolo aiuto: per terra c'è una pergamena arrotolata con il disegno della parete intera. Guarda bene i pezzi prima di attaccarli: due non vengono da questa parte della pittura, e hanno sopra qualcosa che non c'entra.";
 const INDIZIO_GALLERIA = PUZZLE_GAL_ATTIVO() ? INDIZIO_GALLERIA_PRIMARIA : "Un piccolo aiuto: gli antichi pittori egizi seguivano regole precise. Chi è più importante si dipinge più grande, e ogni dio si riconosce dalla sua testa: guarda bene chi accompagna Hunefer all'inizio del viaggio. E per i vasi canopi, ripensa ai quattro figli di Horus.";
 Object.assign(COMMENTI,{
   ingresso7:{
@@ -6081,9 +6099,15 @@ function ventoGelido(poi){
    ========================================================= */
 const PUZZLE_GAL = true;
 const IMG_GAL_GIUSTA = "assets/img/gal_giusta_primaria.webp";
-const PUZ_A = {x:3, y:40, w:62, h:38.5, col:6, rig:2};          // la bilancia: si ricompone coi pezzi
+/* 13 dic, sera: un solo puzzle su tutta la parete (bilancia + tempietto di Osiride), niente scorrimento.
+   PUZ_UNICO=false torna ai due giochi (bilancia a pezzi + Osiride a scorrimento). */
+const PUZ_UNICO = true;
+const PUZ_A = PUZ_UNICO ? {x:3, y:25.5, w:92.3, h:53, col:8, rig:2}     // tutta la parete: 16 pezzi
+                        : {x:3, y:40, w:62, h:38.5, col:6, rig:2};       // la bilancia: si ricompone coi pezzi
+/* la pergamena arrotolata per terra: toccandola si vede il disegno intero della parete */
+const PERGAMENA_GAL = {x:93.5, y:96, w:5.2, r:-6};
 const PUZ_B = {x:66.3, y:25.5, w:29, h:51.5, lato:3};             // Osiride: a scorrimento
-const PUZ_FALSI = [{fx:.20, fy:.135}, {fx:.43, fy:.135}];        // da dove vengono i due pezzi ingannevoli
+const PUZ_FALSI = PUZ_UNICO ? [{fx:.20, fy:0}, {fx:.43, fy:0}] : [{fx:.20, fy:.135}, {fx:.43, fy:.135}];        // da dove vengono i due pezzi ingannevoli
 const SCALA_TERRA = .55;                                          // per terra i pezzi sono più piccoli (sono lontani)
 const COCCI_PRIMARIA = ['rotto_falco','coccio_liscio','coccio_conca'];   // gli unici cocci che restano (il liscio ha la nota)
 let puzA=null, puzB=null, elMuroA=null, elMuroB=null;
@@ -6097,7 +6121,8 @@ function tessera(el,fx,fy,tw,th){
 function nuoviPuzzle(){
   /* A: posti per terra in due file, mescolati */
   const n=PUZ_A.col*PUZ_A.rig, tot=n+PUZ_FALSI.length;
-  const posti=[]; for(let k=0;k<tot;k++){ const fila=k%2; posti.push({x:5+(k>>1)*12.6+(fila?5.8:0), y:fila?83.5:77.5}); }
+  const perFila=Math.ceil(tot/2), passo=Math.min(12.6,(PUZ_UNICO?82:88)/perFila);
+  const posti=[]; for(let k=0;k<tot;k++){ const fila=k%2; posti.push({x:4+(k>>1)*passo+(fila?passo/2:0), y:fila?83.5:77.5}); }
   for(let i=posti.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [posti[i],posti[j]]=[posti[j],posti[i]]; }
   puzA={pezzi:[]};
   for(let k=0;k<tot;k++) puzA.pezzi.push({k, falso:k>=n, fisso:false, terra:posti[k], r:(Math.random()*24-12).toFixed(1)});
@@ -6109,7 +6134,7 @@ function nuoviPuzzle(){
     const scelti=vicini.filter(v=>v!==prima); const v=scelti[Math.floor(Math.random()*scelti.length)];
     [t[vuoto],t[v]]=[t[v],t[vuoto]]; prima=vuoto; vuoto=v;
   }
-  puzB={t, finito:false};
+  puzB={t, finito:PUZ_UNICO};
   function risolto(a){ return a.every((x,i)=>x===i); }
 }
 const fattoA=()=>puzA && puzA.pezzi.every(p=>p.falso||p.fisso);
@@ -6133,10 +6158,14 @@ function preparaGalleriaPuzzle(){
   elMuroA.style.gridTemplateColumns=`repeat(${PUZ_A.col},1fr)`;
   for(let k=0;k<PUZ_A.col*PUZ_A.rig;k++){ const c=document.createElement('div'); c.className='gp-posto'; elMuroA.appendChild(c); }
   elMuroA.addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine7) return;
-    dici([{pensa:true,testo:fattoA()?"La scena della bilancia è di nuovo intera.":"Qui Bruscolo ha staccato la pittura a pezzi! I pezzi sono per terra: li devo rimettere al loro posto, uno per uno."}]); });
-  /* B: le tessere a scorrimento */
-  elMuroB=metti('gp-muro gp-muro-b',[PUZ_B.x,PUZ_B.y,PUZ_B.w,PUZ_B.h]);
-  disegnaB();
+    dici([{pensa:true,testo:fattoA()?"La pittura è di nuovo intera.":(PUZ_UNICO?"Bruscolo ha fatto crollare tutta la pittura! I pezzi sono per terra: li devo rimettere al loro posto, uno per uno.":"Qui Bruscolo ha staccato la pittura a pezzi! I pezzi sono per terra: li devo rimettere al loro posto, uno per uno.")}]); });
+  /* B: le tessere a scorrimento (solo se i giochi sono due) */
+  if(!PUZ_UNICO){ elMuroB=metti('gp-muro gp-muro-b',[PUZ_B.x,PUZ_B.y,PUZ_B.w,PUZ_B.h]); disegnaB(); } else elMuroB=null;
+  /* la pergamena arrotolata con il disegno della parete */
+  { const o=PERGAMENA_GAL, d=document.createElement('div'); d.className='oggetto gal-pergamena';
+    d.style.left=o.x+'%'; d.style.width=o.w+'%'; d.style.bottom=(100-o.y)+'%';
+    d.innerHTML=`<img src="assets/img/tor_pergamena.webp" alt="" style="rotate:${o.r}deg">`;
+    d.addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine7) return; guardaDisegnoGal(); }); contZone.appendChild(d); }
   /* i pochi cocci rimasti */
   COCCI_GAL.filter(c=>COCCI_PRIMARIA.includes(c.img)).forEach(c=>{
     const d=document.createElement('div'); d.className='oggetto coccio'+(c.w<=2.6?' piccolo':'');
@@ -6193,11 +6222,18 @@ function pezzoATerra(p){
     /* si aggancia se il centro del pezzo cade abbastanza vicino al suo posto */
     if(Math.abs(x-cx)<tw*.45 && Math.abs((y-cy)*R.height/R.width)<th*.45*R.height/R.width){
       p.fisso=true; d.remove(); mettiInMuro(p,true); try{ ticTorre(.5); }catch(_){}
-      if(fattoA()) setTimeout(()=>dici([{pensa:true,testo:"Fatto! La scena della bilancia è di nuovo intera."+(puzB.finito?"":" Adesso manca il tempietto di Osiride: le tessere si spostano nel buco.")}],
+      if(fattoA()) setTimeout(()=>dici([{pensa:true,testo:PUZ_UNICO?"Fatto! La pittura è di nuovo intera.":"Fatto! La scena della bilancia è di nuovo intera."+(puzB.finito?"":" Adesso manca il tempietto di Osiride: le tessere si spostano nel buco.")}],
         ()=>{ libero=true; controllaGalleria(); }),500);
     } else posa();
   };
   d.addEventListener('pointerup',lascia); d.addEventListener('pointercancel',()=>{ presa=null; posa(); });
+}
+/* la pergamena: il disegno della parete com'era prima di Bruscolo */
+function guardaDisegnoGal(){
+  const {x,y,w,h}=PUZ_A;
+  osserva(`<div class="gal-disegno"><div class="quadro" style="background-image:url('${IMG_GAL_GIUSTA}');background-size:${10000/w}% ${10000/h}%;background-position:${100*x/(100-w)}% ${100*y/(100-h)}%;aspect-ratio:${w*1920}/${h*1080}"></div>
+    <div class="didascalia">La parete del giudizio, come la dipinsero gli antichi</div></div>`,
+    [{pensa:true,testo:"Il disegno della parete, com'era prima che Bruscolo la facesse a pezzi! Così so dove va ogni pezzo."}]);
 }
 function mettiInMuro(p,lampo){
   const cella=elMuroA.children[p.k];
@@ -6248,7 +6284,7 @@ function apriPareteP(){
   giustoGal();
   dici([{testo:"Appena l'ultimo pezzo tornò al suo posto, la pittura brillò per un attimo, come se fosse stata appena dipinta."}],()=>{
     Object.values(elToppe).forEach(t=>{ t.style.transition='none'; t.classList.add('on'); });
-    elMuroA.classList.add('via'); elMuroB.classList.add('via');
+    elMuroA.classList.add('via'); if(elMuroB) elMuroB.classList.add('via');
     romboGal(); tavola.classList.add('trema-gal');
     setTimeout(()=>{ tavola.classList.remove('trema-gal'); stallaScena.classList.add('gal-fase2'); },2200);
     setTimeout(()=>dici([
@@ -6292,10 +6328,10 @@ function entraNellaGalleria(){
   if(PUZZLE_GAL){ setTimeout(()=>dici([
     {testo:"In fondo alla scala si apriva una galleria dalle pareti dipinte, illuminata da due lampade a olio. Una tomba egizia, nel cuore del Polo Nord!"},
     pensiero('ingresso7'),
-    {testo:"Sulla parete c'era una grande pittura: il giudizio di Hunefer, il viaggio di un defunto verso l'aldilà. Ma Bruscolo l'aveva rovinata: una parte l'aveva staccata a pezzi e buttata per terra, un'altra l'aveva tutta rimescolata."},
-    {pensa:true,testo:"Se rimetto a posto la pittura, forse la parete mi lascia passare."},
+    {testo:"Sulla parete c'era una grande pittura: il giudizio di Hunefer, il viaggio di un defunto verso l'aldilà. Ma Bruscolo l'aveva rovinata: "+(PUZ_UNICO?"con uno dei suoi trucchi l'aveva fatta crollare tutta, e l'intonaco dipinto era caduto a pezzi sul pavimento. In un angolo, per terra, c'era anche una pergamena arrotolata.":"una parte l'aveva staccata a pezzi e buttata per terra, un'altra l'aveva tutta rimescolata.")},
+    {pensa:true,testo:PUZ_UNICO?"Devo rimettere in piedi tutta la pittura, pezzo per pezzo. Se la parete torna intera, forse mi lascia passare.":"Se rimetto a posto la pittura, forse la parete mi lascia passare."},
     {testo:"Trascina i pezzi da terra al loro posto sulla parete: quando sono vicini al posto giusto, si attaccano da soli. Ma attento: Bruscolo ha mescolato ai pezzi veri anche qualche pezzo che non c'entra niente!"},
-    {testo:"Poi sistema il tempietto di Osiride, a destra: tocca una tessera vicina al buco per farla scivolare."}
+    ...(PUZ_UNICO?[]:[{testo:"Poi sistema il tempietto di Osiride, a destra: tocca una tessera vicina al buco per farla scivolare."}])
   ]),1100); return; }
   setTimeout(()=>dici([
     {testo:"In fondo alla scala si apriva una galleria dalle pareti dipinte, illuminata da due lampade a olio. Una tomba egizia, nel cuore del Polo Nord!"},
@@ -6430,7 +6466,8 @@ const IMG_TORRE = {
   sfondo:"assets/img/torre_primaria.webp", foto:"assets/img/tor_foto.webp", retro:"assets/img/tor_foto_retro.webp",
   indovinello:"assets/img/foglio_combinazione.webp", scatola:"assets/img/neg_scatola_cartone.webp",
   pacco_verde:"assets/img/neg_pacco_verde.webp", cartellino:"assets/img/tor_girami.webp",
-  pergamena:"assets/img/tor_pergamena.webp", biglietto:"assets/img/tor_foto_biglietto_arabi.webp", stropicciata:"assets/img/cart_stropicciata.webp", piegato:"assets/img/cart_foglio_piegato.webp"
+  pergamena:"assets/img/tor_pergamena.webp", biglietto:"assets/img/tor_foto_biglietto_arabi.webp", stropicciata:"assets/img/cart_stropicciata.webp", piegato:"assets/img/cart_foglio_piegato.webp",
+  romani:"assets/img/tor_romani.webp"
 };
 const NOTA_TORRE = "MI";                       // incisa sul disco del pendolo
 const QUADRANTE = {cx:976, cy:436, r:174};     // centro e raggio del quadrante, in pixel del disegno (1586 × 992)
@@ -6451,6 +6488,8 @@ const SCATOLA_TORRE = {x:28.6, y:81.6, w:4.4};            // dentro c'è l'indov
 const PACCO_TORRE = {x:61, y:85, w:3.8};             // trappola: il pacco verde
 const CARTELLINO_TORRE = {x:73.2, y:65.3, w:1.8};        // trappola: «Girami!» appeso al perno della grande ruota
 const REGOLE_TORRE = {x:81.6, y:70.2, w:5.6};            // la pergamena con le regole del custode, sul banco
+/* 13 dic: solo primaria. Un foglietto per terra con i numeri romani del quadrante e i numeri di tutti i giorni */
+const AIUTO_ROMANI = {x:52, y:91, w:3.4, r:-12};
 const CARTE_TORRE = [
   {img:'stropicciata', x:46, y:74.5, w:2.3, r:-10, testo:"Una brutta copia del custode, tutta stropicciata: «Olio per gli ingranaggi: II bottiglie. Candele: XII.» Niente di utile."},
   {img:'piegato',      x:24, y:92.5, w:3.4, r:6,   testo:"Un foglio piegato in quattro: «Lucidare il pendolo ogni III settimane.» Il custode era proprio un tipo preciso."}
@@ -6562,6 +6601,7 @@ function preparaTorre(){
   sticker('tor-foto',IMG_TORRE.foto,FOTO_TORRE,()=>guardaFoto());
   sticker('tor-scatola',IMG_TORRE.scatola,SCATOLA_TORRE,d=>apriScatola(d));
   sticker('tor-pergamena',IMG_TORRE.pergamena,REGOLE_TORRE,()=>leggiRegole());
+  sticker('piccolo tor-romani',IMG_TORRE.romani,AIUTO_ROMANI,()=>leggiRomani());
   CARTE_TORRE.forEach(c=>sticker('piccolo tor-carta',IMG_TORRE[c.img],c,d=>{ d.classList.remove('trema'); void d.offsetWidth; d.classList.add('trema'); dici([{pensa:true,testo:c.testo}]); }));
   sticker('tor-pacco',IMG_TORRE.pacco_verde,PACCO_TORRE,d=>trappolaPaccoTorre(d));
   sticker('cartellino-verde piccolo',IMG_TORRE.cartellino,CARTELLINO_TORRE,d=>trappolaRuota(d));   // 12 dic, notte: il cartellino del prof ha già la scritta «Girami»
@@ -6728,6 +6768,15 @@ function apriScatola(d){
   if(!indovinelloTrovato){ indovinelloTrovato=true;
     osserva(foglioIndovinello(),[{testo:"In fondo alla scatola, sotto un mucchio di trucioli, c'è un foglio scritto con un inchiostro verde e una calligrafia storta e spigolosa."},pensiero('indovinello6')]);
   } else osserva(foglioIndovinello(),[{pensa:true,testo:"Le ore: gli anni della bambina nella foto. I minuti: quanti anni ha in più la sua mamma."}]);
+}
+
+/* ---------- 13 dic: il foglietto per terra con i numeri romani (solo primaria) ---------- */
+function leggiRomani(){
+  const R=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+  const celle=R.map((r,i)=>`<div class="cella"><span class="rom">${r}</span><span class="ar">${i+1}</span></div>`).join('');
+  osserva(`<div class="tor-romani"><h4>Per Tommaso: come si leggono<br>i numeri dell'orologio</h4><div class="griglia">${celle}</div>
+    <div class="firma">il nonno Ernesto</div></div>`,
+    [{pensa:true,testo:"Un foglietto del custode per il suo nipotino: sotto ogni numero dell'orologio c'è il numero di tutti i giorni. Utile!"}]);
 }
 
 /* ---------- la pergamena del custode, sul banco ---------- */
