@@ -7264,7 +7264,8 @@ function scriviBiglietto(){
 function misuraBiglietto(){ if(bigliettoBosco.classList.contains('on')) bigliettoBosco.style.setProperty('--bw',bigliettoBosco.getBoundingClientRect().width+'px'); }
 function ridisegnaBiglietto(){ misuraBiglietto(); bigliettoScritta.style.display='none'; void bigliettoScritta.offsetHeight; bigliettoScritta.style.display=''; }
 addEventListener('resize',misuraBiglietto);
-function apriBiglietto(){ bigliettoBosco.classList.add('on'); boscoBtn.classList.remove('pronto'); ridisegnaBiglietto(); }
+/* 13 dic: il biglietto si riscrive ogni volta che si apre, così mostra sempre l'ultimo trovato */
+function apriBiglietto(){ bigliettoBosco.classList.add('on'); boscoBtn.classList.remove('pronto'); scriviBiglietto(); }
 function chiudiBiglietto(){ bigliettoBosco.classList.remove('on'); }
 bigliettoBosco.addEventListener('click',e=>e.stopPropagation());
 boscoBtn.addEventListener('click',e=>{
