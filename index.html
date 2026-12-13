@@ -7506,8 +7506,11 @@ function disegnaXilofono(){
   });
   xilofonoEl.appendChild(K);
 }
+/* 13 dic, notte: al primo tocco l'elfo spiega che il lucchetto è sonoro e che le note vanno inserite una per una */
+let spiegatoCarillon=false;
 function apriCarillon(){
   if(fine9) return;
+  if(!spiegatoCarillon){ spiegatoCarillon=true; libero=false; dici([{pensa:true,testo:"Questo lucchetto non ha il buco per la chiave… è un lucchetto sonoro, un carillon! Si apre solo con la melodia giusta: devo inserire sullo spartito, una per una, le note che ho trovato e annotato durante il viaggio, nell'ordine delle tappe. Poi giro la chiavetta e lo faccio suonare."}],()=>{ libero=true; apriCarillon(); }); return; }
   libero=false; carillonPan.classList.add('on');
   if(spartitoNote.every(n=>n===null)) sceltaCasella=0;
   disegnaSpartito(); disegnaXilofono();

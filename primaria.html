@@ -3129,7 +3129,7 @@ const ORDINE_NOTE = ['stalla','biblioteca','posta','forno','negozio','torre','fa
 /* 13 dic, sera: alla primaria le note non si cercano più: ogni tappa superata regala la sua nota,
    che vola nel taccuino. Nelle scene non c'è più nessuna nota nascosta (resta solo la nona, nel covo).
    false = si torna alle note nascoste da cercare. */
-const NOTE_IN_PREMIO = true;
+const NOTE_IN_PREMIO = false;
 function premioNota(id){
   if(!NOTE_IN_PREMIO || noteSalvate[id]) return;
   /* prima la nota compare grande al centro, con una scritta; poi vola nel taccuino */
@@ -8016,14 +8016,20 @@ function disegnaXilofono(){
   xilofonoEl.appendChild(K);
 }
 /* PRIMARIA: le note del taccuino sono già scritte nello spartito; la nona (il covo) no */
+/* 13 dic, notte: lo spartito NON si riempie da solo: le note vanno inserite una per una (true = si riempie col taccuino) */
+const SPARTITO_PRECOMPILATO = false;
 function riempiSpartitoDaTaccuino(){
+  if(!SPARTITO_PRECOMPILATO){ if(spartitoNote.every(n=>n===null)) sceltaCasella=0; return; }
   ORDINE_NOTE.forEach((id,i)=>{
     if(noteSalvate[id] && spartitoNote[i]===null){ const k=TASTI.findIndex(t=>t[0]===noteSalvate[id]); if(k>=0) spartitoNote[i]=k; }
   });
   const vuota=spartitoNote.findIndex(n=>n===null); if(vuota>=0) sceltaCasella=vuota;
 }
+/* 13 dic, notte: al primo tocco l'elfo spiega che il lucchetto è sonoro e che le note vanno inserite una per una */
+let spiegatoCarillon=false;
 function apriCarillon(){
   if(fine9) return;
+  if(!spiegatoCarillon){ spiegatoCarillon=true; libero=false; dici([{pensa:true,testo:"Questo lucchetto non ha il buco per la chiave… è un lucchetto sonoro, un carillon! Si apre solo con la melodia giusta: devo inserire sullo spartito, una per una, le note che ho trovato durante il viaggio, nell'ordine delle tappe. Quelle che ho trovato sono nel taccuino, in alto a sinistra; l'ultima invece dev'essere nascosta qui nel covo. Quando le ho messe tutte, giro la chiavetta e lo faccio suonare."}],()=>{ libero=true; apriCarillon(); }); return; }
   riempiSpartitoDaTaccuino();
   libero=false; carillonPan.classList.add('on');
   disegnaSpartito(); disegnaXilofono();
@@ -8224,7 +8230,7 @@ function entraNelCovo(){
     {testo:"Il covo era caldo e silenzioso. Nella nicchia, dietro le sbarre del grande pacco regalo, le otto renne alzarono la testa e scampanellarono piano: ti avevano riconosciuto!"},
     pensiero('ingresso9'),
     {testo:"In quel momento, da qualche parte, un orologio cominciò a ticchettare. Erano le 23:50: mancavano dieci minuti a mezzanotte!"},
-    {testo:NOTE_IN_PREMIO?"Tocca il lucchetto-carillon: sullo spartito ci sono già le otto note del viaggio. Ne manca una sola, l'ultima: Bruscolo l'ha nascosta qui nel covo. Trovala, scrivila nell'ultima casella e suona la melodia. Ma fa' presto, e attento alle trappole: l'orologio non si ferma!":"Tocca il lucchetto-carillon e scrivi sullo spartito le note del viaggio, una per ogni casella. Se te ne manca qualcuna, tocca la mappa in basso a sinistra: ti porta in un lampo nei posti dove sei già stato. Ma fa' presto, e attento alle trappole: l'orologio non si ferma!"}
+    {testo:NOTE_IN_PREMIO?"Tocca il lucchetto-carillon: sullo spartito ci sono già le otto note del viaggio. Ne manca una sola, l'ultima: Bruscolo l'ha nascosta qui nel covo. Trovala, scrivila nell'ultima casella e suona la melodia. Ma fa' presto, e attento alle trappole: l'orologio non si ferma!":"Tocca il lucchetto-carillon e scrivi sullo spartito le note del viaggio, una per ogni casella: quelle che hai trovato sono nel taccuino in alto a sinistra, e l'ultima è nascosta qui nel covo. Se te ne manca qualcuna, tocca la mappa in basso a sinistra: ti porta in un lampo nei posti dove sei già stato. Ma fa' presto, e attento alle trappole: l'orologio non si ferma!"}
   ],()=>{ libero=true; avviaOrologioCovo(); }),1100);
 }
 
