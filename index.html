@@ -685,16 +685,16 @@
   .grande .foglioComb.tor-indov p{margin:0 0 .45em}
   .grande .foglioComb.tor-indov b{color:#a8231a}
   /* 13 dic: le regole del custode sono un pezzo di carta vecchia, strappato ai bordi e piegato, scritto a mano (grafia Caveat) */
-  .grande .tor-regole{position:relative;width:min(68vw,88vh);padding:4.2vh 4.6vw 4vh 4.8vw;box-sizing:border-box;transform:rotate(-1.4deg);
-    font-family:'Caveat',cursive;font-weight:600;color:#3b2412;font-size:clamp(17px,3.1vh,31px);line-height:1.18}
-  .tor-regole>svg.carta{position:absolute;inset:0;width:100%;height:100%;z-index:-1;filter:drop-shadow(0 1.4vh 2.2vh rgba(0,0,0,.55))}
+  .grande .tor-regole{position:relative;width:min(78vw,92vh);aspect-ratio:1400/965;padding:6% 20.5% 21% 22%;box-sizing:border-box;transform:rotate(-1deg);
+    background:url("assets/img/tor_regole.webp") center/100% 100% no-repeat;filter:drop-shadow(0 1.4vh 2.2vh rgba(0,0,0,.5));
+    font-family:'Caveat',cursive;font-weight:600;color:#3b2412;font-size:clamp(15px,2.85vh,29px);line-height:1.12;display:flex;flex-direction:column;justify-content:center}
   .tor-regole h4{margin:0 0 .35em;text-align:center;font-weight:600;font-size:1.3em;color:#4a2a12;transform:rotate(-.8deg)}
-  .tor-regole p{margin:0 0 .5em}
+  .tor-regole p{margin:0 0 .35em}
   .tor-regole p:nth-of-type(1){transform:rotate(.5deg)}
   .tor-regole p:nth-of-type(2){transform:rotate(-.6deg);margin-left:.2em}
   .tor-regole p:nth-of-type(3){transform:rotate(.3deg)}
   .tor-regole p:nth-of-type(4){transform:rotate(-.9deg);margin-left:.15em}
-  .tor-regole .firma{text-align:right;margin:.4em 1.4em 0 0;transform:rotate(-2.5deg)}
+  .tor-regole .firma{text-align:right;margin:.2em .6em 0 0;transform:rotate(-2.5deg)}
   .grande .tor-pendolo .ritaglio{height:min(56vh,60vw);width:auto;aspect-ratio:1;border-radius:50%}
   .croce-verde{position:absolute;width:7%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-6deg);z-index:0;pointer-events:none;opacity:.92}
   .croce-verde svg{width:100%;height:100%;display:block}
@@ -6205,15 +6205,7 @@ function apriScatola(d){
 
 /* ---------- la pergamena del custode, sul banco ---------- */
 function leggiRegole(){
-  osserva(`<div class="tor-regole"><svg class="carta" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"><defs>
-      <filter id="strappoCarta" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".03 .05" numOctaves="3" seed="11"/><feDisplacementMap in="SourceGraphic" scale="16"/></filter>
-      <radialGradient id="coloreCarta" cx="48%" cy="42%" r="78%"><stop offset="0" stop-color="#f8f0dc"/><stop offset=".7" stop-color="#efe1bf"/><stop offset="1" stop-color="#d6bb87"/></radialGradient>
-      <filter id="macchieCarta" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".008" numOctaves="2" seed="5"/>
-        <feColorMatrix values="0 0 0 0 .58  0 0 0 0 .42  0 0 0 0 .2  0 0 0 -2.2 1.05"/></filter></defs>
-      <g filter="url(#strappoCarta)"><rect x="16" y="16" width="968" height="668" fill="url(#coloreCarta)"/>
-        <rect x="16" y="16" width="968" height="668" filter="url(#macchieCarta)" opacity=".55"/>
-        <line x1="512" y1="16" x2="506" y2="684" stroke="rgba(140,105,55,.35)" stroke-width="3"/><line x1="517" y1="16" x2="511" y2="684" stroke="rgba(255,250,235,.6)" stroke-width="3"/>
-        <line x1="16" y1="352" x2="984" y2="346" stroke="rgba(140,105,55,.22)" stroke-width="2.5"/></g></svg>
+  osserva(`<div class="tor-regole">
     <h4>Regole della torre</h4>
     <p>1. Ogni sera, prima di scendere, controlla che il pendolo oscilli.</p>
     <p>2. Se l'orologio si ferma, rimetti le lancette all'ora esatta in cui si è fermato, poi dai la carica: il meccanismo ripartirà da solo.</p>
