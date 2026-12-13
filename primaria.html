@@ -1197,6 +1197,8 @@
   .cap9.covo .fin-rotolo{display:block;position:absolute;right:1.4vw;bottom:1.6vh;z-index:40;width:min(17vw,25vh);cursor:pointer;
     -webkit-tap-highlight-color:transparent;filter:drop-shadow(0 .8vh 1.2vh rgba(0,0,0,.6));animation:respiroRotolo 2.2s ease-in-out infinite}
   .fin-rotolo img{width:100%;display:block}
+  /* 13 dic, notte: col carillon aperto la mappa copriva il tasto «Suona» */
+  body:has(#carillon.on) .fin-rotolo{display:none!important}
   .fin-rotolo span{position:absolute;left:50%;bottom:-.6vh;transform:translateX(-50%);white-space:nowrap;font-family:'Dancing Script',cursive;font-weight:700;
     font-size:clamp(13px,2.2vh,22px);color:#f5e2b0;text-shadow:0 .2vh .6vh #000}
   @keyframes respiroRotolo{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(-1deg) scale(1.05)}}
@@ -8017,7 +8019,7 @@ function disegnaXilofono(){
 }
 /* PRIMARIA: le note del taccuino sono già scritte nello spartito; la nona (il covo) no */
 /* 13 dic, notte: lo spartito NON si riempie da solo: le note vanno inserite una per una (true = si riempie col taccuino) */
-const SPARTITO_PRECOMPILATO = false;
+const SPARTITO_PRECOMPILATO = true;   // 13 dic, notte: le note trovate vanno da sole al loro posto nello spartito
 function riempiSpartitoDaTaccuino(){
   if(!SPARTITO_PRECOMPILATO){ if(spartitoNote.every(n=>n===null)) sceltaCasella=0; return; }
   ORDINE_NOTE.forEach((id,i)=>{
@@ -8029,7 +8031,7 @@ function riempiSpartitoDaTaccuino(){
 let spiegatoCarillon=false;
 function apriCarillon(){
   if(fine9) return;
-  if(!spiegatoCarillon){ spiegatoCarillon=true; libero=false; dici([{pensa:true,testo:"Questo lucchetto non ha il buco per la chiave… è un lucchetto sonoro, un carillon! Si apre solo con la melodia giusta: devo inserire sullo spartito, una per una, le note che ho trovato durante il viaggio, nell'ordine delle tappe. Quelle che ho trovato sono nel taccuino, in alto a sinistra; l'ultima invece dev'essere nascosta qui nel covo. Quando le ho messe tutte, giro la chiavetta e lo faccio suonare."}],()=>{ libero=true; apriCarillon(); }); return; }
+  if(!spiegatoCarillon){ spiegatoCarillon=true; libero=false; dici([{pensa:true,testo:"Questo lucchetto non ha il buco per la chiave… è un lucchetto sonoro, un carillon! Si apre solo con la melodia giusta, una nota per ogni tappa del viaggio. Sullo spartito ci sono già le note che ho trovato, ognuna al suo posto: le caselle vuote mi dicono in quali tappe me ne manca una. L'ultima casella è quella del covo: quella nota dev'essere nascosta proprio qui. Quando lo spartito è completo, giro la chiavetta e lo faccio suonare."}],()=>{ libero=true; apriCarillon(); }); return; }
   riempiSpartitoDaTaccuino();
   libero=false; carillonPan.classList.add('on');
   disegnaSpartito(); disegnaXilofono();
@@ -8230,7 +8232,7 @@ function entraNelCovo(){
     {testo:"Il covo era caldo e silenzioso. Nella nicchia, dietro le sbarre del grande pacco regalo, le otto renne alzarono la testa e scampanellarono piano: ti avevano riconosciuto!"},
     pensiero('ingresso9'),
     {testo:"In quel momento, da qualche parte, un orologio cominciò a ticchettare. Erano le 23:50: mancavano dieci minuti a mezzanotte!"},
-    {testo:NOTE_IN_PREMIO?"Tocca il lucchetto-carillon: sullo spartito ci sono già le otto note del viaggio. Ne manca una sola, l'ultima: Bruscolo l'ha nascosta qui nel covo. Trovala, scrivila nell'ultima casella e suona la melodia. Ma fa' presto, e attento alle trappole: l'orologio non si ferma!":"Tocca il lucchetto-carillon e scrivi sullo spartito le note del viaggio, una per ogni casella: quelle che hai trovato sono nel taccuino in alto a sinistra, e l'ultima è nascosta qui nel covo. Se te ne manca qualcuna, tocca la mappa in basso a destra: ti porta in un lampo nei posti dove sei già stato. Ma fa' presto, e attento alle trappole: l'orologio non si ferma!"}
+    {testo:NOTE_IN_PREMIO?"Tocca il lucchetto-carillon: sullo spartito ci sono già le otto note del viaggio. Ne manca una sola, l'ultima: Bruscolo l'ha nascosta qui nel covo. Trovala, scrivila nell'ultima casella e suona la melodia. Ma fa' presto, e attento alle trappole: l'orologio non si ferma!":"Tocca il lucchetto-carillon: sullo spartito ci sono già le note che hai trovato, ognuna al suo posto. Le caselle vuote ti dicono in quali tappe ne manca una, e l'ultima è nascosta qui nel covo. Se te ne manca qualcuna, tocca la mappa in basso a destra: ti porta in un lampo nei posti dove sei già stato. Ma fa' presto, e attento alle trappole: l'orologio non si ferma!"}
   ],()=>{ libero=true; avviaOrologioCovo(); }),1100);
 }
 

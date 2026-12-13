@@ -1107,6 +1107,8 @@
   .cap9.covo .fin-rotolo{display:block;position:absolute;right:1.4vw;bottom:1.6vh;z-index:40;width:min(17vw,25vh);cursor:pointer;
     -webkit-tap-highlight-color:transparent;filter:drop-shadow(0 .8vh 1.2vh rgba(0,0,0,.6));animation:respiroRotolo 2.2s ease-in-out infinite}
   .fin-rotolo img{width:100%;display:block}
+  /* 13 dic, notte: col carillon aperto la mappa copriva il tasto «Suona» */
+  body:has(#carillon.on) .fin-rotolo{display:none!important}
   .fin-rotolo span{position:absolute;left:50%;bottom:-.6vh;transform:translateX(-50%);white-space:nowrap;font-family:'Dancing Script',cursive;font-weight:700;
     font-size:clamp(13px,2.2vh,22px);color:#f5e2b0;text-shadow:0 .2vh .6vh #000}
   @keyframes respiroRotolo{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(-1deg) scale(1.05)}}
