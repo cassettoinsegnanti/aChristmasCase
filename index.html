@@ -539,8 +539,17 @@
   .riga-ric .espr{font-family:'IM Fell English',serif;letter-spacing:.02em;color:#2a6a2a;white-space:nowrap}
   .riga-ric .uguale{font-weight:bold}
   .riga-ric .unita{font-style:italic;color:#6a4a2a}
+  /* 13 dic: i gradi di difficoltà scritti da Bruscolo, e il problema della farina */
+  .riga-ric .livello{margin-left:auto;font-family:'Dancing Script',cursive;font-weight:700;font-size:.82em;color:#2a6a2a;white-space:nowrap;transform:rotate(-3deg)}
+  .riga-ric .espr.rimando{font-family:'Dancing Script',cursive;font-weight:700;white-space:nowrap}
+  .problema-ric{margin-top:2%;font-family:'Dancing Script',cursive;font-weight:700;font-size:min(2.5vh,1.9vw);line-height:1.3;color:#2a6a2a;transform:rotate(-1deg)}
+  .impasto-riga{display:flex;align-items:center;justify-content:center;gap:3vw}
+  .impasto-foglio .riga-ric .livello{display:none}   /* i gradi si leggono sulla ricetta in cucina; qui servirebbe solo spazio */
+  .impasto-foglio .riga-ric{font-size:min(2.4vh,1.8vw)}
+  .biglietto-farina{flex:0 1 min(24vw,34vh);background:#fbf3dc;background-image:var(--grain);border:.25vh solid #b8995f;border-radius:.8vh;padding:1.6vh 1.2vw;
+    box-shadow:0 1vh 2.4vh rgba(0,0,0,.35);transform:rotate(2deg);font-family:'Dancing Script',cursive;font-weight:700;font-size:min(2.7vh,2vw);line-height:1.35;color:#2a6a2a}
   .riga-ric .qta{width:4.2em;font:inherit;font-weight:bold;text-align:center;color:#2e1c0e;background:#fff9e8;border:.25vh solid #b8995f;border-radius:.6vh;padding:.1em .2em}
-  .impasto-foglio{width:min(70vw,96vh);max-height:96vh;display:flex;flex-direction:column;gap:1vh;background:#efe1bd;background-image:var(--grain);border-radius:1.2vh;
+  .impasto-foglio{width:min(86vw,130vh);max-height:96vh;display:flex;flex-direction:column;gap:1vh;background:#efe1bd;background-image:var(--grain);border-radius:1.2vh;
     box-shadow:0 2vh 5vh rgba(0,0,0,.6);padding:1.4vh 1.6vw;box-sizing:border-box;color:#3a2313;overflow:auto}
   .impasto-foglio .ricetta-grande{width:min(50vw,56vh)}
   #inforna{background:#a5492e;color:#fbefd5;border-color:#6b2a16}
@@ -1081,7 +1090,7 @@
   @keyframes scintilleGabbia{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
   /* il rotolo della mappa, in basso a sinistra, e il ritorno al covo nei ricordi */
   .fin-rotolo,.fin-torna,.fin-ricordo-titolo{display:none}
-  .cap9.covo .fin-rotolo{display:block;position:absolute;left:1.4vw;bottom:1.6vh;z-index:6;width:min(17vw,25vh);cursor:pointer;
+  .cap9.covo .fin-rotolo{display:block;position:absolute;right:1.4vw;bottom:1.6vh;z-index:6;width:min(17vw,25vh);cursor:pointer;
     -webkit-tap-highlight-color:transparent;filter:drop-shadow(0 .8vh 1.2vh rgba(0,0,0,.6));animation:respiroRotolo 2.2s ease-in-out infinite}
   .fin-rotolo img{width:100%;display:block}
   .fin-rotolo span{position:absolute;left:50%;bottom:-.6vh;transform:translateX(-50%);white-space:nowrap;font-family:'Dancing Script',cursive;font-weight:700;
@@ -1116,7 +1125,7 @@
   .carillon-foglio{width:96vw;max-width:150vh;height:94vh;display:flex;flex-direction:column;background:#efe1bd;background-image:var(--grain);border-radius:1.2vh;
     padding:1.6vh 2vw;box-shadow:0 2vh 5vh rgba(0,0,0,.6);box-sizing:border-box}
   .carillon-corpo{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-around;gap:1vh}
-  .spartito{display:grid;grid-template-columns:repeat(8,1fr);gap:.8vw;padding:1.2vh 1vw;border-radius:1vh;background:rgba(255,248,226,.55);
+  .spartito{display:grid;grid-template-columns:repeat(9,1fr);gap:.6vw;padding:1.2vh 1vw;border-radius:1vh;background:rgba(255,248,226,.55);
     border:.25vh solid #c9ad7c}
   .casella{display:flex;flex-direction:column;align-items:center;gap:.5vh;cursor:pointer;border-radius:1vh;padding:.6vh .2vw;-webkit-tap-highlight-color:transparent;transition:background .2s}
   .casella.scelta{background:rgba(201,160,90,.35);box-shadow:inset 0 0 0 .3vh #b8862e}
@@ -1259,6 +1268,15 @@
   .grande .bos-lago-grande img{width:100%;height:100%;display:block;filter:drop-shadow(0 1.5vh 3vh rgba(0,0,0,.6))}
   .grande .bos-lago-grande svg{position:absolute;inset:0;width:100%;height:100%}
   .grande .bos-cavo-grande{position:relative;width:min(70vw,90vh)}
+  .cov-ogg{position:absolute;transform:translateX(-50%);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .cov-ogg img{width:100%;display:block;filter:sepia(.28) saturate(.85) brightness(.84) contrast(.95)}
+  .cov-ogg.legno img{filter:sepia(.55) saturate(1.05) brightness(.68) contrast(1.08)}   /* il legno chiaro di Gemini diventa come quello del disegno */
+  .cov-ogg::before{content:'';position:absolute;left:4%;right:4%;bottom:-6%;height:22%;border-radius:50%;
+    background:radial-gradient(ellipse at center,rgba(40,22,8,.5) 0%,rgba(40,22,8,0) 70%);z-index:-1}
+  .cov-ogg::after{content:'';position:absolute;inset:-35%}   /* area da toccare più larga per gli oggetti piccoli */
+  .grande .cov-ogg-grande img{height:min(55vh,50vw);display:block;filter:sepia(.12) drop-shadow(0 1.5vh 3vh rgba(0,0,0,.6))}
+  .grande .covo-nota-grande{width:min(70vw,105vh);border-radius:1.2vh;overflow:hidden;box-shadow:0 1.5vh 3vh rgba(0,0,0,.6)}
+  .grande .covo-nota-grande svg{display:block;width:100%;aspect-ratio:330/200}
   .grande .bos-cavo-grande img{width:100%;display:block;filter:drop-shadow(0 1.5vh 3vh rgba(0,0,0,.6))}
   .grande .bos-cavo-grande .nota-cavo{position:absolute;left:12%;top:53%;transform:rotate(-8deg);font-family:'Dancing Script',cursive;font-weight:700;
     font-size:min(3.8vh,2.9vw);color:#e6c99a;opacity:.55;mix-blend-mode:screen;filter:blur(.04vh);text-shadow:0 0 .6vh rgba(42,22,10,.6)}
@@ -1877,7 +1895,7 @@
   </div>
   <div class="smista" id="carillon">
     <div class="carillon-foglio">
-      <div class="smista-testa"><img class="carillon-lucchetto" src="assets/img/fin_lucchetto.webp" alt=""><h3>Il lucchetto-carillon</h3><div class="smista-aiuto" id="carillonAiuto">Scrivi sullo spartito le otto note del viaggio, una per ogni tappa. Tocca una casella, poi la lamella della kalimba con la nota.</div></div>
+      <div class="smista-testa"><img class="carillon-lucchetto" src="assets/img/fin_lucchetto.webp" alt=""><h3>Il lucchetto-carillon</h3><div class="smista-aiuto" id="carillonAiuto">Scrivi sullo spartito le note del viaggio, una per ogni casella. Tocca una casella, poi la lamella della kalimba con la nota.</div></div>
       <div class="carillon-corpo">
         <div class="spartito" id="spartito"></div>
         <div class="xilofono" id="xilofono"></div>
@@ -3201,7 +3219,7 @@ document.getElementById('dispettoso').src="assets/img/dispettoso.webp";
 function errore(titolo,sotto){
   errori++; contaErrori.textContent='Errori: '+errori;
   libero=false; chiudiTutto();
-  if(errori>=ERRORI_PER_AIUTO) chiamaProf("Chiama il prof!");
+  if(errori>=ERRORI_PER_AIUTO) chiamaProf("Chiedi un aiuto!");
   risataGrinch();
   document.getElementById('catTitolo').textContent=titolo;
   document.getElementById('catTesto').textContent=sotto;
@@ -3290,7 +3308,7 @@ function avviaOrologio(){
     orologio.textContent='⏳ '+mmss(sec);
     if(sec>=(capitolo===3?DURATA_POSTA_MINUTI:DURATA_TAPPA_MINUTI)*60 && !indizioDato){
       indizioDato=true; hud.classList.add('ritardo');
-      chiamaProf("Tempo scaduto: chiedi aiuto al prof!");
+      chiamaProf("Tempo scaduto: chiedi un aiuto!");
       const dai=()=>{ const fatto=capitolo===8?fine8:capitolo===7?fine7:capitolo===6?fine6:capitolo===5?fine5:capitolo===4?fine4:capitolo===3?fine3:capitolo===2?fine2:finita; if(libero && !fatto && stallaScena.classList.contains('on') && !smista.classList.contains('on') && !impasto.classList.contains('on') && !pacchi.classList.contains('on')) dici([{testo:capitolo===8?INDIZIO_BOSCO:capitolo===7?INDIZIO_GALLERIA:capitolo===6?INDIZIO_TORRE:capitolo===5?INDIZIO_NEGOZIO:capitolo===4?INDIZIO_FORNO:capitolo===3?INDIZIO_POSTA:capitolo===2?INDIZIO_BIBLIOTECA:INDIZIO_AUTOMATICO}]); else if(!fatto) setTimeout(dai,3000); };
       dai();
     }
@@ -4429,12 +4447,15 @@ const NOTA_FORNO = "SOL";
 const CUOCO = {nome:"Cannella", x:64, piedi:97, h:52};
 /* la ricetta giusta: quantità sostituite da espressioni, in ordine di difficoltà */
 const RICETTA_ZENZERO = {titolo:"Biscotti allo zenzero di Babbo Natale", righe:[
-  {ing:"Zucchero", espr:"40 + 20 × 3", ris:100, unita:"grammi"},
-  {ing:"Uova",     espr:"18 : 3 − 2 × 2", ris:2, unita:""},
-  {ing:"Zenzero",  espr:"(9 − 4) × 2 − 7", ris:3, unita:"cucchiaini"},
-  {ing:"Burro",    espr:"[ 60 : (2 + 4) + 5 ] × 10", ris:150, unita:"grammi"},
-  {ing:"Farina",   espr:"600 − [ (12 + 8) × 5 + 50 ] × 2", ris:300, unita:"grammi"}
+  {ing:"Zucchero", espr:"40 + 20 × 3", ris:100, unita:"grammi", livello:"facile facile"},
+  {ing:"Uova",     espr:"18 : 3 − 2 × 2", ris:2, unita:"", livello:"un po' meno facile"},
+  {ing:"Zenzero",  espr:"(9 − 4) × 2 − 7", ris:3, unita:"cucchiaini", livello:"difficile"},
+  {ing:"Burro",    espr:"[ 60 : (2 + 4) + 5 ] × 10", ris:150, unita:"grammi", livello:"difficilissimo"},
+  {ing:"Farina",   problema:true, ris:300, unita:"grammi", livello:"impossibile!"}
 ]};
+/* 13 dic: la farina non è più un'espressione ma un problema, scritto da Bruscolo in inchiostro verde.
+   Soluzione: (4 − 2) × 200 − 100 = 300. Errori tipici: 400 (dimentica i 100 g), 700 (4 × 200 − 100), 698 (4 × 200 − 2 − 100). */
+const PROBLEMA_FARINA = "Farina: nella dispensa c'erano 4 sacchetti da 200 grammi. Due li ho rovesciati sul pavimento (ih ih!), e da uno di quelli rimasti ho preso 100 grammi per il mio pupazzo di neve. Per i biscotti serve tutta la farina che è rimasta nella dispensa. Buon divertimento, pasticcione! B.";
 /* le ricette sparse da Bruscolo: x = centro, y = base, w = larghezza (in % del disegno), r = rotazione */
 const RICETTE = [
   {id:'zenzero', giusta:true, x:33, y:84, w:5, r:14},                                    // sotto lo strofinaccio, ne spunta la cima
@@ -4471,7 +4492,7 @@ const SACCO_VUOTO = {l:36.5, t:50, w:9, h:15};
 const PALA = {l:87, t:24, w:8, h:59};                // trappola: la pala del forno in bilico
 const VETRO_FORNO = {l:66, t:26, w:23, h:30};
 const FINESTRA_BRUSCOLO = {left:8, top:24, height:24};
-const INDIZIO_FORNO = "Un piccolo aiuto: prima si calcola dentro le parentesi tonde, poi dentro le quadre. E dappertutto, prima moltiplicazioni e divisioni, poi addizioni e sottrazioni.";
+const INDIZIO_FORNO = "Un piccolo aiuto: prima si calcola dentro le parentesi tonde, poi dentro le quadre. E dappertutto, prima moltiplicazioni e divisioni, poi addizioni e sottrazioni. Per il problema della farina, un passo alla volta: quanti sacchetti sono rimasti? Quanta farina c'è dentro? E che cosa ha preso Bruscolo?";
 Object.assign(COMMENTI,{
   ingresso4:{
     sorridente:"Che profumino… di bruciato! Su, su, rimettiamo in ordine!",
@@ -4487,7 +4508,7 @@ Object.assign(COMMENTI,{
     sorridente:"Eccola! Ma… al posto dei numeri ci sono dei calcoli!",
     musone:"Trovata. E naturalmente Bruscolo ci ha scritto sopra dei conti.",
     goloso:"La ricetta dei biscotti! Ma le quantità sono diventate… calcoli?!",
-    secchione:"Espressioni con parentesi tonde e quadre. Bisogna rispettare l'ordine delle operazioni."},
+    secchione:"Espressioni con parentesi tonde e quadre, e un problema per la farina. Bisogna rispettare l'ordine delle operazioni."},
   sacco:{
     sorridente:"Farina, farina e ancora farina!",
     musone:"Un sacco di farina. Appunto.",
@@ -4616,18 +4637,21 @@ function ritaglioForno(x,y,w,h,nota){
 }
 function cartaRicetta(r,conCampi){
   const righe = r.giusta
-    ? RICETTA_ZENZERO.righe.map((x,i)=>`<div class="riga-ric"><span class="ing">${x.ing}:</span><span class="espr">${x.espr}</span>${conCampi
+    ? RICETTA_ZENZERO.righe.map((x,i)=>`<div class="riga-ric"><span class="ing">${x.ing}:</span><span class="espr${x.problema?' rimando':''}">${x.problema?(conCampi?'il problema di Bruscolo →':'leggi qui sotto ↓'):x.espr}</span>${conCampi
         ? `<span class="uguale">=</span><input class="qta" inputmode="numeric" pattern="[0-9]*" maxlength="4" data-i="${i}" value="${quantita[i]}" aria-label="${x.ing}">`
-        : ''}<span class="unita">${x.unita}</span></div>`).join('')
+        : ''}<span class="unita">${x.unita}</span><span class="livello">${x.livello}</span></div>`).join('')
     : r.righe.map(t=>`<div class="riga-ric"><span>${t}</span></div>`).join('');
-  return `<div class="ricetta-grande"><img src="${IMG_FORNO.ricetta}" alt=""><div class="testo-ric"><h5>${r.giusta?RICETTA_ZENZERO.titolo:r.titolo}</h5>${righe}</div></div>`;
+  const problema = r.giusta && !conCampi ? `<div class="problema-ric">${PROBLEMA_FARINA}</div>` : '';
+  const carta = `<div class="ricetta-grande"><img src="${IMG_FORNO.ricetta}" alt=""><div class="testo-ric"><h5>${r.giusta?RICETTA_ZENZERO.titolo:r.titolo}</h5>${righe}${problema}</div></div>`;
+  /* nel pannello delle quantità il problema sta accanto alla ricetta, su un biglietto a parte */
+  return r.giusta && conCampi ? `<div class="impasto-riga">${carta}<div class="biglietto-farina">${PROBLEMA_FARINA}</div></div>` : carta;
 }
 function leggiRicetta(r){
   if(!r.giusta){ osserva(cartaRicetta(r,false),[pensiero('altraRicetta')]); return; }
   const primaVolta=!ricettaTrovata; ricettaTrovata=true;
   osserva(cartaRicetta(r,false), primaVolta ? [
     pensiero('ricetta'),
-    cannella('spiega',"È lei! Ma… le quantità! Bruscolo le ha cancellate e ci ha scritto sopra dei calcoli. Calcolali tu e dettami le quantità giuste: io impasto e inforno."),
+    cannella('spiega',"È lei! Ma… le quantità! Bruscolo le ha cancellate e ci ha scritto sopra dei calcoli, sempre più difficili. E per la farina ha scritto perfino un problema! Risolvili tu e dettami le quantità giuste: io impasto e inforno."),
     cannella('disperato',"Ma attento: se ne sbagli anche una sola, i biscotti si bruciano! E lo scopriamo solo quando escono dal forno."),
     {testo:"Quando hai fatto i calcoli, tocca Cannella per dettargli le quantità."}
   ] : [pensiero('ricetta')]);
@@ -6094,6 +6118,7 @@ const angoloDa=(ore,minuti)=>specchio((((ore%12)+minuti/60)*30)%360);
 
 function preparaTorre(){
   stallaScena.classList.remove('cap2','cap3','cap4','cap5','cap7','gal-fase2','gal-uscita','tor-fine'); stallaScena.classList.add('cap6');
+  tavola.classList.remove('zoom-foro','trema-gal');   /* 13 dic: dopo la galleria (trappola dell'abete) la torre restava ingrandita */
   document.documentElement.style.setProperty('--stalla',`url("${IMG_TORRE.sfondo}")`);
   document.querySelector('#stalla .impronte').style.display='none';
   contZone.innerHTML=''; contTest.innerHTML=''; for(const k in elTest) delete elTest[k];
@@ -6665,7 +6690,7 @@ function preparaBosco(){
   stallaScena.classList.remove('cap2','cap3','cap4','cap5','cap6','cap7','tor-fine','gal-fase2','gal-uscita','bos-cammina'); stallaScena.classList.add('cap8');
   document.documentElement.style.setProperty('--stalla',`url("${SFONDO_BOSCO}")`);
   document.querySelector('#stalla .impronte').style.display='none';
-  tavola.style.transition=''; tavola.style.transform=''; tavola.style.transformOrigin='';
+  tavola.classList.remove('zoom-foro','trema-gal'); tavola.style.transition=''; tavola.style.transform=''; tavola.style.transformOrigin='';   /* 13 dic: lo zoom nel foro della galleria restava sulle scene dopo */
   contZone.innerHTML=''; contTest.innerHTML=''; for(const k in elTest) delete elTest[k];
   ormeBos=document.createElementNS('http://www.w3.org/2000/svg','svg');
   ormeBos.setAttribute('class','bos-orme'); ormeBos.setAttribute('viewBox','0 0 1586 992'); ormeBos.setAttribute('preserveAspectRatio','none');
@@ -6980,7 +7005,7 @@ function entraNelBosco(){
 /* =========================================================
    CAPITOLO IX – IL COVO DI BRUSCOLO (il finale)
    Le renne sono chiuse in una gabbia a forma di pacco regalo; il lucchetto è un carillon:
-   si apre solo con la melodia delle otto note raccolte (una per tappa, nell'ordine del viaggio).
+   si apre solo con la melodia delle nove note raccolte (una per tappa, nell'ordine del viaggio, più l'ultima nascosta nel covo).
    Si parte alle 23:55 e a mezzanotte, se la gabbia è ancora chiusa, il Natale è perduto (nessuna seconda possibilità).
    In basso a sinistra c'è la mappa arrotolata: porta in un lampo nelle tappe già fatte, a ricercare le note
    («ricordi»: l'enigma è già risolto, restano la nota, qualche oggetto e una trappola che fa perdere tempo).
@@ -7002,19 +7027,29 @@ const PENALITA_SECONDI = 30;          // una trappola nel covo o nei ricordi fa 
 const GABBIA_COVO = {left:48.95, top:19.1, width:28.5};
 const LUCCHETTO_GABBIA = {x:52.9, y:72.2, w:17, h:17};   // in % dello sticker della gabbia
 /* gli oggetti del covo, già nel disegno: zone da toccare [left, top, width, height] in % */
+/* 13 dic: zone riprese sul disegno covo.jpg (prima erano spostate: il piatto trappola stava sulla scala) */
 const ZONE_COVO = [
-  {id:'piatto',  z:[17.5,48.5,11,10], trappola:true},
-  {id:'bussole', z:[25.5,51,9,9]},
-  {id:'bussola2',z:[8,43,8,11], come:'bussole'},
-  {id:'pacchi',  z:[5,52,9,15]},
-  {id:'scala',   z:[19,12,14,38]},
-  {id:'lanterne',z:[14.5,12,6,18]}
+  {id:'piatto',  z:[18,72.5,11.8,9.2], trappola:true},
+  {id:'bussolaNota', z:[27,79,9.6,7.4], nota:true},          // la bussola sull'asse davanti: sull'asse è incisa la nona nota
+  {id:'bussola2',z:[6.8,75,10.3,10.6], come:'bussole'},
+  {id:'bussola3',z:[13.3,68.5,4.8,4.8], come:'bussole'},
+  {id:'bussola4',z:[8,43,8,11], come:'bussole'},
+  {id:'pacchi',  z:[3.5,57,13,10]},
+  {id:'scala',   z:[20.5,22.5,11,37]},
+  {id:'lanterne',z:[16.3,22.5,3.4,11.5]},
+  {id:'lanterna2',z:[33,15.5,3,9.5], come:'lanterne'},
+  {id:'lanterna3',z:[35.8,37.3,3.2,12], come:'lanterne'}
 ];
+/* 13 dic: la nona nota, l'ultima, è nel covo: incisa nel legno dell'asse sotto la bussola. Nessuno la segnala.
+   La melodia diventa MI SOL LA SOL – FA MI RE DO DO (il SOL centrale e l'ultimo DO lunghi). */
+const NOTA_COVO = "DO";
+const RITAGLIO_NOTA_COVO = {x:600, y:1095, w:330, h:200};   // in pixel di covo.jpg (2304 × 1440): l'asse con la bussola
 const TESTI_COVO = {
   bussole:"Bussole, bussole e ancora bussole: sono quelle che Bruscolo ha rubato nel bosco! Adesso non servono più.",
   pacchi:"Pacchi strappati e nastri aggrovigliati: la refurtiva di Bruscolo. Niente che serva per aprire la gabbia.",
   scala:"La scala di radici da cui sono sceso. Lassù c'è il bosco… ma le renne da sole non possono uscire.",
   lanterne:"Vecchie lanterne appese alle radici. Fanno una luce calda e tremolante.",
+  bussolaNota:"Un'altra bussola rubata, buttata su un'asse di legno.",
   gabbia:"Le renne sono lì dietro le sbarre, strette strette. Mi guardano come per dire: «Presto, apri!» Il lucchetto è un carillon con la chiavetta."
 };
 /* l'ordine delle tappe sullo spartito: il disegnino, il nome e la nota giusta (presa dalla tappa stessa) */
@@ -7029,9 +7064,10 @@ const TAPPE_FINALE = [
   {id:'negozio',    nome:"Il negozio",         nota:NOTA_NEGOZIO,    icona:"assets/img/neg_trottola.webp"},
   {id:'torre',      nome:"La torre",           nota:NOTA_TORRE,      icona:"assets/img/fin_icona_torre.webp"},   // il quadrante speculare del prof
   {id:'faraone',    nome:"La galleria",        nota:NOTA_GALLERIA,   icona:"assets/img/gal_vaso_sciacallo.webp"},
-  {id:'bosco',      nome:"Il bosco",           nota:NOTA_BOSCO,      icona:"assets/img/bos_abete_giovane.webp"}
+  {id:'bosco',      nome:"Il bosco",           nota:NOTA_BOSCO,      icona:"assets/img/bos_abete_giovane.webp"},
+  {id:'covo',       nome:"Il covo",            nota:NOTA_COVO,       icona:"assets/img/fin_gabbia_chiusa.webp"}
 ];
-const LUNGHE = [3,7];                // nella melodia il SOL centrale e il DO finale durano di più
+const LUNGHE = [3,8];                // nella melodia il SOL centrale e l'ultimo DO durano di più
 const TASTI = [['DO',523.25,'#d9534a'],['RE',587.33,'#e8873a'],['MI',659.25,'#e8c13a'],['FA',698.46,'#5aa04a'],
                ['SOL',783.99,'#3a9ec2'],['LA',880,'#3d63b8'],['SI',987.77,'#8a55b5'],['DO',1046.5,'#d0609a']];
 /* i ricordi delle tappe: lo sfondo, il capitolo (per l'inquadratura) e pochi oggetti.
@@ -7172,7 +7208,7 @@ fogli[33].addEventListener('click',()=>{
   setTimeout(()=>scrivi(testoT,document.getElementById('fregioT'),()=>{
     stato='fine';
     if(salvo){ document.getElementById('angoloChiudi').classList.add('on'); stato='fineSalvo'; return; }
-    next.textContent = 'Il Natale è perduto… Chiama il prof!';
+    next.textContent = 'Oh no… Il Natale è perduto…';
     next.classList.add('on');
   }),1500);
 });
@@ -7192,7 +7228,7 @@ fogli[34].addEventListener('click',()=>{
 
 /* ---------- la scena del covo ---------- */
 let fine9=false, giaEntrati9=false, inizioCovo=0, penalitaCovo=0, timerCovo=null, ultimoTic=-1;
-let gabbiaEl=null, ricordoAperto=null, sceltaCasella=0, spartitoNote=Array(8).fill(null), confermaSuona=null;
+let gabbiaEl=null, ricordoAperto=null, sceltaCasella=0, spartitoNote=Array(9).fill(null), confermaSuona=null;
 const finRotolo=document.getElementById('finRotolo'), finTorna=document.getElementById('finTorna'), finMappa=document.getElementById('finMappa');
 const carillonPan=document.getElementById('carillon'), spartitoEl=document.getElementById('spartito'), xilofonoEl=document.getElementById('xilofono');
 
@@ -7200,7 +7236,7 @@ function svuotaScena(){
   stallaScena.classList.remove('cap2','cap3','cap4','cap5','cap6','cap7','cap8','tor-fine','gal-fase2','gal-uscita','bos-cammina','ricordo','ric-buio','covo');
   stallaScena.classList.add('cap9');
   document.querySelector('#stalla .impronte').style.display='none';
-  tavola.style.transition=''; tavola.style.transform=''; tavola.style.transformOrigin='';
+  tavola.classList.remove('zoom-foro','trema-gal'); tavola.style.transition=''; tavola.style.transform=''; tavola.style.transformOrigin='';   /* 13 dic: lo zoom nel foro della galleria restava sulle scene dopo */
   contZone.innerHTML=''; contTest.innerHTML=''; for(const k in elTest) delete elTest[k];
 }
 function zonaCovo(z,fai){
@@ -7226,10 +7262,54 @@ function preparaCovo(){
   zonaCovo([G.left+G.width*.08,G.top+hG*.3,G.width*.84,hG*.65],()=>dici([{pensa:true,testo:TESTI_COVO.gabbia}]));
   zonaCovo([G.left+G.width*(L.x-L.w/2)/100, G.top+hG*(L.y-L.h/2)/100, G.width*L.w/100, hG*L.h/100],()=>apriCarillon());
   ZONE_COVO.forEach(o=>zonaCovo(o.z,d=>{
+    if(o.nota){ guardaNotaCovo(); return; }
     if(o.trappola){ trappolaCovo(pensiero('piatto9'),"Un biscotto dal piatto… era al peperoncino!"); return; }
     dici([{pensa:true,testo:TESTI_COVO[o.come||o.id]}]);
   }));
+  oggettiCovo();
   adattaTavola();
+}
+/* 13 dic: refurtiva sparsa sul pavimento del covo (fogli di sticker di Gemini del prof), così l'asse con la nota
+   non è l'unica bussola su un'asse. x = centro, y = base, w = larghezza (in % della scena), r = rotazione */
+const OGGETTI_COVO = [
+  {img:"assets/img/cov_asse_aperta.webp",   x:47,   y:86.5, w:7.2, legno:true, testo:"Un'altra bussola rubata, buttata su un'asse di legno."},
+  {img:"assets/img/cov_asse_chiusa.webp",   x:66,   y:80,   w:6.6, legno:true, testo:"Un'altra bussola rubata, buttata su un'asse di legno."},
+  {img:"assets/img/cov_asse_vuota.webp",    x:40.5, y:74.5, w:5.6, legno:true,   testo:"Una vecchia asse di legno, tutta storta."},
+  {img:"assets/img/cov_cassetta.webp",      x:81,   y:68.5, w:5.8, legno:true, testo:"Una cassetta piena di bussole! Bruscolo le ha rubate tutte, così nel bosco nessuno trovava la strada."},
+  {img:"assets/img/cov_bussola_rotta.webp", x:57.5, y:73,   w:2.2, testo:"Una bussola col vetro rotto. Questa non segnerà più il nord."},
+  {img:"assets/img/cov_palla_rossa.webp",   x:39,   y:86.5,   w:2.3, testo:"Una pallina di Natale rossa, tutta incrinata."},
+  {img:"assets/img/cov_palla_oro.webp",     x:69,   y:84,   w:2.3, testo:"Una pallina dorata, ammaccata. Chissà da quale albero l'ha presa."},
+  {img:"assets/img/cov_campanello.webp",    x:52,   y:77.5, w:1.7, testo:"Un sonaglio da renna, con la cinghia strappata."},
+  {img:"assets/img/cov_calza.webp",         x:44.5, y:69,   w:2.2, testo:"Una calza di Natale bucata. Vuota, naturalmente."},
+  {img:"assets/img/cov_bastoncino.webp",    x:58.5, y:86.5,   w:1.9, r:62, testo:"Un bastoncino di zucchero spezzato in due."},
+  {img:"assets/img/cov_candela.webp",       x:33.5, y:67,   w:2,   testo:"Una candela rossa, consumata e spenta."},
+  {img:"assets/img/cov_pigne.webp",         x:76.5, y:65.5, w:2.8, testo:"Pigne con ancora un po' di neve. Vengono dal bosco qui sopra."},
+  {img:"assets/img/cov_chiavi.webp",        x:64,   y:86.5,   w:2.6, testo:"Un mazzo di vecchie chiavi. Nessuna è quella della gabbia: il lucchetto è un carillon."},
+  {img:"assets/img/cov_cappello.webp",      x:50,   y:72.5, w:3.4, testo:"Il cappello di un elfo! Bruscolo ha rubato perfino questo."},
+  {img:"assets/img/cov_busta.webp",         x:71,   y:73,   w:3.2, r:-8, testo:"Una lettera per Babbo Natale, tutta stropicciata. Speriamo che arrivi lo stesso."},
+  {img:"assets/img/cov_agrifoglio.webp",    x:41.5, y:81,   w:2.6, testo:"Un rametto di agrifoglio con le bacche rosse."},
+  {img:"assets/img/cov_nastro.webp",        x:55,   y:69,   w:3.8, testo:"Un rotolo di nastro rosso, srotolato per terra."},
+  {img:"assets/img/cov_stella.webp",        x:76,   y:77.5, w:2.1, r:-15, testo:"La stella di un albero di Natale, tutta piegata."},
+  {img:"assets/img/cov_orologio.webp",      x:36,   y:77,   w:2.1, testo:"Un orologio da taschino. Segna quasi mezzanotte… meglio sbrigarsi!"}
+];
+function oggettiCovo(){
+  OGGETTI_COVO.forEach(o=>{
+    const d=document.createElement('div'); d.className='cov-ogg'+(o.legno?' legno':'');
+    Object.assign(d.style,{left:o.x+'%',bottom:(100-o.y)+'%',width:o.w+'%',zIndex:3+Math.round(o.y/10)});
+    d.innerHTML=`<img src="${o.img}" alt=""${o.r?` style="transform:rotate(${o.r}deg)"`:''}>`;
+    d.addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine9) return;
+      libero=false; osserva(`<div class="cov-ogg-grande"><img src="${o.img}" alt=""></div>`,[{pensa:true,testo:o.testo}]); });
+    contZone.appendChild(d);
+  });
+}
+/* la nona nota: l'asse con la bussola vista da vicino, con «♪ DO» inciso nel legno */
+function guardaNotaCovo(){
+  const R=RITAGLIO_NOTA_COVO;
+  const html=`<div class="covo-nota-grande"><svg viewBox="${R.x} ${R.y} ${R.w} ${R.h}" preserveAspectRatio="xMidYMid slice">
+    <image href="${SFONDO_COVO}" x="0" y="0" width="2304" height="1440" preserveAspectRatio="none"/>
+    <text x="${R.x+R.w*.4}" y="${R.y+R.h*.73}" font-family="'Dancing Script',cursive" font-weight="700" font-size="${R.h*.085}" fill="#3b2410" opacity=".78"
+      transform="rotate(-15 ${R.x+R.w*.4} ${R.y+R.h*.73})" style="mix-blend-mode:multiply">♪ ${NOTA_COVO}</text></svg></div>`;
+  libero=false; osserva(html,[{pensa:true,testo:TESTI_COVO.bussolaNota}]);
 }
 /* l'orologio del finale: segna l'ora della notte, dalle 23:55 a mezzanotte */
 function secondiPassati(){ return Math.floor((Date.now()-inizioCovo)/1000)+penalitaCovo; }
@@ -7257,7 +7337,7 @@ function bruscoloRide(){
 }
 function trappolaCovo(battuta,racconto){
   libero=false; bruscoloRide();
-  errori++; contaErrori.textContent='Errori: '+errori; if(errori>=ERRORI_PER_AIUTO) chiamaProf("Chiama il prof!");
+  errori++; contaErrori.textContent='Errori: '+errori; if(errori>=ERRORI_PER_AIUTO) chiamaProf("Chiedi un aiuto!");
   penalitaCovo+=PENALITA_SECONDI; aggiornaOrologioCovo();
   setTimeout(()=>{ if(fine9) return; dici([{testo:racconto},battuta,{testo:"Bruscolo ha fatto correre l'orologio: hai perso "+PENALITA_SECONDI+" secondi!"}]); },700);
 }
@@ -7350,7 +7430,7 @@ function suonaSpartito(){
 function melodiaSbagliata(){
   gabbiaEl.classList.remove('trema'); void gabbiaEl.offsetWidth; gabbiaEl.classList.add('trema');
   libero=false; bruscoloRide();
-  errori++; contaErrori.textContent='Errori: '+errori; if(errori>=ERRORI_PER_AIUTO) chiamaProf("Chiama il prof!");
+  errori++; contaErrori.textContent='Errori: '+errori; if(errori>=ERRORI_PER_AIUTO) chiamaProf("Chiedi un aiuto!");
   setTimeout(()=>{ if(fine9) return;
     dici([{testo:"Il carillon tacque. Il lucchetto tremò… e restò chiuso. Da qualche parte, nel covo, qualcuno ridacchiava."},
       {pensa:true,testo:"Quella non era la melodia giusta. Devo ricontrollare le note, una per ogni tappa… e in fretta!"}]); },800);
@@ -7491,7 +7571,7 @@ Object.assign(COMMENTI,{
     sorridente:"Sono libere! Correte, renne, correte! Babbo Natale vi aspetta!",
     musone:"Ce l'ho fatta. E adesso, per favore, che qualcuno mi porti una cioccolata.",
     goloso:"Libere! E adesso tutti a casa: Mamma Natale avrà sicuramente sfornato qualcosa!",
-    secchione:"Otto tappe, otto note, una melodia. Tutto tornava, fin dall'inizio."}
+    secchione:"Nove note, una melodia. Tutto tornava, fin dall'inizio."}
 });
 
 /* ---------- ingresso ---------- */
@@ -7511,7 +7591,7 @@ function entraNelCovo(){
     {testo:"Il covo era caldo e silenzioso. Nella nicchia, dietro le sbarre del grande pacco regalo, le otto renne alzarono la testa e scampanellarono piano: ti avevano riconosciuto!"},
     pensiero('ingresso9'),
     {testo:"In quel momento, da qualche parte, un orologio cominciò a ticchettare. Erano le 23:55: mancavano cinque minuti a mezzanotte!"},
-    {testo:"Tocca il lucchetto-carillon e scrivi sullo spartito le otto note del viaggio, una per ogni tappa. Se te ne manca qualcuna, tocca la mappa in basso a sinistra: ti porta in un lampo nei posti dove sei già stato. Ma fa' presto, e attento alle trappole: l'orologio non si ferma!"}
+    {testo:"Tocca il lucchetto-carillon e scrivi sullo spartito le note del viaggio, una per ogni casella. Se te ne manca qualcuna, tocca la mappa in basso a sinistra: ti porta in un lampo nei posti dove sei già stato. Ma fa' presto, e attento alle trappole: l'orologio non si ferma!"}
   ],()=>{ libero=true; avviaOrologioCovo(); }),1100);
 }
 
