@@ -10,8 +10,8 @@
 @font-face{font-family:'IM Fell English';font-style:italic;font-weight:400;font-display:block;src:url(assets/font/IMFellEnglish400i.woff2) format('woff2')}
 /* PRIMARIA (13 dic): al posto di Dancing Script il corsivo della scuola italiana, Playwrite IT Trad (Google, licenza OFL):
    lettere legate come quelle che imparano a scuola, più leggibile per i bambini. Si chiama ancora 'Dancing Script' così vale ovunque nel gioco; size-adjust lo stringe un po'. */
-@font-face{font-family:'Dancing Script';font-style:normal;font-weight:400;font-display:block;size-adjust:84%;src:url(assets/font/PlaywriteITTrad300.woff2) format('woff2')}
-@font-face{font-family:'Dancing Script';font-style:normal;font-weight:700;font-display:block;size-adjust:84%;src:url(assets/font/PlaywriteITTrad400.woff2) format('woff2')}
+@font-face{font-family:'Dancing Script';font-style:normal;font-weight:400;font-display:block;size-adjust:72%;src:url(assets/font/PlaywriteITTrad300.woff2) format('woff2')}
+@font-face{font-family:'Dancing Script';font-style:normal;font-weight:700;font-display:block;size-adjust:72%;src:url(assets/font/PlaywriteITTrad400.woff2) format('woff2')}
 @font-face{font-family:'Caveat';font-style:normal;font-weight:600;font-display:block;src:url(assets/font/Caveat600.woff2) format('woff2')}
   :root{
     --ink:#3a2313;
@@ -1146,7 +1146,7 @@
   @keyframes scintilleGabbia{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
   /* il rotolo della mappa, in basso a sinistra, e il ritorno al covo nei ricordi */
   .fin-rotolo,.fin-torna,.fin-ricordo-titolo{display:none}
-  .cap9.covo .fin-rotolo{display:block;position:absolute;right:1.4vw;bottom:1.6vh;z-index:6;width:min(17vw,25vh);cursor:pointer;
+  .cap9.covo .fin-rotolo{display:block;position:absolute;right:1.4vw;bottom:1.6vh;z-index:40;width:min(17vw,25vh);cursor:pointer;
     -webkit-tap-highlight-color:transparent;filter:drop-shadow(0 .8vh 1.2vh rgba(0,0,0,.6));animation:respiroRotolo 2.2s ease-in-out infinite}
   .fin-rotolo img{width:100%;display:block}
   .fin-rotolo span{position:absolute;left:50%;bottom:-.6vh;transform:translateX(-50%);white-space:nowrap;font-family:'Dancing Script',cursive;font-weight:700;
@@ -1329,7 +1329,7 @@
   .cov-ogg.legno img{filter:sepia(.55) saturate(1.05) brightness(.68) contrast(1.08)}   /* il legno chiaro di Gemini diventa come quello del disegno */
   .cov-ogg::before{content:'';position:absolute;left:4%;right:4%;bottom:-6%;height:22%;border-radius:50%;
     background:radial-gradient(ellipse at center,rgba(40,22,8,.5) 0%,rgba(40,22,8,0) 70%);z-index:-1}
-  .cov-ogg::after{content:'';position:absolute;inset:-35%}   /* area da toccare più larga per gli oggetti piccoli */
+  .cov-ogg::after{content:'';position:absolute;inset:-12%}   /* area da toccare un po' più larga (13 dic: era -35% e copriva la mappa e le zone vicine) */
   .grande .cov-ogg-grande img{height:min(55vh,50vw);display:block;filter:sepia(.12) drop-shadow(0 1.5vh 3vh rgba(0,0,0,.6))}
   .grande .covo-nota-grande{width:min(70vw,105vh);border-radius:1.2vh;overflow:hidden;box-shadow:0 1.5vh 3vh rgba(0,0,0,.6)}
   .grande .covo-nota-grande svg{display:block;width:100%;aspect-ratio:330/200}
@@ -2204,13 +2204,18 @@ let timers=[], scritturaInCorso=null;
 let lettura=false;
 const avvisoLettura=document.createElement('div'); avvisoLettura.className='avviso-lettura'; avvisoLettura.textContent='Tocca per vedere tutta la pagina';
 document.body.appendChild(avvisoLettura);
-function zoomLettura(story){
+function zoomLettura(story,tentativi){
   const pag=story.closest('.text-page')||story.parentElement, sc=document.getElementById('scene');
   if(!pag) return;
+  /* se il racconto comincia mentre si è ancora dentro una scena (o il libro si sta ancora riavvicinando),
+     si aspetta di essere tornati al libro: altrimenti la misura è sbagliata e lo zoom si perde */
+  const dentro = document.getElementById('stalla').classList.contains('on') || (sc.style.transform && !lettura);
+  if(dentro){ if((tentativi||0)<40) setTimeout(()=>zoomLettura(story,(tentativi||0)+1),300); return; }
+  if(!story.isConnected || story.closest('.foglio')&&false) return;
   sc.style.transition='none'; sc.style.transform='';
   const r=pag.getBoundingClientRect(), s0=sc.getBoundingClientRect();
   const vw=innerWidth, vh=innerHeight, k=Math.min(vw*.96/r.width, vh*.95/r.height, 2.4);
-  if(k<1.12) return;
+  if(k<1.12 || r.width<20) return;
   /* come tuffati: origine al centro della scena */
   const cx=r.left+r.width/2, cy=r.top+r.height/2, scx=s0.left+s0.width/2, scy=s0.top+s0.height/2;
   const tx=vw/2-scx-k*(cx-scx), ty=vh/2-scy-k*(cy-scy);
@@ -2218,6 +2223,7 @@ function zoomLettura(story){
   sc.style.transition='transform 1.3s cubic-bezier(.5,.05,.3,1)';
   sc.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;
   lettura=true; document.body.classList.add('in-lettura');
+  if(!scritturaInCorso) document.body.classList.add('lettura-pronta');
 }
 function fineLettura(){
   if(!lettura) return;
@@ -2227,6 +2233,7 @@ function fineLettura(){
 }
 /* finita la scrittura, il primo tocco serve solo a tornare alla vista intera */
 document.addEventListener('click',e=>{
+  if(lettura && !document.getElementById('scene').style.transform){ lettura=false; document.body.classList.remove('in-lettura','lettura-pronta'); return; }
   if(lettura && !scritturaInCorso && !(e.target.closest && e.target.closest('#tastoSchermo'))){ e.stopPropagation(); e.preventDefault(); fineLettura(); }
 },true);
 function scrivi(testo,fregio,poi){
@@ -7949,6 +7956,7 @@ function apriMappa(){
   libero=false;
   const C=document.getElementById('finCarta'); C.innerHTML=''; C.style.backgroundImage=`url("${MAPPA_APERTA}")`;
   TAPPE_FINALE.forEach(T=>{
+    if(!CROCI_MAPPA[T.id] || !RICORDI[T.id]) return;   // 13 dic: il covo (nona nota) non ha croce sulla mappa né ricordo
     const [X,Y]=CROCI_MAPPA[T.id];
     const m=document.createElement('div'); m.className='meta';
     m.style.left=X+'%'; m.style.top=Y+'%';
