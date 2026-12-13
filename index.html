@@ -512,6 +512,8 @@
   .cuoco img{height:100%;display:block;filter:drop-shadow(0 .6vh .8vh rgba(30,15,5,.45))}
   .cuoco.parla img{filter:brightness(1.1) drop-shadow(0 0 1.4vh rgba(255,210,120,.8))}
   .cap4 .oggetto.ricetta-scena{z-index:1}
+  /* 13 dic, sera: le ricette sparse si fondono col disegno (carta ingiallita, nella luce calda del forno) */
+  .cap4 .oggetto.ricetta-scena img{filter:brightness(.8) saturate(1.1) contrast(.9) hue-rotate(-6deg) drop-shadow(0 .25vh .35vh rgba(60,30,10,.45));opacity:.9}
   .cap4 .davanti{z-index:1}
   .cap4 .oggetto.biscotto{z-index:2}
   .cap4 .oggetto.farina{z-index:3}
@@ -4519,7 +4521,7 @@ const RICETTA_ZENZERO = {titolo:"Biscotti allo zenzero di Babbo Natale", righe:[
 const PROBLEMA_FARINA = "Farina: nella dispensa c'erano 4 sacchetti da 200 grammi. Due li ho rovesciati sul pavimento (ih ih!), e da uno di quelli rimasti ho preso 100 grammi per il mio pupazzo di neve. Per i biscotti serve tutta la farina che è rimasta nella dispensa. Buon divertimento, pasticcione! B.";
 /* le ricette sparse da Bruscolo: x = centro, y = base, w = larghezza (in % del disegno), r = rotazione */
 const RICETTE = [
-  {id:'zenzero', giusta:true, x:33, y:84, w:5, r:14},                                    // sotto lo strofinaccio, ne spunta la cima
+  {id:'zenzero', giusta:true, x:31.5, y:87.5, w:4.6, r:-4},                              // sotto lo strofinaccio, ne spunta solo un angolo
   {id:'cioccolata', titolo:"Cioccolata calda della Vigilia", righe:["Latte intero: 1 litro","Cioccolato fondente: 200 grammi","Zucchero: 3 cucchiai","Un pizzico di cannella"], x:41, y:20.6, w:3.2, r:0},
   {id:'budino', titolo:"Budino di Natale", righe:["Pane raffermo: 250 grammi","Uvetta: 100 grammi","Uova: 3","Miele: 4 cucchiai","Una noce di burro"], x:84, y:95, w:4.5, r:25},
   {id:'mele', titolo:"Torta di mele di nonna Elfa", righe:["Mele: 4","Farina: 250 grammi","Zucchero: 150 grammi","Uova: 3","Lievito: 1 bustina"], x:15.5, y:52, w:3.4, r:-8},
