@@ -1049,6 +1049,10 @@
   .lente-tocca{margin-top:2vh;font-family:'Dancing Script',cursive;font-size:clamp(16px,2.6vh,26px);color:#f5e2b0;animation:pulse 1.4s ease-in-out infinite}
   /* osservazione da vicino: l'oggetto grande in alto, il commento dell'investigatore sotto */
   #stalla .lente{z-index:6;justify-content:flex-start;padding-top:6vh}
+  /* 13 dic, sera: nella biblioteca al buio la sfocatura dietro la lente rallentava l'apertura dei libri sui tablet */
+  /* niente attesa del doppio tocco sui tablet: il tocco vale subito */
+  html,body{touch-action:manipulation}
+  .cap2 .lente{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(20,10,4,.7);transition:opacity .25s}
   .grande{display:flex;justify-content:center;align-items:center;transform:scale(.7);transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
   .lente.on .grande{transform:scale(1)}
   .grande>img{max-height:50vh;max-width:62vw;filter:drop-shadow(0 1.5vh 3vh rgba(0,0,0,.55))}
@@ -3767,7 +3771,15 @@ tavola.addEventListener('pointermove',e=>{
 /* si apre solo ciò che si tocca dentro la luce (anche alla fine di un trascinamento col dito, che ora sta sotto la luce) */
 const toccoValido = e => toccoIlluminato && illuminato(e);
 
+/* 13 dic, sera: i libri si aprivano con un attimo di ritardo, perché le pagine aperte si scaricavano solo
+   al primo tocco. Ora tutte le immagini della biblioteca si caricano (e si decodificano) appena si entra. */
+const _giaCaricate=new Set();
+function precarica(obj){
+  Object.values(obj).forEach(src=>{ if(typeof src!=='string'||_giaCaricate.has(src)) return; _giaCaricate.add(src);
+    const i=new Image(); i.decoding='async'; i.src=src; if(i.decode) i.decode().catch(()=>{}); });
+}
 function preparaBiblioteca(){
+  precarica(IMG_BIBLIO);
   stallaScena.classList.add('cap2');
   document.documentElement.style.setProperty('--stalla',`url("${IMG_BIBLIO.sfondo}")`);
   document.querySelector('#stalla .impronte').style.display='none';
