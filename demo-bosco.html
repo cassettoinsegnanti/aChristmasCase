@@ -297,6 +297,11 @@
   .bruscolo-tetto.via{opacity:0;transform:translateY(25%) rotate(-12deg)}
   .elfo-intro{position:absolute;left:58%;bottom:5%;height:40%;z-index:2;pointer-events:none;filter:drop-shadow(0 .5cqw .7cqw rgba(0,0,0,.4))}
   /* 12 dic: senza isolation, in Chrome l'elfo delle tavole d'arrivo finiva dietro la pagina e non si vedeva */
+  .arrivo-gal-zoom .elfo-intro{left:62%;height:34%;bottom:3%}   /* 13 dic: elfo più piccolo delle figure dipinte */
+  .fondo-sfumato{position:absolute;inset:0;pointer-events:none}
+  .composizione-sfumata{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+  .composizione-sfumata .rientro{pointer-events:auto}
+  .illu.con-bordo-sfumato{background-color:#e6d2a6;background-image:radial-gradient(ellipse at 50% 50%,#ecdcb4 55%,#d9bf8a 100%)}
   #illuPosta,#illuForno,#illuNegozio,#illuTorre,#illuGalleria,#illuBosco,#illuChiusuraBosco,#illuCovo,#illuFinale{isolation:isolate}
   /* l'elfo torna da Mamma Natale con la mappa (tavola composta: stanza + sticker) */
   .ritorno{background-size:auto 100%;background-position:6% center}
@@ -371,6 +376,36 @@
     background:linear-gradient(to left, rgba(0,0,0,.35), transparent 70%)}
   .leaf.turning .shade{opacity:1}
 
+  /* 13 dic: la quarta di copertina e il libro chiuso alla fine */
+  .cover-back{border-radius:1.2cqw 0 0 1.2cqw;background:var(--leather);background-blend-mode:overlay,multiply,normal;
+    box-shadow:inset -.5cqw .5cqw .9cqw rgba(255,255,255,.13),inset .7cqw -.7cqw 1.2cqw rgba(0,0,0,.55),inset 0 0 4cqw rgba(0,0,0,.45)}
+  .cover-back::before,.cover-back::after{content:"";position:absolute;border:0.25cqw solid #c99a3e;border-radius:.6cqw;
+    box-shadow:0 .12cqw 0 rgba(0,0,0,.55), inset 0 .12cqw 0 rgba(0,0,0,.5), 0 -.06cqw 0 rgba(255,230,160,.25)}
+  .cover-back::before{inset:2.2cqw 3.4cqw 2.2cqw 2.2cqw}
+  .cover-back::after{inset:3cqw 4.2cqw 3cqw 3cqw;border-width:.1cqw;opacity:.8}
+  .cover-back .spine-r{position:absolute;top:0;bottom:0;right:0;width:2.2cqw;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.45))}
+  .book.chiusoRetro{transform-origin:25% 50%;transform:translateX(25%) translateY(-3%) scale(1.3) rotateX(10deg) rotateY(14deg) rotateZ(-1.5deg)}
+  .book.chiusoRetro .retro-dentro{visibility:hidden}
+  .book.chiusoRetro .block{display:none}
+  .block-sx{position:absolute;top:0;left:0;width:50%;height:100%;transform-style:preserve-3d;pointer-events:none;display:none}
+  .book.chiusoRetro .block-sx{display:block}
+  .block-sx .edge-l{position:absolute;top:.4cqw;bottom:.4cqw;left:.3cqw;width:2.3cqw;transform-origin:left center;transform:translateZ(4.55cqw) rotateY(90deg);
+    background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 30%,transparent 70%,rgba(0,0,0,.25)),repeating-linear-gradient(90deg,#f1e3bf 0 .11cqw,#cdb98c .11cqw .19cqw)}
+  .block-sx .edge-b{position:absolute;left:.3cqw;right:0;bottom:.4cqw;height:2.3cqw;transform-origin:center bottom;transform:translateZ(4.55cqw) rotateX(90deg);
+    background:linear-gradient(0deg,rgba(0,0,0,.3),transparent 30%,transparent 70%,rgba(0,0,0,.3)),repeating-linear-gradient(0deg,#efe0bb 0 .11cqw,#c8b385 .11cqw .19cqw)}
+  .block-sx .ombra-sx{position:absolute;inset:0;transform:translateZ(2.2cqw);border-radius:1.2cqw 0 0 1.2cqw;box-shadow:0 3cqw 6cqw rgba(0,0,0,.75)}
+  .biglietto-autore{position:absolute;left:5%;top:19%;width:90%;transform:rotate(-2.5deg) translateY(-140%);opacity:0;
+    transition:transform 1.3s cubic-bezier(.3,1.3,.5,1),opacity .6s;filter:drop-shadow(0 .8cqw 1.2cqw rgba(0,0,0,.55))}
+  .biglietto-autore.on{transform:rotate(-2.5deg);opacity:1}
+  .biglietto-autore .carta{display:block;width:100%}
+  .biglietto-autore .testo{position:absolute;left:16%;right:13%;top:26%;font-family:'Dancing Script',cursive;font-size:1.68cqw;line-height:1.2;color:#24150a;transform:rotate(-4.7deg);transform-origin:50% 40%}   /* il disegno del biglietto è inclinato di circa 4,7 gradi: il testo lo segue */
+  .biglietto-autore .testo p{margin:0 0 .35cqw}
+  .biglietto-autore .apertura{font-weight:700}
+  .biglietto-autore .grazie{text-align:right;font-weight:700;margin:.6cqw 2cqw 0 0!important}
+  .biglietto-autore .firma{text-align:right;margin:.1cqw 4.5cqw .9cqw 0!important}
+  .biglietto-autore .firma-babbo{text-align:right;font-weight:700;font-size:1.9cqw;color:#9b1c1c;transform:rotate(-4deg);margin:0!important}
+  .biglietto-autore .babbo{position:absolute;left:17%;top:66%;width:13.5%;transform:rotate(-4.7deg) scale(.6);opacity:0;transition:opacity .8s 1.1s,transform .8s 1.1s;filter:drop-shadow(0 .2cqw .3cqw rgba(60,30,10,.35))}
+  .biglietto-autore.on .babbo{opacity:1;transform:rotate(-4.7deg)}
   .next{
     position:fixed;bottom:2.5vh;left:50%;transform:translateX(-50%);
     font-family:'Dancing Script',cursive;font-size:clamp(16px,2.4vw,28px);color:#f5e2b0;
@@ -1258,6 +1293,7 @@
   <div class="book closed" id="book">
 
     <!-- spessore: piatto posteriore e taglio delle pagine -->
+    <div class="block-sx"><div class="ombra-sx"></div><div class="edge-l"></div><div class="edge-b"></div></div>
     <div class="block">
       <div class="backcover"></div>
       <div class="edge-r"></div><div class="edge-b"></div><div class="edge-t"></div>
@@ -1272,8 +1308,33 @@
     </div>
 
     <!-- ultima pagina di destra (sotto a tutto): la tavola finale, Natale salvo o Natale perduto -->
-    <div class="half illu" id="illuFinale" style="overflow:hidden">
-      <img class="elfo-intro" id="elfoFinale" alt="Elfo investigatore">
+    <div class="half endpaper retro-dentro"></div>
+    <!-- 13 dic: FOGLIO 34 (retro): davanti la tavola finale; voltandolo il libro si chiude e si vede la quarta di copertina col biglietto dell'Autore -->
+    <div class="leaf" id="retro">
+      <div class="face front illu" id="illuFinale" style="overflow:hidden">
+        <img class="elfo-intro" id="elfoFinale" alt="Elfo investigatore">
+        <div class="corner" id="angoloChiudi" title="Chiudi il libro"><span class="hint">chiudi il libro</span><div class="fold"></div></div>
+        <div class="shade"></div>
+      </div>
+      <div class="face back cover-back">
+        <div class="spine-r"></div>
+        <div class="fleuron gold" style="top:4.4cqw;left:4.6cqw">❦</div>
+        <div class="fleuron gold" style="top:4.4cqw;right:6cqw;transform:scaleX(-1)">❦</div>
+        <div class="fleuron gold" style="bottom:4.4cqw;left:4.6cqw;transform:scaleY(-1)">❦</div>
+        <div class="fleuron gold" style="bottom:4.4cqw;right:6cqw;transform:scale(-1,-1)">❦</div>
+        <div class="biglietto-autore" id="bigliettoAutore">
+          <img class="carta" src="assets/img/biglietto_turni.webp" alt="">
+          <div class="testo">
+            <p class="apertura">Caro lettore,</p>
+            <p id="autoreRiga1"></p>
+            <p>Trappole e indovinelli non ti hanno fermato. Complimenti!</p>
+            <p class="grazie">Grazie, e buon Natale!</p>
+            <p class="firma">l'Autore</p>
+            <p class="firma-babbo">Babbo Natale</p>
+          </div>
+          <img class="babbo" src="assets/img/babbo_festoso.webp" alt="Babbo Natale">
+        </div>
+      </div>
     </div>
 
     <!-- FOGLIO 33: davanti la metà destra del covo, dietro il racconto finale -->
@@ -2078,7 +2139,7 @@ function completaScrittura(){
 
 /* ---------- fogli e voltare pagina ---------- */
 const book=document.getElementById('book');
-const fogli=['cover','foglio1','foglio2','foglio3','foglio4','foglio5','foglio6','foglio7','foglio8','foglio9','foglio10','foglio11','foglio12','foglio13','foglio14','foglio15','foglio16','foglio17','foglio18','foglio19','foglio20','foglio21','foglio22','foglio23','foglio24','foglio25','foglio26','foglio27','foglio28','foglio29','foglio30','foglio31','foglio32','foglio33'].map(id=>document.getElementById(id));
+const fogli=['cover','foglio1','foglio2','foglio3','foglio4','foglio5','foglio6','foglio7','foglio8','foglio9','foglio10','foglio11','foglio12','foglio13','foglio14','foglio15','foglio16','foglio17','foglio18','foglio19','foglio20','foglio21','foglio22','foglio23','foglio24','foglio25','foglio26','foglio27','foglio28','foglio29','foglio30','foglio31','foglio32','foglio33','retro'].map(id=>document.getElementById(id));
 const girati=fogli.map(()=>false);
 function aggiornaFogli(){
   const n=fogli.length;
@@ -5236,6 +5297,7 @@ fogli[22].addEventListener('click',()=>{
    ========================================================= */
 const ILLUSTRAZIONE_CHIUSURA_TORRE = "assets/img/chiusura_torre.webp";        // 4:5: la botola aperta ai piedi della torre (l'elfo lo mette il gioco)
 const ILLUSTRAZIONE_ARRIVO_GALLERIA = "";                                    // 4:5 vera, quando ci sarà; per ora: un pezzo della parete dipinta + l'elfo
+const RITAGLIO_ARRIVO_GALLERIA = {zoom:"auto 166%", pos:"55% 60.5%"};   // 13 dic: ritaglio della parete (x 770-1290, y 260-910 del disegno 1920x1080) per la tavola d'arrivo provvisoria
 const SFONDO_GALLERIA = "assets/img/gal_chiusa.webp";                         // 16:9: la parete dipinta, chiusa (anche sfondo della scena)
 const SFONDO_GALLERIA_APERTA = "assets/img/gal_aperta.webp";                  // 16:9: la parete aperta, con la camera segreta e il foro
 const ILLUSTRAZIONE_CHIUSURA_GALLERIA = "assets/img/gal_chiusura_provvisoria.webp";   // 4:5: per ora un ritaglio del disegno, sul foro
@@ -5260,7 +5322,10 @@ const illuChiusuraGalleria=document.getElementById('illuChiusuraGalleria'), mapp
 illuChiusuraTorre.style.backgroundImage=`url("${ILLUSTRAZIONE_CHIUSURA_TORRE}")`;
 illuChiusuraTorre.style.backgroundSize='cover'; illuChiusuraTorre.style.backgroundPosition='center';
 if(ILLUSTRAZIONE_ARRIVO_GALLERIA){ illuGalleria.style.backgroundImage=`url("${ILLUSTRAZIONE_ARRIVO_GALLERIA}")`; illuGalleria.style.backgroundSize='cover'; illuGalleria.style.backgroundPosition='center'; }
-else{ illuGalleria.style.backgroundImage=`url("${SFONDO_GALLERIA}")`; illuGalleria.style.backgroundSize='cover'; illuGalleria.style.backgroundPosition='7% center'; }
+else{   /* 13 dic: primo piano su Thoth, il secondo Hunefer e Horus (figure giuste): le due figure sbagliate restano fuori */
+  illuGalleria.style.backgroundImage=`url("${SFONDO_GALLERIA}")`;
+  illuGalleria.style.backgroundSize=RITAGLIO_ARRIVO_GALLERIA.zoom; illuGalleria.style.backgroundPosition=RITAGLIO_ARRIVO_GALLERIA.pos;
+  illuGalleria.classList.add('arrivo-gal-zoom'); }
 /* la parete è 16:9 e la doppia pagina 16:10: si taglia un filo ai lati invece di schiacciarla */
 function doppiaGalleria(src){
   galleriaSx.style.backgroundImage=galleriaDx.style.backgroundImage=`url("${src}")`;
@@ -5270,6 +5335,24 @@ function doppiaGalleria(src){
 doppiaGalleria(SFONDO_GALLERIA);
 illuChiusuraGalleria.style.backgroundImage=`url("${ILLUSTRAZIONE_CHIUSURA_GALLERIA}")`;
 illuChiusuraGalleria.style.backgroundSize='cover'; illuChiusuraGalleria.style.backgroundPosition='center';
+/* 13 dic: le tavole composte dal gioco hanno il bordo sfumato ad acquerello, come le tavole vere di Gemini.
+   Il disegno passa in un livello sotto, mascherato; la pagina resta color carta. */
+const BORDO_ACQUERELLO = "assets/img/bordo_acquerello.webp";
+function sfumaBordi(el){
+  const cs=getComputedStyle(el), f=document.createElement('div');
+  f.className='fondo-sfumato';
+  f.style.backgroundImage=cs.backgroundImage; f.style.backgroundSize=cs.backgroundSize; f.style.backgroundPosition=cs.backgroundPosition;
+  /* anche gli sticker (elfi, Mamma Natale, Timbro, Cannella…) fanno parte della tavola: stanno nello stesso livello mascherato */
+  const comp=document.createElement('div'); comp.className='composizione-sfumata';
+  comp.style.webkitMaskImage=comp.style.maskImage=`url("${BORDO_ACQUERELLO}")`;
+  comp.appendChild(f);
+  [...el.children].forEach(c=>{ if(!c.matches('.corner,.shade,canvas.velo')) comp.appendChild(c); });
+  el.insertBefore(comp,el.querySelector('canvas.velo')?.nextSibling||el.firstChild);
+  el.style.backgroundImage=''; el.classList.add('con-bordo-sfumato');
+}
+[[ILLUSTRAZIONE_RITORNO,illuRitorno],[ILLUSTRAZIONE_CHIUSURA_POSTA,illuChiusura],[ILLUSTRAZIONE_CHIUSURA_FORNO,illuChiusuraForno],
+ [ILLUSTRAZIONE_ARRIVO_GALLERIA,illuGalleria],[ILLUSTRAZIONE_CHIUSURA_GALLERIA.includes('provvisoria')?'':'vera',illuChiusuraGalleria]]
+  .forEach(([vera,el])=>{ if(!vera) sfumaBordi(el); });
 mappa5Sx.style.backgroundImage=mappa5Dx.style.backgroundImage=`url("${MAPPA_APERTA}")`;
 const veloChiusuraTorre=preparaVelo(illuChiusuraTorre), veloGalleria=preparaVelo(illuGalleria);
 const veloGalleriaSx=preparaVelo(galleriaSx), veloGalleriaDx=preparaVelo(galleriaDx);
@@ -7088,9 +7171,23 @@ fogli[33].addEventListener('click',()=>{
   setTimeout(()=>rivela(veloFinale),900);
   setTimeout(()=>scrivi(testoT,document.getElementById('fregioT'),()=>{
     stato='fine';
-    next.textContent = salvo ? 'Fine. Buon Natale!' : 'Il Natale è perduto… Chiama il prof!';
+    if(salvo){ document.getElementById('angoloChiudi').classList.add('on'); stato='fineSalvo'; return; }
+    next.textContent = 'Il Natale è perduto… Chiama il prof!';
     next.classList.add('on');
   }),1500);
+});
+
+/* 13 dic: toccando l'ultima pagina il libro si chiude; sulla quarta di copertina il biglietto dell'Autore: Babbo Natale */
+fogli[34].addEventListener('click',()=>{
+  if(stato!=='fineSalvo') return;
+  stato='chiuso-fine';
+  document.getElementById('angoloChiudi').classList.remove('on');
+  document.getElementById('autoreRiga1').textContent=
+    "la risposta era sì: hai letto la mia storia fino in fondo! Tu e "+investigatore+" avete riportato a casa le mie renne appena in tempo.";
+  gira(34);
+  setTimeout(()=>{ book.classList.remove('open'); book.classList.add('chiusoRetro'); },1300);
+  setTimeout(()=>{ document.getElementById('bigliettoAutore').classList.add('on'); },3100);
+  setTimeout(()=>{ next.textContent='Fine. Buon Natale!'; next.classList.add('on'); },4600);
 });
 
 /* ---------- la scena del covo ---------- */
