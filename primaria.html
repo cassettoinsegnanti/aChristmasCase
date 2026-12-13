@@ -552,6 +552,23 @@
   .riga-ric .espr.rimando{font-family:'Dancing Script',cursive;font-weight:700;white-space:nowrap}
   .problema-ric{margin-top:2%;font-family:'Dancing Script',cursive;font-weight:700;font-size:min(2.5vh,1.9vw);line-height:1.3;color:#2a6a2a;transform:rotate(-1deg)}
   .impasto-riga{display:flex;align-items:center;justify-content:center;gap:3vw}
+  /* PRIMARIA: il corsivo legato è più largo, quindi sulla ricetta niente gradi di difficoltà (andavano a capo)
+     e il problema della farina un po' più piccolo, così resta dentro il foglio */
+  .riga-ric .livello{display:none}
+  .impasto-foglio .ricetta-grande .riga-ric{font-size:4.1cqw;gap:0 .3em}
+  .impasto-foglio .riga-ric .ing{margin-right:.15em}
+  .impasto-foglio .riga-ric .qta{width:3.2em}
+  /* PRIMARIA: l'elenco di Trottola si rilegge sul bancone dei pacchi */
+  .elenco-trottola{background:#fbf3dc;background-image:var(--grain);border:.2vh solid #b8995f;border-radius:.8vh;padding:1vh 1vw;margin:0 0 1.2vh;
+    box-shadow:0 .5vh 1.2vh rgba(0,0,0,.2);transform:rotate(-.6deg)}
+  .elenco-trottola h4{margin:0 0 .5vh}
+  .elenco-trottola p{margin:.3vh 0;font-family:'Dancing Script',cursive;font-weight:700;font-size:min(2.5vh,1.8vw);line-height:1.3;color:#3a2313}
+  /* le misure seguono la larghezza del foglio (cqw), così l'impaginazione è la stessa su ogni schermo */
+  .ricetta-grande{container-type:inline-size}
+  .ricetta-grande .testo-ric h5{font-size:5.4cqw}
+  .ricetta-grande .riga-ric{font-size:4.5cqw}
+  .problema-ric{font-size:4.1cqw;line-height:1.3;margin-top:2%}
+  .biglietto-farina{font-size:min(2.35vh,1.75vw);line-height:1.28}
   .impasto-foglio .riga-ric .livello{display:none}   /* i gradi si leggono sulla ricetta in cucina; qui servirebbe solo spazio */
   .impasto-foglio .riga-ric{font-size:min(2.4vh,1.8vw)}
   .biglietto-farina{flex:0 1 min(24vw,34vh);background:#fbf3dc;background-image:var(--grain);border:.25vh solid #b8995f;border-radius:.8vh;padding:1.6vh 1.2vw;
@@ -1964,7 +1981,7 @@
     <div class="smista-foglio">
       <div class="smista-testa"><h3>Bancone dei pacchi</h3><div class="smista-aiuto" id="pacchiAiuto"></div></div>
       <div class="smista-corpo">
-        <div class="mucchio-pezzi mucchio-regali" id="mucchioRegali"><h4>Regali sul bancone</h4><div class="regali-griglia" id="regaliSulBanco"></div></div>
+        <div class="mucchio-pezzi mucchio-regali" id="mucchioRegali"><div class="elenco-trottola" id="elencoTrottola"></div><h4>Regali sul bancone</h4><div class="regali-griglia" id="regaliSulBanco"></div></div>
         <div class="scatole" id="scatole"></div>
       </div>
       <div class="smista-piede"><button id="pacchiChiudi">↩ Torna a cercare</button><button id="spedisci" disabled>Spedisci i pacchi</button></div>
@@ -4799,7 +4816,7 @@ function ritaglioForno(x,y,w,h,nota){
 }
 function cartaRicetta(r,conCampi){
   const righe = r.giusta
-    ? RICETTA_ZENZERO.righe.map((x,i)=>`<div class="riga-ric"><span class="ing">${x.ing}:</span><span class="espr${x.problema?' rimando':''}">${x.problema?(conCampi?'il problema di Bruscolo →':'leggi qui sotto ↓'):x.espr}</span>${conCampi
+    ? RICETTA_ZENZERO.righe.map((x,i)=>`<div class="riga-ric"><span class="ing">${x.ing}:</span><span class="espr${x.problema?' rimando':''}">${x.problema?(conCampi?'il problema →':'leggi qui sotto ↓'):x.espr}</span>${conCampi
         ? `<span class="uguale">=</span><input class="qta" inputmode="numeric" pattern="[0-9]*" maxlength="4" data-i="${i}" value="${quantita[i]}" aria-label="${x.ing}">`
         : ''}<span class="unita">${x.unita}</span><span class="livello">${x.livello}</span></div>`).join('')
     : r.righe.map(t=>`<div class="riga-ric"><span>${t}</span></div>`).join('');
@@ -5265,7 +5282,12 @@ function trappolaNegozio(t,d){
 
 /* ---------- il bancone dei pacchi ---------- */
 function doveRegalo(id){ return inScatola.indexOf(id); }
+function scriviElencoTrottola(){
+  const e=document.getElementById('elencoTrottola'); if(!e) return;
+  e.innerHTML='<h4>L\'elenco di Trottola</h4>'+DESCRIZIONI_REGALI.map(t=>`<p>${t}</p>`).join('');
+}
 function apriPacchi(){
+  scriviElencoTrottola();
   if(!libero||fine5) return;
   libero=false; regaloInMano=null; nomeAperto=-1; pacchiBtn.classList.remove('pronto'); disegnaPacchi(); pacchi.classList.add('on');
 }
