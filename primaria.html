@@ -8,8 +8,10 @@
 @font-face{font-family:'UnifrakturMaguntia';font-style:normal;font-weight:400;font-display:block;src:url(assets/font/UnifrakturMaguntia400.woff2) format('woff2')}
 @font-face{font-family:'IM Fell English';font-style:normal;font-weight:400;font-display:block;src:url(assets/font/IMFellEnglish400.woff2) format('woff2')}
 @font-face{font-family:'IM Fell English';font-style:italic;font-weight:400;font-display:block;src:url(assets/font/IMFellEnglish400i.woff2) format('woff2')}
-@font-face{font-family:'Dancing Script';font-style:normal;font-weight:400;font-display:block;src:url(assets/font/DancingScript400.woff2) format('woff2')}
-@font-face{font-family:'Dancing Script';font-style:normal;font-weight:700;font-display:block;src:url(assets/font/DancingScript700.woff2) format('woff2')}
+/* PRIMARIA (13 dic): al posto di Dancing Script il corsivo della scuola italiana, Playwrite IT Trad (Google, licenza OFL):
+   lettere legate come quelle che imparano a scuola, più leggibile per i bambini. Si chiama ancora 'Dancing Script' così vale ovunque nel gioco; size-adjust lo stringe un po'. */
+@font-face{font-family:'Dancing Script';font-style:normal;font-weight:400;font-display:block;size-adjust:84%;src:url(assets/font/PlaywriteITTrad300.woff2) format('woff2')}
+@font-face{font-family:'Dancing Script';font-style:normal;font-weight:700;font-display:block;size-adjust:84%;src:url(assets/font/PlaywriteITTrad400.woff2) format('woff2')}
 @font-face{font-family:'Caveat';font-style:normal;font-weight:600;font-display:block;src:url(assets/font/Caveat600.woff2) format('woff2')}
   :root{
     --ink:#3a2313;
@@ -186,6 +188,11 @@
     text-align:left;
   }
   .story p{margin-bottom:2cqw}
+  .avviso-lettura{position:fixed;left:50%;bottom:2.5vh;transform:translateX(-50%);z-index:50;pointer-events:none;opacity:0;transition:opacity .6s;
+    font-family:'IM Fell English',serif;font-style:italic;font-size:clamp(14px,2.4vh,22px);color:#f5e2b0;background:rgba(30,18,10,.72);
+    padding:.35em 1em;border-radius:1em;border:1px solid rgba(245,226,176,.4)}
+  body.lettura-pronta .avviso-lettura{opacity:1;animation:respiroAvviso 2.4s ease-in-out infinite 1s}
+  @keyframes respiroAvviso{0%,100%{opacity:1}50%{opacity:.55}}
   .dropcap{
     float:left;font-family:'UnifrakturMaguntia','IM Fell English',serif;font-size:10cqw;line-height:.8;
     color:var(--red);margin:.5cqw 1cqw 0 0;
@@ -194,7 +201,7 @@
   /* ---------- INCHIOSTRO DA CALAMAIO ----------
      Il filtro #inchiostro rende i bordi irregolari e un po' sbavati;
      ogni lettera compare bagnata (scura e gonfia) e poi "si asciuga". */
-  .story{filter:url(#inchiostro)}
+  .story{filter:none;word-spacing:.18em;line-height:1.45}   /* PRIMARIA: niente sbavatura d'inchiostro, che rende il corsivo meno leggibile */
   .wd{white-space:nowrap}
   .l{opacity:0;color:#0d0703}
   .l.on{animation:pennino 1.6s ease-out forwards}
@@ -447,6 +454,7 @@
   .cartaccia.polvere::after{content:"";position:absolute;left:-60%;right:-60%;bottom:20%;height:180%;border-radius:50%;pointer-events:none;
     background:radial-gradient(closest-side,rgba(90,150,60,.85),rgba(90,150,60,.35) 60%,transparent);animation:sbuffo 1.6s ease-out forwards}
   @keyframes sbuffo{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.6);opacity:0}}
+  .vola-via{position:fixed;z-index:9000;pointer-events:none;object-fit:contain;transition:transform .6s,opacity .6s}
   .frammento.preso{transition:transform .6s,opacity .6s;opacity:0;transform:translateX(-50%) translateY(-6vh) scale(1.6)!important}
   .gatto{transition:left 1s ease-in-out,bottom 1s ease-in-out,width 1s}
   .postino{position:absolute;transform:translateX(-50%) scaleX(-1);transform-origin:50% 100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -589,8 +597,10 @@
   .scatola .dentro.libero-sel{border-color:#a5492e;background-color:rgba(165,73,46,.08)}
   .scatola .dentro img{position:relative;max-width:82%;max-height:70%;filter:drop-shadow(0 .4vh .6vh rgba(40,20,5,.45))}
   .scatola .dentro .vuoto{position:absolute;bottom:.6vh;left:0;right:0;text-align:center;font-family:'IM Fell English',serif;font-style:italic;color:#8a6a40;font-size:clamp(12px,1.9vh,17px)}
-  .etichetta{position:relative;width:min(100%,22vh);aspect-ratio:437/500;background:url("assets/img/neg_biglietto.webp") center/contain no-repeat;cursor:pointer;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:14%;box-sizing:border-box;transform:rotate(-4deg)}
+  /* 13 dic: il biglietto è il cartellino natalizio del prof (quello del «Girami» della torre, senza scritta) */
+  .etichetta{position:relative;width:min(100%,19vh);aspect-ratio:600/800;background:url("assets/img/neg_biglietto_natale.webp") center/contain no-repeat;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18% 14% 8%;box-sizing:border-box;transform:rotate(-4deg);
+    filter:drop-shadow(0 .4vh .5vh rgba(40,20,5,.35))}
   .etichetta .nome{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(18px,3.6vh,34px);color:#a5281a;line-height:1}
   .etichetta .ind{font-family:'IM Fell English',serif;font-style:italic;font-size:clamp(10px,1.5vh,14px);color:#6a4a2a;text-align:center;line-height:1.2;margin-top:.4vh}
   .etichetta .chiedi{font-family:'IM Fell English',serif;font-style:italic;font-size:clamp(12px,1.9vh,17px);color:#8a6a40;text-align:center}
@@ -602,8 +612,8 @@
   .pacchi-pronti{display:flex;gap:3vw;align-items:flex-end}
   .pacchi-pronti .pp{position:relative;width:min(24vw,34vh)}
   .pacchi-pronti .pp>img{width:100%;display:block;filter:drop-shadow(0 1.5vh 3vh rgba(0,0,0,.55))}
-  .pacchi-pronti .pp .tag{position:absolute;right:-12%;bottom:4%;width:46%;aspect-ratio:437/500;background:url("assets/img/neg_biglietto.webp") center/contain no-repeat;
-    transform:rotate(12deg);display:flex;align-items:center;justify-content:center;padding-top:14%;box-sizing:border-box;
+  .pacchi-pronti .pp .tag{position:absolute;right:-10%;bottom:4%;width:38%;aspect-ratio:600/800;background:url("assets/img/neg_biglietto_natale.webp") center/contain no-repeat;
+    transform:rotate(12deg);display:flex;align-items:center;justify-content:center;padding:16% 12% 6%;box-sizing:border-box;filter:drop-shadow(0 .4vh .5vh rgba(40,20,5,.35));
     font-family:'Dancing Script',cursive;font-weight:700;font-size:min(3.4vh,2.4vw);color:#a5281a}
   .chi-trottola{position:absolute;left:44%;bottom:2%;height:34%;z-index:2;pointer-events:none;filter:drop-shadow(0 .5cqw .7cqw rgba(0,0,0,.4))}
   .chi-elfo.chi-elfo-negozio{left:76%;bottom:3%;height:33%}
@@ -2179,15 +2189,49 @@ function adatta(story){
   let fs=3.3;
   story.style.fontSize=fs+'cqw';
   const spazio=()=>pagina.clientHeight-parseFloat(getComputedStyle(pagina).paddingTop)-parseFloat(getComputedStyle(pagina).paddingBottom)-fregio.offsetHeight-8-((pagina.querySelector('.capitolo')||{offsetHeight:0}).offsetHeight);
-  while(story.offsetHeight>spazio() && fs>2){ fs-=0.1; story.style.fontSize=fs.toFixed(1)+'cqw'; }
+  /* PRIMARIA: il corsivo legato ha lettere più grandi, quindi il testo può scendere fino a 1.4 */
+  while(story.offsetHeight>spazio() && fs>1.4){ fs-=0.1; story.style.fontSize=fs.toFixed(1)+'cqw'; }
 }
 function adattaTutto(){ adatta(document.getElementById('testoA')); adatta(document.getElementById('testoB')); }
 document.fonts.ready.then(adattaTutto);
+/* PRIMARIA: il corsivo nuovo si carica subito, così le pagine si misurano già con le sue lettere */
+['400','700'].forEach(w=>document.fonts.load(w+" 20px 'Dancing Script'").then(adattaTutto).catch(()=>{}));
 window.addEventListener('resize',()=>setTimeout(adattaTutto,50));
 
 let timers=[], scritturaInCorso=null;
+/* 13 dic: lente di lettura. Mentre il pennino scrive, il libro si avvicina finché la pagina col racconto riempie
+   lo schermo; finita la scrittura, un tocco lo riporta alla vista intera (e allora si vede l'angolo per voltare). */
+let lettura=false;
+const avvisoLettura=document.createElement('div'); avvisoLettura.className='avviso-lettura'; avvisoLettura.textContent='Tocca per vedere tutta la pagina';
+document.body.appendChild(avvisoLettura);
+function zoomLettura(story){
+  const pag=story.closest('.text-page')||story.parentElement, sc=document.getElementById('scene');
+  if(!pag) return;
+  sc.style.transition='none'; sc.style.transform='';
+  const r=pag.getBoundingClientRect(), s0=sc.getBoundingClientRect();
+  const vw=innerWidth, vh=innerHeight, k=Math.min(vw*.96/r.width, vh*.95/r.height, 2.4);
+  if(k<1.12) return;
+  /* come tuffati: origine al centro della scena */
+  const cx=r.left+r.width/2, cy=r.top+r.height/2, scx=s0.left+s0.width/2, scy=s0.top+s0.height/2;
+  const tx=vw/2-scx-k*(cx-scx), ty=vh/2-scy-k*(cy-scy);
+  void sc.offsetWidth;
+  sc.style.transition='transform 1.3s cubic-bezier(.5,.05,.3,1)';
+  sc.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;
+  lettura=true; document.body.classList.add('in-lettura');
+}
+function fineLettura(){
+  if(!lettura) return;
+  lettura=false; document.body.classList.remove('in-lettura','lettura-pronta');
+  const sc=document.getElementById('scene'); sc.style.transform='';
+  setTimeout(()=>{ if(!lettura) sc.style.transition=''; },1400);
+}
+/* finita la scrittura, il primo tocco serve solo a tornare alla vista intera */
+document.addEventListener('click',e=>{
+  if(lettura && !scritturaInCorso && !(e.target.closest && e.target.closest('#tastoSchermo'))){ e.stopPropagation(); e.preventDefault(); fineLettura(); }
+},true);
 function scrivi(testo,fregio,poi){
   scritturaInCorso={testo,fregio,poi};
+  if(testo.lettere[0]) zoomLettura(testo.lettere[0].el.closest('.story')||testo.lettere[0].el.parentElement);
   testo.lettere.forEach(l=>timers.push(setTimeout(()=>l.el.classList.add('on'),l.at)));
   timers.push(setTimeout(completaScrittura,testo.durata+1200));
 }
@@ -2198,6 +2242,7 @@ function completaScrittura(){
   timers.forEach(clearTimeout);timers=[];
   testo.lettere.forEach(l=>l.el.classList.add('on'));
   fregio.classList.add('on');
+  if(lettura) document.body.classList.add('lettura-pronta');
   poi();
 }
 
@@ -2232,6 +2277,7 @@ function inVolo(i){
   timerVolo[i]=setTimeout(()=>fogli[i].classList.remove('inVolo'),1600);
 }
 function gira(i){
+  fineLettura();
   inVolo(i);
   girati[i]=true;
   fogli[i].classList.add('turning');
@@ -3558,6 +3604,7 @@ function scriviRitorno(ritardo){
 /* volta un foglio di colpo, senza animazione (serve quando il libro è nascosto dalla scena) */
 /* volta indietro una pagina (con l'animazione), per tornare all'inizio di un capitolo dopo un errore */
 function giraIndietro(i){
+  fineLettura();
   inVolo(i);
   girati[i]=false;
   fogli[i].classList.add('turning');
@@ -3565,6 +3612,7 @@ function giraIndietro(i){
   aggiornaFogli();
 }
 function giraSubito(i){
+  fineLettura();
   const f=fogli[i]; f.style.transition='none';
   girati[i]=true; aggiornaFogli(); void f.offsetWidth;
   setTimeout(()=>{ f.style.transition=''; },50);
@@ -4211,11 +4259,22 @@ function preparaPosta(){
 }
 
 function aggiornaContatore(){ contaPezzi.textContent=trovati.length+'/12'; }
+/* 13 dic: un oggetto raccolto non vola più dentro la scena (su alcuni tablet, mentre si animava, per un attimo
+   sparivano lo sfondo e le cartacce e si vedevano i pezzi nascosti): si toglie subito e vola una sua copia fuori dalla scena */
+function volaVia(d,scala){
+  const r=d.getBoundingClientRect(), im=d.querySelector('img'); d.remove();
+  if(!im || !r.width) return;
+  const c=document.createElement('img'); c.src=im.src; c.className='vola-via';
+  Object.assign(c.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+  document.body.appendChild(c);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ c.style.transform=`translateY(-6vh) scale(${scala})`; c.style.opacity='0'; }));
+  setTimeout(()=>c.remove(),700);
+}
 function prendiPezzo(n,d){
   if(!libero||fine3) return;
   if(trovati.includes(n.p)) return;
   trovati.push(n.p); aggiornaContatore();
-  d.classList.add('preso'); setTimeout(()=>d.remove(),650);
+  volaVia(d,1.6);
   bancoBtn.classList.remove('lampeggia'); void bancoBtn.offsetWidth; bancoBtn.classList.add('lampeggia');
   setTimeout(()=>bancoBtn.classList.remove('lampeggia'),2600);
   if(trovati.length===12){ dici([pensiero('tuttiTrovati'), timbro('indica',"Tutti e dodici! Bravissimo! Ora tocca il «Banco di smistamento», qui in alto a destra, e rimetti ogni pezzo nella sua busta. E mi raccomando, leggi con attenzione.")]); bancoBtn.classList.add('pronto'); return; }
@@ -5149,7 +5208,7 @@ function aggiornaContaRegali(){ contaRegali.textContent=regaliTrovati.length; }
 function prendiRegalo(id,d){
   if(regaliTrovati.includes(id)) return;
   regaliTrovati.push(id); aggiornaContaRegali();
-  d.classList.add('preso'); setTimeout(()=>d.remove(),650);
+  volaVia(d,1.3);
   pacchiBtn.classList.remove('lampeggia'); void pacchiBtn.offsetWidth; pacchiBtn.classList.add('lampeggia');
   setTimeout(()=>pacchiBtn.classList.remove('lampeggia'),2600);
   if(regaliTrovati.length===3 && !avvisoBancone){
@@ -5753,7 +5812,7 @@ function preparaGalleria(){
     d.innerHTML=`<img src="${IMG_GAL.biglietto}" alt="Un biglietto in inchiostro verde" style="rotate:${B.r}deg">`;
     d.addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine7) return;
       osserva(`<img class="gal-biglietto-grande" src="${IMG_GAL.biglietto}" alt="">`,
-        [{pensa:true,testo:"Il biglietto di Bruscolo, in inchiostro verde. Si legge appena: «Due ritocchi, e questa parete non si apre più! B.» Allora qualcosa, su questa pittura, è stato cambiato…"}]); });
+        [{pensa:true,testo:"Il biglietto di Bruscolo, in inchiostro verde. Si legge appena: «Due ritocchi, e questa parete non si apre più! B.» Due ritocchi… Bruscolo ha sbagliato apposta due figure! Se le trovo e le ridipingo, forse la parete mi lascia passare."}]); });
     contZone.appendChild(d); }
   /* trappola: lo scarabeo d'oro, luccicante e troppo invitante */
   { const B=SCARABEO_GAL, d=document.createElement('div'); d.className='oggetto gal-trappola scarabeo';
@@ -6212,8 +6271,8 @@ function entraNellaGalleria(){
   setTimeout(()=>dici([
     {testo:"In fondo alla scala si apriva una galleria dalle pareti dipinte, illuminata da due lampade a olio. Una tomba egizia, nel cuore del Polo Nord!"},
     pensiero('ingresso7'),
-    {testo:"Sulla parete c'era una grande pittura: il giudizio di Hunefer, il viaggio di un defunto verso l'aldilà. Ma qua e là la vernice luccicava ancora. E per terra, accanto a un barattolo di vernice, c'era un biglietto scritto in inchiostro verde: «Due ritocchi, e questa parete non si apre più! B.»"},
-    {pensa:true,testo:"Due ritocchi… Bruscolo ha sbagliato apposta due figure! Gli antichi pittori egizi seguivano regole precise: se trovo le figure sbagliate e le ridipingo, forse la parete mi lascia passare."},
+    {testo:"Sulla parete c'era una grande pittura: il giudizio di Hunefer, il viaggio di un defunto verso l'aldilà. Ma qua e là la vernice luccicava ancora, come se qualcuno l'avesse appena ritoccata. E per terra, accanto a un barattolo di vernice, c'era un biglietto scritto in inchiostro verde."},
+    {pensa:true,testo:"Vernice fresca… e un biglietto di Bruscolo. Gli antichi pittori egizi seguivano regole precise: se qualcuno ha cambiato questa pittura, devo scoprire dove. Prima però leggo quel biglietto."},
     {testo:"Tocca le figure della parete: se una ti sembra sbagliata, segnala e scegli che cosa non va. Quando hai segnato le due figure, tocca «Ridipingi la parete» in alto a destra: il controllo si fa solo alla fine."}
   ]),1100);
 }
@@ -6942,7 +7001,7 @@ Object.assign(COMMENTI,{
     sorridente:"Ce l'ho fatta! La porta del covo di Bruscolo!",
     musone:"Una porta verde tra le radici. Elegante, per essere la tana di un dispettoso.",
     goloso:"Una porticina tra le radici… e da dentro arriva un profumo di biscotti allo zenzero. Ti ho trovato, Bruscolo!",
-    secchione:"Nord trovato, passi contati, porta trovata. La geografia non sbaglia mai."}
+    secchione:"Quattro indovinelli, quattro risposte giuste, una porta trovata. Spiffero sarebbe fiero di me."}   // PRIMARIA
 });
 
 /* ---------- la griglia in prospettiva ---------- */
@@ -8051,6 +8110,7 @@ function entraNelCovo(){
   .tasto-schermo:hover{opacity:1;transform:scale(1.08)}
   .tasto-schermo svg{width:55%;height:55%;display:block}
   .tasto-schermo .riduci{display:none}
+  body:has(#stalla.on) .tasto-schermo{display:none}   /* dentro le scene in alto a destra ci sono i pulsanti delle prove */
   .tasto-schermo.attivo .allarga{display:none}
   .tasto-schermo.attivo .riduci{display:block}
 </style>
