@@ -8043,5 +8043,42 @@ function entraNelCovo(){
 }
 
 </script>
+<!-- 13 dic: tasto per lo schermo intero (in alto a destra, sopra tutte le scene; sparisce dove il browser non lo consente, come su iPhone) -->
+<style>
+  .tasto-schermo{position:fixed;right:1.2vw;top:1.2vw;z-index:10000;width:clamp(34px,3.4vw,46px);height:clamp(34px,3.4vw,46px);
+    padding:0;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    background:rgba(30,18,10,.55);color:#f5e2b0;border:1px solid rgba(245,226,176,.4);opacity:.75;transition:opacity .2s,transform .2s}
+  .tasto-schermo:hover{opacity:1;transform:scale(1.08)}
+  .tasto-schermo svg{width:55%;height:55%;display:block}
+  .tasto-schermo .riduci{display:none}
+  .tasto-schermo.attivo .allarga{display:none}
+  .tasto-schermo.attivo .riduci{display:block}
+</style>
+<button class="tasto-schermo" id="tastoSchermo" type="button" title="Schermo intero" aria-label="Schermo intero">
+  <svg class="allarga" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  <svg class="riduci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+</button>
+<script>
+(function(){
+  const t=document.getElementById('tastoSchermo'), d=document, el=d.documentElement;
+  const entra=el.requestFullscreen||el.webkitRequestFullscreen;
+  const esci=d.exitFullscreen||d.webkitExitFullscreen;
+  const attuale=()=>d.fullscreenElement||d.webkitFullscreenElement;
+  if(!entra){ t.remove(); return; }
+  function aggiorna(){
+    const on=!!attuale(); t.classList.toggle('attivo',on);
+    const s=on?'Esci dallo schermo intero':'Schermo intero'; t.title=s; t.setAttribute('aria-label',s);
+  }
+  // il tocco sul tasto non deve arrivare al gioco (niente pagine girate o oggetti cliccati per sbaglio)
+  ['pointerdown','mousedown','touchstart'].forEach(ev=>t.addEventListener(ev,e=>e.stopPropagation()));
+  t.addEventListener('click',e=>{
+    e.preventDefault(); e.stopPropagation();
+    try{ if(attuale()) esci.call(d); else { const p=entra.call(el); if(p&&p.catch) p.catch(()=>{}); } }catch(_){}
+    t.blur();
+  });
+  d.addEventListener('fullscreenchange',aggiorna); d.addEventListener('webkitfullscreenchange',aggiorna);
+  aggiorna();
+})();
+</script>
 </body>
 </html>
