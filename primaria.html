@@ -932,6 +932,13 @@
   #taccuino .tac-note{font-family:'Dancing Script',cursive;font-weight:700;letter-spacing:.04em}
   #taccuino.nuova{animation:tacNuova 1.4s ease-out}
   @keyframes tacNuova{0%{transform:scale(1)}30%{transform:scale(1.35);color:#b0301e}100%{transform:scale(1)}}
+  .nota-premio{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);z-index:9998;pointer-events:none;display:flex;flex-direction:column;align-items:center;
+    padding:1.6vh 5vh 2.2vh;border-radius:2vh;background:rgba(255,244,218,.95);border:.35vh solid #b8892f;box-shadow:0 1.5vh 4vh rgba(40,20,5,.45),0 0 4vh rgba(255,220,140,.7);
+    animation:npEntra .5s cubic-bezier(.3,1.5,.5,1) forwards;transition:opacity .5s}
+  .nota-premio.via{opacity:0}
+  .nota-premio .np-nota{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(40px,10vh,110px);color:#7a2a14;line-height:1;text-shadow:0 0 .5em rgba(255,230,160,.95)}
+  .nota-premio .np-scritta{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(18px,3.4vh,34px);color:#4a2a12;margin-top:.3em;white-space:nowrap}
+  @keyframes npEntra{to{transform:translate(-50%,-50%) scale(1)}}
   .nota-vola{position:fixed;z-index:9999;pointer-events:none;font-family:'Dancing Script',cursive;font-weight:700;
     font-size:clamp(26px,6vh,64px);color:#7a2a14;text-shadow:0 0 .6em rgba(255,230,160,.95);
     transition:left 1.3s cubic-bezier(.5,0,.3,1),top 1.3s cubic-bezier(.5,0,.3,1),font-size 1.3s,opacity .4s 1.2s}
@@ -3119,6 +3126,20 @@ const scelteS=document.getElementById('scelteS'), opzioniS=document.getElementBy
 const hud=document.getElementById('hud'), orologio=document.getElementById('orologio'), contaErrori=document.getElementById('contaErrori');
 /* PRIMARIA: le note si salvano da sole nel taccuino appena si trovano (tranne quella del covo) */
 const ORDINE_NOTE = ['stalla','biblioteca','posta','forno','negozio','torre','faraone','bosco'];
+/* 13 dic, sera: alla primaria le note non si cercano più: ogni tappa superata regala la sua nota,
+   che vola nel taccuino. Nelle scene non c'è più nessuna nota nascosta (resta solo la nona, nel covo).
+   false = si torna alle note nascoste da cercare. */
+const NOTE_IN_PREMIO = true;
+function premioNota(id){
+  if(!NOTE_IN_PREMIO || noteSalvate[id]) return;
+  /* prima la nota compare grande al centro, con una scritta; poi vola nel taccuino */
+  const nome=TAPPE_FINALE.find(t=>t.id===id).nota;
+  const c=document.createElement('div'); c.className='nota-premio'; c.innerHTML=`<span class="np-nota">♪ ${nome}</span><span class="np-scritta">Hai conquistato una nota!</span>`;
+  document.body.appendChild(c);
+  try{ ticTorre(.4); }catch(_){}
+  setTimeout(()=>{ c.classList.add('via'); salvaNota(id); },1700);
+  setTimeout(()=>c.remove(),2300);
+}
 const noteSalvate = {};
 function aggiornaTaccuino(){
   const el=document.querySelector('#taccuino .tac-note'); if(!el) return;
@@ -3367,6 +3388,7 @@ function svgFoglioStalla(){
   return `<svg class="foglio-note" viewBox="0 0 700 532" aria-label="Un pezzo di spartito: una nota sola, e sotto tutte le note da DO a DO con i loro nomi">${g}</svg>`;
 }
 function osservaNota(){
+  if(NOTE_IN_PREMIO){ dici([{pensa:true,testo:"Fieno morbido e profumato. Niente di strano, qui."}]); return; }
   salvaNota('stalla');
   osserva(`<div class="foglio"><img src="${IMG_STALLA.foglietto}" alt="Foglietto di spartito">${svgFoglioStalla()}</div>`,
           [pensiero('fienoNota')]);
@@ -3508,7 +3530,7 @@ function entraNellaStalla(){
 /* ---------- enigma risolto: si torna al libro ---------- */
 function smascherato(){
   finita=true;
-  window.TEMPI.stalla={secondi:Math.floor((Date.now()-inizioTappa)/1000), errori};
+  window.TEMPI.stalla={secondi:Math.floor((Date.now()-inizioTappa)/1000), errori}; premioNota('stalla');
   clearInterval(orologioTimer);
   const sp=elTest.spiffero, im=sp.querySelector('img');
   if(IMG_STALLA.spiffero_smascherato) im.src=IMG_STALLA.spiffero_smascherato;
@@ -3935,6 +3957,7 @@ function toccaLibro(o,d){
   if(o.id==='trappola'){ libroTrappola(); return; }
   if(o.id==='miti'){ if(bruciato) return; leggiMito(); return; }
   if(o.id==='musica'){
+    if(NOTE_IN_PREMIO){ osserva(`<div class="aperto"><img src="${IMG_BIBLIO.ap_musica}" alt=""></div>`,[{pensa:true,testo:"Un vecchio libro di musica, pieno di canti di Natale. Bello, ma non è quello che cerco."}]); return; }
     salvaNota('biblioteca');
     osserva(`<div class="aperto"><img src="${IMG_BIBLIO.ap_musica}" alt=""><div class="pergamena"><img src="${IMG_BIBLIO.spartito}" alt="Spartito macchiato"></div></div>`,[pensiero('musica')]);
     return;
@@ -4046,7 +4069,7 @@ function apriSerratura(){
 }
 function bibliotecaRisolta(){
   fine2=true; clearInterval(orologioTimer);
-  window.TEMPI.biblioteca={secondi:Math.floor((Date.now()-inizioTappa)/1000), errori};
+  window.TEMPI.biblioteca={secondi:Math.floor((Date.now()-inizioTappa)/1000), errori}; premioNota('biblioteca');
   const Lt=document.getElementById('lente');
   document.getElementById('grande').innerHTML=`<img src="${IMG_BIBLIO.pergamena}" alt="La mappa del villaggio">`;
   Lt.classList.add('on'); Lt.onclick=e=>{ e.stopPropagation(); avantiS(); };
@@ -4203,6 +4226,9 @@ const CARTACCE = [
   {img:'busta_rossa',      x:56,  y:82,   w:5,   r:-10, trappola:'guantone'},
   {img:'busta_ceralacca',  x:44,  y:96.5, w:5.5, r:8,   trappola:'polvere'}
 ];
+/* 13 dic, sera: alla primaria l'ufficio postale non ha trappole */
+const POSTA_SENZA_TRAPPOLE = true;
+if(POSTA_SENZA_TRAPPOLE) for(let i=CARTACCE.length-1;i>=0;i--) if(CARTACCE[i].trappola) CARTACCE.splice(i,1);
 const GATTO = {dorme:{x:10.5, y:88.5, w:12}, sveglio:{x:27, y:93, w:11}};
 const FRANCOBOLLO = {x:86, y:46.8, w:2.4, r:-10};    // sul pacco del bancone
 const INDIZIO_POSTA = "Un piccolo aiuto: ogni lettera comincia con «Caro Babbo Natale» e finisce con la richiesta del regalo, che comincia con «Per questo». E guarda bene chi scrive: un bambino o una bambina? Un fratello o una sorella?";
@@ -4370,6 +4396,7 @@ function toccaGatto(g){
   setTimeout(()=>dici([{testo:"Il gatto aprì un occhio, si stiracchiò con calma… e se ne andò sul tappeto, offeso."}, pensiero('gatto')]),1100);
 }
 function guardaFrancobollo(){
+  if(NOTE_IN_PREMIO){ dici([{pensa:true,testo:"Un francobollo natalizio attaccato a un pacco. Carino, ma non c'entra con le lettere."}]); return; }
   salvaNota('posta');
   osserva(`<div class="francobollo"><img src="${IMG_POSTA.francobollo}" alt="Francobollo"><svg class="disegno" viewBox="0 0 200 100" aria-label="Una nota musicale">
     ${[0,1,2,3,4].map(k=>`<line x1="12" x2="188" y1="${30+k*10}" y2="${30+k*10}" stroke="#3a2313" stroke-width="1.6"/>`).join('')}
@@ -4472,7 +4499,7 @@ elfoRientroPosta.addEventListener('click',e=>{
 /* ---------- lettere a posto ---------- */
 function postaRisolta(){
   fine3=true; clearInterval(orologioTimer);
-  window.TEMPI.posta={secondi:Math.floor((Date.now()-inizioTappa)/1000), errori};
+  window.TEMPI.posta={secondi:Math.floor((Date.now()-inizioTappa)/1000), errori}; premioNota('posta');
   dici([
     timbro('felice',"Perfette! Ogni pezzo al suo posto, ogni lettera nella sua busta. Babbo Natale sarà contentissimo!"),
     timbro('indica',"Ah, un'ultima cosa. Stanotte, mentre scappava, Bruscolo rideva e gridava: «E adesso tocca ai biscotti!» Chissà che cosa voleva dire…"),
@@ -4509,7 +4536,7 @@ function entraNellUfficioPostale(){
     timbro('indica',"Le ho rimesse a posto quasi tutte, ma tre sono ancora in pezzi: quelle di Sofia, di Matteo e di Chiara. Mancano dodici pezzi, e quel dispettoso li ha nascosti in giro per l'ufficio."),
     timbro('indica',"Trovali tutti e portali al banco di smistamento. Lì rimetti ogni pezzo nella busta giusta e nell'ordine giusto."),
     timbro('preoccupato',"Io le controllo solo quando me le consegni tutte insieme. E fai attenzione: certe lettere si somigliano parecchio…"),
-    timbro('indica',"Ah, un'altra cosa! Bruscolo ha lasciato in giro anche qualche busta trappola. Le buste del nostro ufficio hanno tutte il francobollo: se ne vedi una senza, non toccarla!"),
+    ...(POSTA_SENZA_TRAPPOLE?[]:[timbro('indica',"Ah, un'altra cosa! Bruscolo ha lasciato in giro anche qualche busta trappola. Le buste del nostro ufficio hanno tutte il francobollo: se ne vedi una senza, non toccarla!")]),
     pensiero('ingresso3'),
     {testo:"Guardati intorno e sposta le cartacce per cercare i pezzi. Il banco di smistamento è in alto a destra."}
   ]),1100);
@@ -4803,7 +4830,7 @@ function preparaForno(){
   });
   const dav=document.createElement('div'); dav.className='davanti'; dav.style.clipPath=`polygon(${STROFINACCIO})`; contZone.appendChild(dav);
   /* il foglietto con la nota, sotto il mucchietto di farina del tavolo */
-  FARINE.forEach(f=>{ if(!f.nota) return;
+  FARINE.forEach(f=>{ if(!f.nota||NOTE_IN_PREMIO) return;
     const n=document.createElement('div'); n.className='oggetto piccolo foglietto-nota';
     n.style.left=f.x+'%'; n.style.width=(f.w*.44)+'%'; n.style.bottom=(100-f.y+.8)+'%';
     n.innerHTML=`<img src="${IMG_FORNO.foglietto}" alt="" style="transform:rotate(-8deg)">`;
@@ -4933,7 +4960,7 @@ function soffiaFarina(f,d){
   if(d.classList.contains('soffiata')){ return; }
   d.classList.add('soffiata');
   setTimeout(()=>{ d.style.pointerEvents='none'; },700);
-  if(!f.nota) setTimeout(()=>dici([pensiero('farina')]),700);
+  if(!f.nota||NOTE_IN_PREMIO) setTimeout(()=>dici([pensiero('farina')]),700);
 }
 function guardaNotaForno(){
   salvaNota('forno');
@@ -4946,7 +4973,7 @@ function trappolaPala(){
 }
 function fornoRisolto(L){
   fine4=true; clearInterval(orologioTimer);
-  window.TEMPI.forno={secondi:Math.floor((Date.now()-inizioTappa)/1000), errori};
+  window.TEMPI.forno={secondi:Math.floor((Date.now()-inizioTappa)/1000), errori}; premioNota('forno');
   dici([
     {testo:"Dal forno uscì un profumo meraviglioso: i biscotti erano dorati, croccanti, perfetti!"},
     cannella('felice',"Perfetti! Croccanti fuori e morbidi dentro, proprio come piacciono a Babbo Natale!"),
@@ -5296,6 +5323,7 @@ function suonaFa(){
   }catch(e){}
 }
 function guardaXilofono(){
+  if(NOTE_IN_PREMIO){ suonaFa(); osserva(`<img class="giocattolo-grande" src="${IMG_NEGOZIO.xilofono}" alt="Uno xilofono colorato">`,[{pensa:true,testo:"Uno xilofono colorato. Plin, plon! Ma adesso non ho tempo per suonare."}]); return; }
   salvaNota('negozio');
   suonaFa();
   osserva(`<img class="giocattolo-grande" src="${IMG_NEGOZIO.xilofono}" alt="Uno xilofono con una scritta su un tasto">`,[pensiero('xilofono')]);
@@ -5402,7 +5430,7 @@ function spedisci(){
 }
 function negozioRisolto(){
   fine5=true; clearInterval(orologioTimer);
-  window.TEMPI.negozio={secondi:Math.floor((Date.now()-inizioTappa)/1000), errori};
+  window.TEMPI.negozio={secondi:Math.floor((Date.now()-inizioTappa)/1000), errori}; premioNota('negozio');
   const L=document.getElementById('lente');
   document.getElementById('grande').innerHTML=`<div class="pacchi-pronti">${inScatola.map((id,b)=>
     `<div class="pp"><img src="${IMG_NEGOZIO.pacco_crema}" alt=""><span class="tag">${DESTINATARI[etichette[b]].nome}</span></div>`).join('')}</div>`;
@@ -6044,7 +6072,7 @@ function chiudiVasi(){
 /* ---------- tutto giusto: le suppellettili scivolano via e compare il cunicolo di Bruscolo ---------- */
 function scopriForo(){
   fine7=true; clearInterval(orologioTimer);
-  window.TEMPI.galleria={secondi:Math.floor((Date.now()-inizioTappa)/1000), errori};
+  window.TEMPI.galleria={secondi:Math.floor((Date.now()-inizioTappa)/1000), errori}; premioNota('faraone');
   galleriaBtn.classList.remove('pronto');
   dici([{testo:"L'ultimo coperchio tornò al suo posto. Per un attimo nella camera non si sentì volare una mosca. Poi, dal fondo, arrivò un rumore di pietra che striscia…"}],()=>{
     romboGal(); elPolvere.classList.add('on'); elCopertura.classList.add('via');
@@ -6073,6 +6101,7 @@ function esciDallaGalleria(poi){
 function toccaCoccio(c,d){
   if(!libero||fine7) return;
   if(!c.nota){ d.classList.remove('trema'); void d.offsetWidth; d.classList.add('trema'); dici([{pensa:true,testo:c.testo}]); return; }
+  if(NOTE_IN_PREMIO){ d.classList.remove('trema'); void d.offsetWidth; d.classList.add('trema'); dici([{pensa:true,testo:"Un coccio liscio. Niente di interessante."}]); return; }
   d.classList.add('girato');
   const html=`<div class="coccio-grande"><img src="${IMG_GAL.coccio_nota}" alt="Un coccio con un pentagramma"></div>`;
   salvaNota('faraone');
@@ -6295,7 +6324,7 @@ function controllaGalleria(){
 /* ---------- tutti e due finiti: la parete si apre e c'è subito il cunicolo ---------- */
 function apriPareteP(){
   libero=false; fine7=true; clearInterval(orologioTimer);
-  window.TEMPI.galleria={secondi:Math.floor((Date.now()-inizioTappa)/1000), errori};
+  window.TEMPI.galleria={secondi:Math.floor((Date.now()-inizioTappa)/1000), errori}; premioNota('faraone');
   giustoGal();
   dici([{testo:"Appena l'ultimo pezzo tornò al suo posto, la pittura brillò per un attimo, come se fosse stata appena dipinta."}],()=>{
     Object.values(elToppe).forEach(t=>{ t.style.transition='none'; t.classList.add('on'); });
@@ -6807,6 +6836,7 @@ function leggiRegole(){
 
 /* ---------- il pendolo: sul disco c'è la nota (nessuno la segnala) ---------- */
 function guardaPendolo(){
+  if(NOTE_IN_PREMIO){ dici([{pensa:true,testo:"Il grande disco del pendolo, d'ottone lucido. Fermo, immobile."}]); return; }
   salvaNota('torre');
   ticTorre(.6);
   const html=`<div class="tor-pendolo"><svg class="ritaglio" viewBox="600 515 172 172" preserveAspectRatio="xMidYMid slice">
@@ -6866,7 +6896,7 @@ function caricaTorre(){
 }
 function torreRisolta(){
   fine6=true; clearInterval(orologioTimer);
-  window.TEMPI.torre={secondi:Math.floor((Date.now()-inizioTappa)/1000), errori};
+  window.TEMPI.torre={secondi:Math.floor((Date.now()-inizioTappa)/1000), errori}; premioNota('torre');
   giustoGal(); stallaScena.classList.add('tor-fine');
   let n=0; clearInterval(ticTorreTimer);
   ticTorreTimer=setInterval(()=>{ n++; ticTorre(n%2?.7:.5); if(n%2===0){ const d=SPECULARE?-1:1; angMin=(angMin+d+360)%360; angOre=(angOre+d/12+360)%360; mettiLancette(); } },700);
@@ -7249,6 +7279,7 @@ function guardaLaghetto(){
     [{testo:investigatore+" si chinò sul laghetto. Il ghiaccio era liscio e scuro come uno specchio, e ci si rifletteva tutto il cielo."},pensiero('laghetto8')]);
 }
 function guardaTroncoCavo(){
+  if(NOTE_IN_PREMIO){ dici([{pensa:true,testo:"Un tronco caduto, tutto vuoto dentro. Solo neve e foglie secche."}]); return; }
   salvaNota('bosco');
   const html=`<div class="bos-cavo-grande"><img src="${IMG_BOSCO.tronco_cavo}" alt="Il tronco cavo"><span class="nota-cavo">♪ ${NOTA_BOSCO}</span></div>`;
   if(!notaTrovata8){ notaTrovata8=true; osserva(html,[{pensa:true,testo:"Un tronco caduto, tutto vuoto dentro. Al riparo dalla neve, sul legno, c'è qualcosa di inciso…"},pensiero('nota8')]); }
@@ -7546,7 +7577,7 @@ function chiudiBaseAbete(){ const B=document.getElementById('baseAbete'); B.clas
 function spostaMasso(M,verso){
   const B=document.getElementById('baseAbete');
   fine8=true; clearInterval(orologioTimer);
-  window.TEMPI.bosco={secondi:Math.floor((Date.now()-inizioTappa)/1000), errori};
+  window.TEMPI.bosco={secondi:Math.floor((Date.now()-inizioTappa)/1000), errori}; premioNota('bosco');
   M.classList.remove('preso'); M.classList.add('via'); M.style.transform=`translateX(${verso*140}%) rotate(${verso*70}deg)`;
   B.classList.add('aperta'); passoNeve(); setTimeout(passoNeve,250);
   const piccolo=oggCovo&&oggCovo.querySelector('.bos-masso-porta'); if(piccolo) piccolo.style.display='none';
@@ -7682,8 +7713,7 @@ const RICORDI = {
     {img:IMG_POSTA.francobollo, x:FRANCOBOLLO.x, y:FRANCOBOLLO.y, w:FRANCOBOLLO.w+.6, r:FRANCOBOLLO.r, nota:()=>guardaFrancobollo()},
     {img:IMG_CART.mazzetto_stella, x:37, y:76, w:6.5, r:4, testo:"Un mazzetto di buste già smistate. Timbro ha fatto un ottimo lavoro."},
     {img:IMG_CART.pacco_nastro, x:33, y:92, w:7, r:-8, testo:"Un pacchetto col nastro. Non è per me."},
-    {img:IMG_CART.foglio_righe, x:47, y:88, w:5, r:15, testo:"Un foglio a righe, bianco. Nessuna nota qui."},
-    {img:IMG_CART.busta_rossa, x:56, y:82, w:5, r:-10, trappola:"La busta rossa senza francobollo… BOING! Il guantone di Bruscolo, di nuovo!"}]},
+    {img:IMG_CART.foglio_righe, x:47, y:88, w:5, r:15, testo:"Un foglio a righe, bianco. Nessuna nota qui."}]},
   forno:{cap:4, titolo:"Il forno", sfondo:SFONDO_FORNO, oggetti:[
     {img:IMG_FORNO.farina, x:52, y:77.5, w:7.5, nota:()=>guardaNotaForno()},
     {img:IMG_BISCOTTI.omino_rotto, x:34, y:74, w:3.8, r:12, testo:"Un omino di pan di zenzero senza una gamba. Povero!"},
@@ -7823,6 +7853,8 @@ fogli[34].addEventListener('click',()=>{
 let fine9=false, giaEntrati9=false, inizioCovo=0, penalitaCovo=0, timerCovo=null, ultimoTic=-1;
 let gabbiaEl=null, ricordoAperto=null, sceltaCasella=0, spartitoNote=Array(9).fill(null), confermaSuona=null;
 const finRotolo=document.getElementById('finRotolo'), finTorna=document.getElementById('finTorna'), finMappa=document.getElementById('finMappa');
+/* con le note in premio la mappa dei ricordi non serve più: nel covo non c'è */
+if(NOTE_IN_PREMIO) finRotolo.style.setProperty('display','none','important');
 const carillonPan=document.getElementById('carillon'), spartitoEl=document.getElementById('spartito'), xilofonoEl=document.getElementById('xilofono');
 
 function svuotaScena(){
@@ -8192,7 +8224,7 @@ function entraNelCovo(){
     {testo:"Il covo era caldo e silenzioso. Nella nicchia, dietro le sbarre del grande pacco regalo, le otto renne alzarono la testa e scampanellarono piano: ti avevano riconosciuto!"},
     pensiero('ingresso9'),
     {testo:"In quel momento, da qualche parte, un orologio cominciò a ticchettare. Erano le 23:50: mancavano dieci minuti a mezzanotte!"},
-    {testo:"Tocca il lucchetto-carillon e scrivi sullo spartito le note del viaggio, una per ogni casella. Se te ne manca qualcuna, tocca la mappa in basso a sinistra: ti porta in un lampo nei posti dove sei già stato. Ma fa' presto, e attento alle trappole: l'orologio non si ferma!"}
+    {testo:NOTE_IN_PREMIO?"Tocca il lucchetto-carillon: sullo spartito ci sono già le otto note del viaggio. Ne manca una sola, l'ultima: Bruscolo l'ha nascosta qui nel covo. Trovala, scrivila nell'ultima casella e suona la melodia. Ma fa' presto, e attento alle trappole: l'orologio non si ferma!":"Tocca il lucchetto-carillon e scrivi sullo spartito le note del viaggio, una per ogni casella. Se te ne manca qualcuna, tocca la mappa in basso a sinistra: ti porta in un lampo nei posti dove sei già stato. Ma fa' presto, e attento alle trappole: l'orologio non si ferma!"}
   ],()=>{ libero=true; avviaOrologioCovo(); }),1100);
 }
 
