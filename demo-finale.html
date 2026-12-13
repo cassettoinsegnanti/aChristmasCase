@@ -6503,12 +6503,22 @@ const NORD_SCHERMO = 90;
 const FILE_BOSCO = [[45,9.5,.62],[55,11.5,.75],[66,13.5,.88],[79,15.5,1]];
 const CEPPO_BOSCO = {c:3, r:3};                   // il ceppo spezzato
 const COVO_BOSCO = {c:3, r:0};                       // il grande abete: la porta del covo è tra le radici, dietro un masso
-const PERCORSO_BOSCO = [                             // il biglietto di Spiffero
-  {dir:'O',  passi:2, testo:"due passi verso ovest"},
-  {dir:'NO', passi:1, testo:"un passo verso nord-ovest"},
-  {dir:'E',  passi:1, testo:"un passo verso est"},
+/* 13 dic: caccia al tesoro. Il biglietto di Spiffero dà solo il primo tratto; dove si arriva c'è il biglietto
+   col tratto successivo (dove = dove lo trova l'elfo). Se il tratto era sbagliato, lì c'è invece un biglietto
+   falso di Bruscolo, identico agli altri, che manda fuori dalla radura: l'elfo si perde nel bosco (errore). */
+const PERCORSO_BOSCO = [                             // i biglietti di Spiffero, uno per tratto
+  {dir:'O',  passi:2, testo:"due passi verso ovest",     dove:"appeso al paletto della lanterna"},
+  {dir:'NO', passi:1, testo:"un passo verso nord-ovest", dove:"impigliato tra i rami dell'abete giovane"},
+  {dir:'E',  passi:1, testo:"un passo verso est",        dove:"infilato sotto l'ascia, nel ceppo"},
   {dir:'SO', passi:1, testo:"un passo verso sud-ovest"}
 ];
+const GRADI_BUSSOLA = {N:0, NE:45, E:90, SE:135, S:180, SO:225, O:270, NO:315};
+const NOMI_BUSSOLA = {N:"nord", NE:"nord-est", E:"est", SE:"sud-est", S:"sud", SO:"sud-ovest", O:"ovest", NO:"nord-ovest"};
+const PASSI_A_PAROLE = ["","un passo","due passi","tre passi","quattro passi","cinque passi","sei passi"];
+/* dove l'elfo trova il biglietto falso, secondo l'oggetto che c'è in quel punto */
+const DOVE_FALSO = {legna:"sopra la legna", pupazzo:"infilato nella sciarpa del pupazzo di neve", laghetto:"sul bordo del laghetto",
+  slitta:"sotto la slitta rotta", tronco:"accanto al tronco cavo", agrifoglio:"tra le foglie dell'agrifoglio", lanterna:"appeso al paletto della lanterna",
+  giovane:"tra i rami dell'abete giovane", ascia:"sotto l'ascia, nel ceppo", pigne:"sotto le pigne", cespuglio:"tra i rami del cespuglio secco", ceppo:"sul ceppo spezzato"};
 /* sulla rosa si legge solo la N; con false compaiono anche E, S, O */
 const ROSA_SOLO_NORD = true;
 /* gli oggetti della radura: c, r = casella della griglia; oppure x, y liberi con la scala k; w = larghezza in % */
@@ -6684,7 +6694,8 @@ rientroDallaTavola(29,'elfoBosco','rientroBosco','dentroBosco',entraNelBosco);
 
 /* ---------- la scena ---------- */
 let fine8=false, giaEntrati8=false, giaLetto8=false, notaTrovata8=false, rigaScelta=0, rotRosa=0;
-let direzioni=[null,null,null,null], elfoBos=null, ormeBos=null, oggCovo=null;
+let direzioni=[null], elfoBos=null, ormeBos=null, oggCovo=null;
+let tappaCaccia=0, posBos={c:3,r:3}, fuoriStrada=false, notaFalsa=null;
 
 function preparaBosco(){
   stallaScena.classList.remove('cap2','cap3','cap4','cap5','cap6','cap7','tor-fine','gal-fase2','gal-uscita','bos-cammina'); stallaScena.classList.add('cap8');
@@ -6715,7 +6726,7 @@ function preparaBosco(){
   /* l'elfo, fermo accanto al ceppo */
   elfoBos=document.createElement('img'); elfoBos.className='bos-elfo'; elfoBos.src=IMMAGINI['elfo_'+tipoInv]; elfoBos.alt='';
   contZone.appendChild(elfoBos); piazzaElfo(CEPPO_BOSCO.c+SCARTO_ELFO,CEPPO_BOSCO.r,false);
-  direzioni=[null,null,null,null]; rigaScelta=0; rotRosa=0;
+  direzioni=[null]; rigaScelta=0; rotRosa=0; tappaCaccia=0; posBos={c:CEPPO_BOSCO.c, r:CEPPO_BOSCO.r}; fuoriStrada=false; notaFalsa=null;
   disegnaRosa(); scriviBiglietto(); chiudiBiglietto();
   rosaBosco.classList.remove('usata');
 }
@@ -6768,16 +6779,27 @@ function trappolaPupazzo(d){
 function frecciaSvg(ang){
   return `<svg viewBox="-10 -10 20 20"><g transform="rotate(${ang.toFixed(0)})"><path d="M0 -8 L5 -1 L1.6 -1 L1.6 8 L-1.6 8 L-1.6 -1 L-5 -1 Z" fill="#a8231a"/></g></svg>`;
 }
+/* la nota che l'elfo ha in mano adesso: quella vera di Spiffero, oppure quella falsa di Bruscolo (identica) */
+function notaAttuale(){
+  if(notaFalsa) return {testo:notaFalsa.testo, ultima:tappaCaccia+1>=PERCORSO_BOSCO.length-1};
+  return {testo:PERCORSO_BOSCO[tappaCaccia].testo, ultima:tappaCaccia===PERCORSO_BOSCO.length-1};
+}
 function scriviBiglietto(){
-  bigliettoScritta.innerHTML=`<p>A chi troverà questo biglietto,<br>sono Spiffero. Ho sbagliato ad aiutare Bruscolo e voglio rimediare. La porta del suo covo è nascosta sotto la neve, qui nella radura. Parti dal ceppo spezzato e conta i passi:</p>
-    ${PERCORSO_BOSCO.map((p,i)=>`<div class="riga${i===rigaScelta?' scelta':''}" data-i="${i}"><span class="num">${i+1}.</span><span class="testo">${p.testo}</span><span class="casella">${direzioni[i]===null?'':frecciaSvg(direzioni[i])}</span></div>`).join('')}
-    <p>Bruscolo ha rubato tutte le bussole del bosco: il nord, dovrai trovarlo da solo.</p>
+  const n=notaAttuale(), prima=tappaCaccia===0 && !notaFalsa;
+  const sopra = prima
+    ? `<p>A chi troverà questo biglietto,<br>sono Spiffero. Ho sbagliato ad aiutare Bruscolo e voglio rimediare. La porta del suo covo è nascosta sotto la neve, qui nella radura. Parti dal ceppo spezzato e fai:</p>`
+    : (n.ultima ? `<p>Ci sei quasi! L'ultimo tratto:</p>` : `<p>Bravo, sei sulla strada giusta! Adesso fai:</p>`);
+  const sotto = prima
+    ? `<p>Lì troverai il mio prossimo biglietto. Bruscolo ha rubato tutte le bussole del bosco: il nord, dovrai trovarlo da solo.</p>`
+    : (n.ultima ? `<p>Lì, tra le radici, c'è la porta del covo.</p>` : `<p>Lì troverai il prossimo biglietto.</p>`);
+  bigliettoScritta.innerHTML=`${sopra}
+    <div class="riga scelta" data-i="0"><span class="num">→</span><span class="testo">${n.testo}</span><span class="casella">${direzioni[0]===null?'':frecciaSvg(direzioni[0])}</span></div>
+    ${sotto}
     <div class="firma">Spiffero</div>
-    <div class="bottoni"><button id="bigliettoChiudi">↩ Chiudi</button><button class="via" id="seguiPercorso"${direzioni.every(d=>d!==null)?'':' disabled'}>Segui il percorso</button></div>`;
-  bigliettoScritta.querySelectorAll('.riga').forEach(r=>r.addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine8) return; rigaScelta=+r.dataset.i; scriviBiglietto(); }));
+    <div class="bottoni"><button id="bigliettoChiudi">↩ Chiudi</button><button class="via" id="seguiPercorso"${direzioni[0]!==null?'':' disabled'}>Mettiti in cammino</button></div>`;
   bigliettoScritta.querySelector('#bigliettoChiudi').addEventListener('click',e=>{ e.stopPropagation(); chiudiBiglietto(); });
   bigliettoScritta.querySelector('#seguiPercorso').addEventListener('click',e=>{ e.stopPropagation(); if(!libero||fine8) return; confermaPercorso(); });
-  contaRighe.textContent=direzioni.filter(d=>d!==null).length+'/4';
+  contaRighe.textContent='';
   ridisegnaBiglietto();
 }
 /* 12 dic: in Chrome su Windows pezzi del testo del biglietto non venivano disegnati. Niente più container query
@@ -6794,7 +6816,7 @@ boscoBtn.addEventListener('click',e=>{
   if(bigliettoBosco.classList.contains('on')){ chiudiBiglietto(); return; }
   apriBiglietto();
   if(!giaLetto8){ giaLetto8=true;
-    dici([{pensa:true,testo:"Quattro righe, quattro direzioni. Per ogni riga tocco la direzione giusta sulla rosa dei venti… ma prima devo capire da che parte è il nord."}]); }
+    dici([{pensa:true,testo:"Spiffero mi dice solo il primo tratto: il resto lo scoprirò strada facendo. Tocco la direzione giusta sulla rosa dei venti… ma prima devo capire da che parte è il nord."}]); }
 });
 
 /* ---------- la rosa dei venti: si gira trascinandola, si tocca una punta per segnare la direzione ---------- */
@@ -6841,18 +6863,14 @@ function segnaDirezione(i){
   if(el){ el.style.transform=`rotate(${rotRosa+i*45}deg)`; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
   ticTorre && ticTorre(.4);
   if(!bigliettoBosco.classList.contains('on')) apriBiglietto();
-  if(rigaScelta<0) rigaScelta=direzioni.findIndex(d=>d===null);
-  if(rigaScelta<0) rigaScelta=0;
-  direzioni[rigaScelta]=((rotRosa+i*45)%360+360)%360;     // la direzione sullo schermo
-  const prossima=direzioni.findIndex(d=>d===null);
-  rigaScelta=prossima;
+  direzioni[0]=((rotRosa+i*45)%360+360)%360;     // la direzione sullo schermo
   scriviBiglietto();
 }
 
 /* ---------- in cammino: il controllo si fa solo qui ---------- */
 function confermaPercorso(){
-  dici([{pensa:true,testo:"Ho segnato tutte e quattro le direzioni. Mi metto in cammino dal ceppo spezzato?"}],()=>
-    scegli([{testo:"Sì, segui il percorso!", fai:camminaBosco},{testo:"Aspetta, ricontrollo.", fai:()=>{ libero=true; }}]));
+  dici([{pensa:true,testo:"Direzione segnata. Mi metto in cammino?"}],()=>
+    scegli([{testo:"Sì, in cammino!", fai:camminaBosco},{testo:"Aspetta, ricontrollo.", fai:()=>{ libero=true; }}]));
 }
 function ormaBosco(x0,y0,x1,y1){
   const W=1586,H=992, n=4, a=Math.atan2((y1-y0)*H,(x1-x0)*W)*180/Math.PI;
@@ -6870,17 +6888,23 @@ function passoNeve(){
     const g=ac.createGain(); g.gain.setValueAtTime(.35,t); g.gain.exponentialRampToValueAtTime(.001,t+.15);
     s.connect(f).connect(g).connect(ac.destination); s.start(t); }catch(e){}
 }
+/* dove si arriva seguendo il tratto giusto (col nord vero) */
+function cellaGiusta(){
+  const p=PERCORSO_BOSCO[tappaCaccia], v=passoSchermo(NORD_SCHERMO+GRADI_BUSSOLA[p.dir]);
+  return {c:posBos.c+v.dc*p.passi, r:posBos.r+v.dr*p.passi};
+}
 function camminaBosco(){
   libero=false; chiudiBiglietto(); stallaScena.classList.add('bos-cammina');
-  /* i passi uno per uno */
-  const passi=[]; PERCORSO_BOSCO.forEach((p,i)=>{ const v=passoSchermo(direzioni[i]); for(let k=0;k<p.passi;k++) passi.push(v); });
-  let c=CEPPO_BOSCO.c, r=CEPPO_BOSCO.r, perso=false, n=0;
-  /* l'elfo parte da accanto al ceppo e si ferma sempre accanto agli oggetti (SCARTO_ELFO), non sopra */
-  piazzaElfo(c+SCARTO_ELFO,r,true);
+  const v=passoSchermo(direzioni[0]), quanti=notaFalsa?notaFalsa.passi:PERCORSO_BOSCO[tappaCaccia].passi;
+  const attesa=notaFalsa?null:cellaGiusta();
+  /* chi segue un biglietto falso finisce comunque fuori dalla radura: si continua a camminare finché non si esce */
+  const passi=[]; for(let k=0;k<quanti;k++) passi.push(v);
+  if(fuoriStrada){ for(let k=0;k<6;k++) passi.push(v); }
+  let c=posBos.c, r=posBos.r, perso=false, n=0;
   const avanti=()=>{
-    if(n>=passi.length || perso){ setTimeout(()=>arrivo(c,r,perso),900); return; }
-    const v=passi[n++], p0=puntoBosco(c+SCARTO_ELFO,r);
-    c+=v.dc; r+=v.dr;
+    if(n>=passi.length || perso){ setTimeout(()=>arrivoPasso(c,r,perso,attesa),900); return; }
+    const w=passi[n++], p0=puntoBosco(c+SCARTO_ELFO,r);
+    c+=w.dc; r+=w.dr;
     if(c<0||c>4||r<0||r>3) perso=true;
     const p1=puntoBosco(c+SCARTO_ELFO,r);
     passoNeve(); setTimeout(passoNeve,350);
@@ -6888,20 +6912,35 @@ function camminaBosco(){
     if(perso) setTimeout(()=>elfoBos.classList.add('perso'),500);
     setTimeout(avanti,850);
   };
-  setTimeout(avanti,900);
+  setTimeout(avanti,400);
 }
-function arrivo(c,r,perso){
-  if(perso){
-    dici([{testo:"Un passo dopo l'altro, "+investigatore+" si ritrovò in mezzo agli abeti fitti. La radura era sparita alle sue spalle, e tutti gli alberi erano uguali: si era perso! Da qualche parte, nel buio, qualcuno ridacchiava."}],
-      ()=>errore("Strada sbagliata!","Hai seguito il biglietto… ma sei finito nel posto sbagliato. Si torna all'inizio del Capitolo VIII."));
+function oggettoIn(c,r){ return OGGETTI_BOSCO.find(o=>o.c===c && o.r===r); }
+function arrivoPasso(c,r,perso,attesa){
+  stallaScena.classList.remove('bos-cammina');
+  if(perso || fuoriStrada){
+    dici([{testo:"Un passo dopo l'altro, "+investigatore+" si ritrovò in mezzo agli abeti fitti. La radura era sparita alle sue spalle, e tutti gli alberi erano uguali: si era perso! Da qualche parte, nel buio, qualcuno ridacchiava."},
+          ...(fuoriStrada?[{pensa:true,testo:"Quel biglietto… non era di Spiffero! Era un trucco di Bruscolo. Ma allora avevo sbagliato strada già prima…"}]:[])],
+      ()=>errore("Strada sbagliata!","Hai seguito il biglietto… ma ti sei perso nel bosco. Si torna all'inizio del Capitolo VIII."));
     return;
   }
-  if(c!==COVO_BOSCO.c || r!==COVO_BOSCO.r){
-    dici([{testo:investigatore+" contò l'ultimo passo e si guardò intorno. Niente porta, niente radici: solo neve e silenzio. Poi, da dietro gli abeti, arrivò una risatina."}],
-      ()=>errore("Strada sbagliata!","Hai seguito il biglietto… ma sei finito nel posto sbagliato. Si torna all'inizio del Capitolo VIII."));
+  posBos={c,r}; direzioni=[null];
+  const giusto = attesa && c===attesa.c && r===attesa.r;
+  if(giusto && tappaCaccia===PERCORSO_BOSCO.length-1){ boscoRisolto(); return; }
+  if(giusto){
+    const dove=PERCORSO_BOSCO[tappaCaccia].dove; tappaCaccia++;
+    dici([{testo:investigatore+" si fermò e si guardò intorno. Eccolo: "+dove+" c'era un altro biglietto, con la stessa scrittura di prima."}],()=>{ libero=true; apriBiglietto(); });
     return;
   }
-  boscoRisolto();
+  /* tratto sbagliato: qui c'è un biglietto falso di Bruscolo, che porta fuori dalla radura */
+  fuoriStrada=true;
+  const ogg=oggettoIn(c,r), dove=(ogg&&DOVE_FALSO[ogg.id])||"mezzo sepolto nella neve";
+  let meglio=null;
+  ['N','E','S','O'].forEach(d=>{ const w=passoSchermo(NORD_SCHERMO+GRADI_BUSSOLA[d]); let k=0,cc=c,rr=r;
+    while(cc>=0&&cc<=4&&rr>=0&&rr<=3){ cc+=w.dc; rr+=w.dr; k++; }
+    if(!meglio||k<meglio.k) meglio={d,k}; });
+  const passi=Math.min(5,meglio.k+1);
+  notaFalsa={passi, testo:PASSI_A_PAROLE[passi]+" verso "+NOMI_BUSSOLA[meglio.d]};
+  dici([{testo:investigatore+" si fermò e si guardò intorno. Eccolo: "+dove+" c'era un altro biglietto, con la stessa scrittura di prima."}],()=>{ libero=true; apriBiglietto(); });
 }
 function boscoRisolto(){
   /* l'elfo è arrivato al grande abete: l'orologio continua finché la porta non è scoperta */
@@ -6989,7 +7028,7 @@ function entraNelBosco(){
   catturato.classList.remove('on'); aiutoProf.classList.remove('on');
   if(giaEntrati8){
     boscoBtn.classList.add('pronto');
-    setTimeout(()=>dici([{testo:"Di nuovo al ceppo spezzato. Le impronte sono sparite sotto la neve fresca, e sul biglietto le frecce si sono cancellate."}]),1100);
+    setTimeout(()=>dici([{testo:"Di nuovo al ceppo spezzato, con il primo biglietto di Spiffero in mano. Le impronte sono sparite sotto la neve fresca."}]),1100);
     return;
   }
   giaEntrati8=true;
@@ -6999,7 +7038,7 @@ function entraNelBosco(){
     {testo:"La radura era immensa e silenziosa. Tutto intorno, abeti carichi di neve; sopra, la luna e un cielo pieno di stelle. Qua e là, sparsi sulla neve, c'erano un vecchio ceppo, una slitta rotta, un laghetto ghiacciato…"},
     pensiero('ingresso8'),
     {pensa:true,testo:"Il biglietto di Spiffero dice di partire dal ceppo spezzato e di contare i passi. Ma il nord, dice, devo trovarlo da solo. Come si fa, di notte e senza bussola?"},
-    {testo:"Leggi il biglietto di Spiffero (in alto a destra). Tocca una riga, poi tocca sulla rosa dei venti, in basso a sinistra, la direzione da seguire: la rosa si gira trascinandola col dito. Quando le quattro righe sono pronte, tocca «Segui il percorso»: solo allora "+investigatore+" si mette in cammino."}
+    {testo:"Leggi il biglietto di Spiffero (in alto a destra): ti dice solo il primo tratto. Tocca sulla rosa dei venti, in basso a sinistra, la direzione da seguire (la rosa si gira trascinandola col dito), poi «Mettiti in cammino». Dove arrivi troverai il biglietto successivo… se hai preso la strada giusta."}
   ],()=>{ boscoBtn.classList.add('pronto'); libero=true; }),1100);
 }
 /* =========================================================
@@ -7383,7 +7422,7 @@ function disegnaXilofono(){
       campanella(f,0,1,.32); t.classList.remove('suona'); void t.offsetWidth; t.classList.add('suona'); setTimeout(()=>t.classList.remove('suona'),480);
       spartitoNote[sceltaCasella]=k;
       const vuota=spartitoNote.findIndex((n,i)=>n===null && i>sceltaCasella);
-      sceltaCasella = vuota>=0 ? vuota : Math.min(7,sceltaCasella+1);
+      sceltaCasella = vuota>=0 ? vuota : Math.min(TAPPE_FINALE.length-1,sceltaCasella+1);
       disegnaSpartito();
     });
     K.appendChild(t);
