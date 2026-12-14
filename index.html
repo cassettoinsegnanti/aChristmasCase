@@ -7682,11 +7682,33 @@ function mezzanotte(){
     setTimeout(()=>{ bruscoloRide(); dici([
       {testo:"DONG… DONG… DONG… Dodici rintocchi riempirono il covo. Era mezzanotte, e la gabbia era ancora chiusa."},
       {testo:"Le renne abbassarono la testa. Bruscolo, da dietro una pila di pacchi, rideva a crepapelle: il Natale era perduto."}
-    ],()=>esciDalCovo()); },3000);
+    ],()=>sceltaMezzanotte()); },3000);
   };
   if(ricordoAperto){ ricordoAperto=null; tavola.style.transition='opacity .35s'; tavola.style.opacity='0';
     setTimeout(()=>{ preparaCovo(); tavola.style.opacity='1'; setTimeout(()=>{ tavola.style.transition=''; continua(); },380); },380); }
   else continua();
+}
+/* 14 dic: a mezzanotte la squadra (col permesso del prof, se c'è ancora tempo) può riprovare dall'inizio del covo */
+function sceltaMezzanotte(){
+  libero=false;
+  scegli([
+    {testo:"↺ Riprova dall'inizio del covo", fai:()=>riprovaCovo()},
+    {testo:"Il Natale è perduto…", fai:()=>esciDalCovo()}
+  ],"Chiedete al prof se c'è ancora tempo per riprovare");
+}
+function riprovaCovo(){
+  fine9=false; esitoFinale=null; delete window.TEMPI.covo;
+  spartitoNote=Array(9).fill(null); sceltaCasella=0; penalitaCovo=0; ultimoTic=-1;
+  hud.classList.remove('mezzanotte'); orologio.textContent='🕰 23:55:00';
+  tavola.style.transition='opacity .35s'; tavola.style.opacity='0';
+  setTimeout(()=>{ preparaCovo(); tavola.style.opacity='1';
+    setTimeout(()=>{ tavola.style.transition='';
+      dici([
+        {testo:"Bruscolo smise di ridere di colpo. Qualcuno, nel villaggio, aveva rimesso indietro le lancette di tutti gli orologi: erano di nuovo le 23:55!"},
+        {testo:"Lo spartito del carillon però era tornato bianco: le note andavano scritte di nuovo, una per casella. Questa volta non c'era un secondo da perdere."}
+      ],()=>{ libero=true; avviaOrologioCovo(); });
+    },380);
+  },380);
 }
 Object.assign(COMMENTI,{
   fine9:{

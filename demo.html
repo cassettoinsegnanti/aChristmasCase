@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Christmas Case · assaggio gratuito</title>
+<style>
+@font-face{font-family:'UnifrakturMaguntia';font-display:block;src:url(assets/font/UnifrakturMaguntia400.woff2) format('woff2')}
+@font-face{font-family:'IM Fell English';font-display:block;src:url(assets/font/IMFellEnglish400.woff2) format('woff2')}
+@font-face{font-family:'IM Fell English';font-style:italic;font-display:block;src:url(assets/font/IMFellEnglish400i.woff2) format('woff2')}
+@font-face{font-family:'Dancing Script';font-weight:700;font-display:block;src:url(assets/font/DancingScript700.woff2) format('woff2')}
+html,body{margin:0;min-height:100%;background:#1c120a}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:'IM Fell English',serif;color:#3a2313;position:relative;overflow-x:hidden}
+.sfondo{position:fixed;inset:-3vh;background:url(assets/img/stanza.webp) center/cover;filter:blur(6px) brightness(.55)}
+.carta{position:relative;margin:4vh 3vw;max-width:980px;background:#efe1bd;border:4px double #8a6a35;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6);
+  padding:4vh 4vw;text-align:center}
+h1{font-family:'UnifrakturMaguntia',serif;font-weight:400;color:#a5492e;font-size:clamp(40px,8vh,78px);margin:0}
+.ovvero{font-style:italic;color:#6a4a2a;font-size:clamp(16px,2.6vh,24px);margin:.4vh 0 2.4vh}
+p{font-size:clamp(16px,2.4vh,22px);line-height:1.45;margin:0 0 1.6vh}
+.scelte{display:flex;gap:2vw;justify-content:center;flex-wrap:wrap;margin:2.4vh 0}
+.scelta{flex:1 1 280px;max-width:400px;text-decoration:none;color:#3a2313;background:rgba(255,250,235,.7);border:3px solid #b8862e;border-radius:12px;
+  padding:2.2vh 1.6vw;transition:transform .2s,box-shadow .2s}
+.scelta:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.scelta .ordine{font-family:'Dancing Script',cursive;font-weight:700;color:#a5492e;font-size:clamp(26px,4.4vh,40px);display:block}
+.scelta .classi{font-style:italic;color:#6a4a2a;display:block;margin-bottom:1vh}
+.scelta .desc{font-size:clamp(14px,2vh,19px);line-height:1.35}
+.piccolo{font-size:clamp(13px,1.9vh,17px);font-style:italic;color:#6a4a2a}
+.piccolo a{color:#a5492e}
+</style></head>
+<body><div class="sfondo"></div>
+<div class="carta">
+  <h1>A Christmas Case</h1>
+  <div class="ovvero">ovvero «Il caso delle renne scomparse» · assaggio gratuito</div>
+  <p>Un escape game a squadre dentro un libro illustrato: nove capitoli, nove prove e un conto alla rovescia fino a mezzanotte.
+  In questo assaggio si giocano il prologo e il primo capitolo, la stalla, con il cronometro, le trappole di Bruscolo e gli aiuti della guida per i docenti.</p>
+  <div class="scelte">
+    <a class="scelta" href="demo-medie.html"><span class="ordine">Scuola media</span><span class="classi">classi prime</span>
+      <span class="desc">Quattro testimoni, uno mente. Indizi da incrociare, una falsa pista e un'accusa da dimostrare con la prova giusta.</span></a>
+    <a class="scelta" href="demo-primaria.html"><span class="ordine">Primaria</span><span class="classi">terza e quarta</span>
+      <span class="desc">Stessa storia e stessa stalla, ma niente false piste: si accusa dopo aver trovato tre indizi, e ne basta uno per dimostrarlo.</span></a>
+  </div>
+  <p class="piccolo">Si gioca su tablet o computer, meglio a schermo intero. Un consiglio: tieni carta e penna a portata di mano.<br>
+  Un gioco del <a href="https://cassettoinsegnanti.wordpress.com/" target="_blank" rel="noopener">Cassetto degli insegnanti</a>.</p>
+</div>
+</body></html>
