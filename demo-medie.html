@@ -4,6 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Assaggio · A Christmas Case</title>
+<!-- 14 dic: all'apertura prima la stanza e i caratteri della copertina, poi tutto il resto -->
+<link rel="preload" as="image" href="assets/img/stanza.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="assets/font/UnifrakturMaguntia400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/font/IMFellEnglish400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/font/IMFellEnglish400i.woff2" crossorigin>
+<script>
+/* finché la stanza e i caratteri non sono pronti il libro resta nascosto (al massimo 6 secondi), così non si vede la copertina a pezzi */
+(function(){
+  var h=document.documentElement; h.classList.add('carica');
+  var fatto=false; function pronto(){ if(fatto) return; fatto=true; h.classList.remove('carica'); }
+  var st=new Image(), fonti=(document.fonts&&document.fonts.ready)||Promise.resolve();
+  var stanza=new Promise(function(r){ st.onload=st.onerror=r; st.src="assets/img/stanza.webp"; });
+  Promise.all([stanza,fonti]).then(pronto); setTimeout(pronto,6000);
+})();
+</script>
+<style>
+  html.carica #book{opacity:0}
+  #book{transition:opacity .6s}
+  html.carica body::after{content:"Il libro si sta aprendo…";position:fixed;left:0;right:0;top:46%;text-align:center;
+    font-family:Georgia,serif;font-style:italic;font-size:20px;color:#e8cf95;letter-spacing:.03em;animation:caricaRespiro 1.6s ease-in-out infinite}
+  @keyframes caricaRespiro{0%,100%{opacity:.45}50%{opacity:1}}
+</style>
 <style>
 @font-face{font-family:'UnifrakturMaguntia';font-style:normal;font-weight:400;font-display:block;src:url(assets/font/UnifrakturMaguntia400.woff2) format('woff2')}
 @font-face{font-family:'IM Fell English';font-style:normal;font-weight:400;font-display:block;src:url(assets/font/IMFellEnglish400.woff2) format('woff2')}
@@ -2434,7 +2456,9 @@ const IMMAGINI = {"babbo_sconvolto": "assets/img/babbo_sconvolto.webp", "babbo_p
 Object.assign(IMMAGINI,IMMAGINI_ELFI);
 document.documentElement.style.setProperty('--casa',`url("${IMMAGINI.casa}")`);
 /* precarica le espressioni, così il cambio è istantaneo */
-Object.values(IMMAGINI).forEach(src=>{const i=new Image();i.src=src;});
+/* 14 dic: si precaricano solo dopo la stanza della copertina, per non rubarle banda all'apertura */
+(function(){ let via=false; const tutte=()=>{ if(via) return; via=true; Object.values(IMMAGINI).forEach(src=>{const i=new Image();i.src=src;}); };
+  const st=new Image(); st.onload=st.onerror=()=>setTimeout(tutte,200); st.src=STANZA; setTimeout(tutte,5000); })();
 
 const casa=document.getElementById('casa'), elMamma=document.getElementById('mamma'), elBabbo=document.getElementById('babbo');
 const fumetto=document.getElementById('fumetto'), chiEl=document.getElementById('chi'),
